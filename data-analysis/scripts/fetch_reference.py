@@ -5,47 +5,13 @@ Every download is validated before it is accepted; a truncated classifier file n
 valid cached one. Network is only needed for this script (and discover/fetch); analysis is offline.
 """
 import argparse
-import io
 import json
-import zipfile
 
 import _bootstrap  # noqa: F401
 from sportatlas.common import NSI_RAW, atomic_write_bytes, atomic_write_json, load_config, sha256_bytes, utc_now_iso
 from sportatlas.portal import PoliteSession
+from sportatlas.reference import inspect_ekatte_zip, is_7z as _is_7z
 from sportatlas.sync import TransportError
-
-MIN_SETTLEMENTS = 5000  # the classifier holds ~5.2k settlements; fewer means a truncated export
-
-
-def inspect_ekatte_zip(body: bytes) -> dict:
-    info = {"valid": False, "problems": [], "counts": {}, "data_as_of": {}}
-    try:
-        zf = zipfile.ZipFile(io.BytesIO(body))
-    except zipfile.BadZipFile:
-        info["problems"].append("not_a_zip")
-        return info
-    names = set(zf.namelist())
-    for required in ("ek_atte.json", "ek_obst.json", "ek_obl.json"):
-        if required not in names:
-            info["problems"].append(f"missing:{required}")
-    for name in sorted(n for n in names if n.endswith(".json")):
-        try:
-            data = json.loads(zf.read(name).decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError):
-            info["problems"].append(f"unparseable:{name}")
-            continue
-        records = [r for r in data if "Данните са актуални към" not in r]
-        footer = [r for r in data if "Данните са актуални към" in r]
-        info["counts"][name] = len(records)
-        if footer:
-            info["data_as_of"][name] = footer[0].get("Данните са актуални към")
-    if info["counts"].get("ek_atte.json", 0) < MIN_SETTLEMENTS:
-        info["problems"].append(f"ek_atte_truncated:{info['counts'].get('ek_atte.json', 0)}_records")
-    if info["counts"].get("ek_obst.json", 0) < 200:
-        info["problems"].append("ek_obst_truncated")
-    info["valid"] = not info["problems"]
-    return info
-
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
@@ -85,7 +51,7 @@ def main(argv=None) -> int:
             entry["check"] = check
             ext = "zip"
         else:
-            is_7z = body[:6] == b"7z\xbc\xaf\x27\x1c"
+            is_7z = _is_7z(body)
             entry["check"] = {"valid": resp.status_code == 200 and is_7z, "problems": [] if is_7z else ["not_7z"]}
             ext = "7z"
         if entry["check"]["valid"]:

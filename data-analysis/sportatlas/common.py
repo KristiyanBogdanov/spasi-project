@@ -8,10 +8,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONFIG_DIR = ROOT / "config"
+CONFIG_DIR = Path(os.environ.get("SPORTATLAS_CONFIG_DIR", ROOT / "config"))
 DATA_DIR = Path(os.environ.get("SPORTATLAS_DATA_DIR", ROOT / "data"))
 RAW_PRIVATE = DATA_DIR / "raw" / "private"
-PROCESSED_PRIVATE = DATA_DIR / "processed" / "private"
+PROCESSED_PRIVATE = Path(os.environ.get("SPORTATLAS_PROCESSED_DIR", DATA_DIR / "processed" / "private"))
 PUBLIC_DIR = DATA_DIR / "public"
 REPORTS_DIR = Path(os.environ.get("SPORTATLAS_REPORTS_DIR", ROOT / "reports"))
 TABLES_DIR = REPORTS_DIR / "tables"

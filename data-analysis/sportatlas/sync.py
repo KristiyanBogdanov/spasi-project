@@ -113,6 +113,12 @@ def check_listing(resources: list[dict], total: int | None) -> list[str]:
 
 def _needs_fetch(mode: str, remote: dict, known: dict | None) -> tuple[bool, str]:
     if known is None or not known.get("versions"):
+        reviewed = (known or {}).get("reviewed_exclusion")
+        if reviewed and mode != "recheck" and all(
+            str(remote.get(key)) == str(reviewed.get("remote_" + key)) for key in ("updated_at", "version")
+        ):
+            # a reviewed, known-bad payload is not downloaded again until the portal changes the resource
+            return False, "reviewed_exclusion_unchanged"
         return True, "new_resource" if known is None else "no_valid_version_yet"
     if mode == "backfill":
         return False, "already_have_valid_version"
@@ -125,8 +131,16 @@ def _needs_fetch(mode: str, remote: dict, known: dict | None) -> tuple[bool, str
     return False, "unchanged_metadata"
 
 
-def run_sync(transport: Transport, store: Store, mode: str = "incremental", now: str | None = None) -> dict:
-    """Run one discovery+fetch cycle. Returns a run report (also appended to the state)."""
+def run_sync(transport: Transport, store: Store, mode: str = "incremental", now: str | None = None,
+             reviewed: dict[str, dict] | None = None) -> dict:
+    """Run one discovery+fetch cycle. Returns a run report (also appended to the state).
+
+    ``reviewed`` maps resource IDs to reviewed exclusions (``{"sha256", "reason_code", ...}``): a payload
+    that fails validation and has exactly the reviewed hash is recorded as a known exception instead of
+    a new quarantine case, so one permanently broken resource does not block the sync status forever.
+    A different hash under the same ID is validated again like any other payload.
+    """
+    reviewed = reviewed or {}
     assert mode in ("incremental", "backfill", "recheck")
     now = now or utc_now_iso()
     state = store.load_state()
@@ -143,6 +157,7 @@ def run_sync(transport: Transport, store: Store, mode: str = "incremental", now:
         "quarantined": [],
         "duplicates": [],
         "vanished": [],
+        "reviewed_exclusions": [],
     }
     try:
         resources, total = transport.list_resources()
@@ -201,6 +216,7 @@ def run_sync(transport: Transport, store: Store, mode: str = "incremental", now:
         except TransportError as exc:
             known["last_error"] = {"at": now, "error": f"transport:{exc}"}
             report["failed"].append({"resource_id": rid, "error": str(exc)})
+            store.save_state(state)
             continue
 
         digest = sha256_bytes(result.body)
@@ -221,15 +237,29 @@ def run_sync(transport: Transport, store: Store, mode: str = "incremental", now:
             }
             qpath = store.quarantine(rid, digest, result.body, now, meta) if result.body else None
             known["last_error"] = {"at": now, "error": ";".join(check.errors), "sha256": digest}
+            if reviewed.get(rid, {}).get("sha256") == digest:
+                known["reviewed_exclusion"] = {
+                    "sha256": digest,
+                    "reason_code": reviewed[rid].get("reason_code"),
+                    "confirmed_at": now,
+                    "remote_updated_at": remote.get("updated_at"),
+                    "remote_version": remote.get("version"),
+                }
+                report["reviewed_exclusions"].append({"resource_id": rid, "sha256": digest})
+                store.save_state(state)
+                continue
+            known.pop("reviewed_exclusion", None)
             report["quarantined"].append(
                 {"resource_id": rid, "errors": check.errors, "path": str(qpath) if qpath else None}
             )
+            store.save_state(state)
             continue
 
         # Valid payload: remember remote metadata only now, so a failed attempt is retried next time.
         known["remote_updated_at"] = remote.get("updated_at")
         known["remote_version"] = remote.get("version")
         known["last_error"] = None
+        known.pop("reviewed_exclusion", None)
         if any(v["sha256"] == digest for v in known["versions"]):
             for v in known["versions"]:
                 if v["sha256"] == digest:
@@ -258,6 +288,8 @@ def run_sync(transport: Transport, store: Store, mode: str = "incremental", now:
         hash_owner.setdefault(digest, rid)
         known["versions"].append(version)
         report["new_versions"].append({"resource_id": rid, "sha256": digest, "n_rows": check.n_rows})
+        # checkpoint: an interrupted run keeps every file it already accepted (resumable backfill)
+        store.save_state(state)
 
     state["last_checked_at"] = now
     if not report["failed"] and not report["quarantined"]:

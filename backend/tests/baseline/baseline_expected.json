@@ -1,0 +1,15 @@
+{
+  "note": "Control values of the analysis baseline (resource set of data-analysis/reports/tables/resource_manifest.csv). They live in the tests only; the application never reads this file at runtime.",
+  "counts": {"active_snapshots": 43, "deletion_lists": 16, "quarantined_or_excluded": 1},
+  "latest": {"label": "2026-09-25", "registrations": 4487, "entities": 4481, "categories": 109, "federations": 111},
+  "geography_latest": {
+    "districts": 28, "municipalities_total": 265, "municipalities_with": 241, "municipalities_without": 24,
+    "municipalities_one_category": 54, "unknown_geography": 0,
+    "capital_municipality": {"code": "SOF46", "registrations": 1070}
+  },
+  "change": {
+    "a": "2022-04", "b": "2026-09-25", "registrations_a": 3830, "registrations_b": 4487, "delta": 657,
+    "delta_pct": 17.15, "municipalities_a": 245, "municipalities_b": 241
+  },
+  "deletions": {"list_rows": 5399, "unique": 739, "in_latest_list": 725, "reliable_date": 675}
+}

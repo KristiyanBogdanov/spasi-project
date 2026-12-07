@@ -1,5 +1,5 @@
 {
-  "config_version": "1.0.0",
+  "config_version": "1.1.0",
   "egov": {
     "source": "data.egov.bg",
     "api_base": "https://data.egov.bg/api",
@@ -19,11 +19,67 @@
   "nsi": {
     "ekatte_current_json": "https://www.nsi.bg/nrnm/ekatte/zip/download?files_type=json",
     "ekatte_archive_json_template": "https://www.nsi.bg/nrnm/ekatte/archive/json/Ekatte-{year}-json.zip/download",
-    "ekatte_archive_years": [2022, 2023, 2024, 2025],
+    "ekatte_archive_years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
     "spatial_index": "https://www.nsi.bg/nrnm/spatial-data-files",
     "spatial_downloads": {
       "lau_2024": "https://www.nsi.bg/nrnm/download/2/spatial-data-files",
       "nuts_2024": "https://www.nsi.bg/nrnm/download/3/spatial-data-files"
+    },
+    "reference_pins": {
+      "note": "Expected SHA-256 of the NSI reference files used by the product (pinned on 2026-12-07). A different hash with equivalent content (same codes and hierarchy) is accepted with a warning; different content stops the bootstrap for review.",
+      "files": {
+        "ekatte_archive_2022": {
+          "sha256": "3e19597cb49a9045a9c32767bb4926d369b6e304c2a8bdbc52c1a81416d5a4e1",
+          "bytes": 415686
+        },
+        "ekatte_archive_2023": {
+          "sha256": "cd5a9facb6fcf2e847d9bd63977438e283ac125a68c222c4ff5c652b7b351084",
+          "bytes": 415834
+        },
+        "ekatte_archive_2024": {
+          "sha256": "3bf4037c80293c11a6f31d49bdf6ae9a6552ae4538339b3e9ea0ce79854c15cb",
+          "bytes": 415837
+        },
+        "ekatte_archive_2025": {
+          "sha256": "0bf017c6b3bd5683215f9734cc5bb70c15c3b96b2fd9b6dda5d5096e92bae397",
+          "bytes": 415811
+        },
+        "spatial_lau_2024": {
+          "sha256": "62014ce0c1cc167baf6997c00191bfabf3ae76c2df2767ec1db3079f3c7170e8",
+          "bytes": 7890338
+        },
+        "spatial_nuts_2024": {
+          "sha256": "c964876bbc574769ad366e8d0a64f65fd2b9948714555df5dd994d13a7df03e5",
+          "bytes": 2912331
+        }
+      },
+      "district_codes_sha256": "c7b17b43cda33bac1a19a48dc3d258ca826b2015843404c601f60941fc575b9e",
+      "district_count": 28,
+      "municipality_codes_sha256": "9cf10d3c7ba162133d5ae6d2e488d8343c294499207ab6e51f837e4382f9f5c3",
+      "municipality_count": 265,
+      "ekatte_reference": {
+        "archive": "ekatte_archive_2025",
+        "as_of": "2025-12-31"
+      },
+      "boundaries_reference": {
+        "version": "2024.1",
+        "as_of": "2024-12-31",
+        "source_crs": "EPSG:9391",
+        "lau": {
+          "file": "SU_BG_NSI_LAU_2024_1.gpkg",
+          "layer": "Obshtini_2024_1"
+        },
+        "nuts": {
+          "file": "SU_BG_NSI_NUTS_2024_1.gpkg",
+          "layer": "Oblasti_Regioni",
+          "unit_level": "NUTS3"
+        }
+      }
     }
   },
   "local_reference": {

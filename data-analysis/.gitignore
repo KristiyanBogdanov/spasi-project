@@ -13,3 +13,6 @@ logs/
 .env.*
 *.secret
 .DS_Store
+# Working files of the product pipeline (bundles, state, work tables): never commit
+data/work/
+*.egg-info/

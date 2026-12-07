@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -128,9 +129,29 @@ def to_canonical(parsed: ParsedFile, resource_type: str) -> pd.DataFrame:
     return df[["row_no"] + wanted + [c for c in df.columns if c not in wanted and c != "row_no"]]
 
 
+def _pinned_versions() -> dict[str, str] | None:
+    """Optional pin of the exact content versions to analyse (resource_id -> sha256).
+
+    Set ``SPORTATLAS_PIN_MANIFEST`` to a JSON file ``{"resources": [{"resource_id", "sha256"}]}``.
+    Resources outside the pin are ignored and the pinned content version is used even when a newer
+    one exists, so a past analysis can be rebuilt on exactly the same inputs.
+    """
+    path = os.environ.get("SPORTATLAS_PIN_MANIFEST")
+    if not path:
+        return None
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return {str(r["resource_id"]): r["sha256"] for r in data["resources"]}
+
+
 def load_inventory() -> list[dict]:
-    """All known resources (downloaded or not) plus the local reference files, in a uniform shape."""
+    """All known resources (downloaded or not) plus the local reference files, in a uniform shape.
+
+    ``SPORTATLAS_SKIP_LOCAL_REFERENCE=1`` leaves the locally provided reference files out (the product
+    pipeline uses portal resources only, so that every machine builds from the same inputs).
+    """
     cfg = load_config()
+    pin = _pinned_versions()
+    skip_local = os.environ.get("SPORTATLAS_SKIP_LOCAL_REFERENCE") == "1"
     items: list[dict] = []
     disc_path = EGOV_RAW / "state" / "discovery.json"
     state_path = EGOV_RAW / "state" / "sync_state.json"
@@ -142,6 +163,10 @@ def load_inventory() -> list[dict]:
         info = parse_title(res.get("name", ""))
         st = state["resources"].get(rid, {})
         versions = st.get("versions", [])
+        if pin is not None:
+            if rid not in pin:
+                continue
+            versions = [v for v in versions if v["sha256"] == pin[rid]]
         meta = (disc.get("resource_metadata") or {}).get(rid, {})
         base = {
             "source": "data.egov.bg",
@@ -177,7 +202,7 @@ def load_inventory() -> list[dict]:
                           "duplicate_of": v.get("duplicate_of"), "path": str(path), "content_version": n,
                           "is_latest_content": n == len(versions)})
     local_manifest = LOCAL_REF_RAW / "local_manifest.json"
-    if local_manifest.exists():
+    if local_manifest.exists() and not skip_local and pin is None:
         lm = json.loads(local_manifest.read_text(encoding="utf-8"))
         for f in lm["files"]:
             rtype = ACTIVE if f["kind"] == "active" else DELETED

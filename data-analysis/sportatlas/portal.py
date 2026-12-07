@@ -21,6 +21,14 @@ class PoliteSession:
         self._last = 0.0
         self.request_log: list[dict] = []
 
+    def _retry_delay(self, resp: requests.Response, attempt: int) -> float:
+        """Backoff for a retryable status; a numeric Retry-After header is honoured (capped)."""
+        backoff = self.cfg["backoff_base_s"] * (2**attempt)
+        retry_after = resp.headers.get("Retry-After", "")
+        if retry_after.strip().isdigit():
+            return min(max(float(retry_after), backoff), float(self.cfg.get("max_retry_after_s", 120)))
+        return backoff
+
     def request(self, method: str, url: str, **kwargs) -> requests.Response:
         timeout = (self.cfg["connect_timeout_s"], self.cfg["read_timeout_s"])
         last_exc: Exception | None = None
@@ -35,7 +43,7 @@ class PoliteSession:
                 entry["status"] = resp.status_code
                 self.request_log.append(entry)
                 if resp.status_code in (429, 500, 502, 503, 504) and attempt < self.cfg["max_retries"]:
-                    time.sleep(self.cfg["backoff_base_s"] * (2**attempt))
+                    time.sleep(self._retry_delay(resp, attempt))
                     continue
                 return resp
             except (requests.ConnectionError, requests.Timeout) as exc:

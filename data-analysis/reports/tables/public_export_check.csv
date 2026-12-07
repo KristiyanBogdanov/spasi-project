@@ -1,7 +1,7 @@
 check,value,passed,checked_at
-files_scanned,125,True,2026-12-07T16:18:29Z
-sensitive_value_index_available,True,True,2026-12-07T16:18:29Z
-distinct_sensitive_values_indexed,22612,True,2026-12-07T16:18:29Z
-findings_in_public_artefacts,0,True,2026-12-07T16:18:29Z
-private_paths_visible_to_git,0,True,2026-12-07T16:18:29Z
-public_tables_exported,29,True,2026-12-07T16:18:29Z
+files_scanned,127,True,2026-12-07T22:36:51Z
+sensitive_value_index_available,True,True,2026-12-07T22:36:51Z
+distinct_sensitive_values_indexed,22612,True,2026-12-07T22:36:51Z
+findings_in_public_artefacts,0,True,2026-12-07T22:36:51Z
+private_paths_visible_to_git,0,True,2026-12-07T22:36:51Z
+public_tables_exported,29,True,2026-12-07T22:36:51Z

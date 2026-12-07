@@ -15,36 +15,10 @@ from matplotlib.patches import Patch
 import _bootstrap  # noqa: F401
 from sportatlas import viz
 from sportatlas.common import FIGURES_DIR, NSI_RAW, PROCESSED_PRIVATE, PUBLIC_DIR, TABLES_DIR, ensure_dirs
+from sportatlas.reasons import REASON_BG, REASON_RULES, classify_reason  # noqa: F401
 
 SMALL_BASE = 10
 BASELINES = [("A_2022-04", "W1"), ("A_2025-01", "W2")]  # compared with the latest snapshot
-REASON_RULES = [  # (category, regex on the reason text) - first match wins; several matches => 'multiple'
-    ("membership_terminated_by_federation", r"^Прекратено членство"),
-    ("expelled_by_federation", r"^Изключен"),
-    ("minister_order", r"^Заповед\s*№\s*РД"),
-    ("court_ruling", r"^Определение\s*№"),
-    ("zfvs_new_federation_licence", r"^На основание чл\..*издаване на лиценз"),
-    ("zfvs_article_only", r"^На основание чл\.[^-]*ЗФВС\s*$"),
-]
-REASON_BG = {
-    "membership_terminated_by_federation": "Прекратено членство във федерацията",
-    "expelled_by_federation": "Изключване от федерацията",
-    "minister_order": "Заповед на министъра (във връзка със ЗФВС)",
-    "court_ruling": "Съдебно определение (адм. дело)",
-    "zfvs_new_federation_licence": "ЗФВС – издаден лиценз на друга федерация",
-    "zfvs_article_only": "Само позоваване на член от ЗФВС",
-    "other": "Друго / некатегоризирано",
-    "unknown": "Без посочено основание",
-}
-
-
-def classify_reason(text: str) -> str:
-    if not text:
-        return "unknown"
-    hits = [cat for cat, rx in REASON_RULES if re.search(rx, text)]
-    return hits[0] if len(hits) == 1 else ("multiple" if hits else "other")
-
-
 def hhi(counts: pd.Series) -> float:
     s = counts / counts.sum()
     return float((s ** 2).sum())

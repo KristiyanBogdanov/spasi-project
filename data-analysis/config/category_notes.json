@@ -1,0 +1,40 @@
+{
+  "version": "category-notes-1.0",
+  "note": "Reviewed classification of label changes inside one registry prefix (rules relabelled_within_prefix / renamed_within_prefix of the mapping tables). classification: spelling = orthographic variant, relabelled = the same scope under another name, scope_changed = the category covers more or fewer disciplines than before. Unlisted changes stay 'unreviewed'. Categories are never merged by name similarity.",
+  "sports": [
+    {
+      "prefix": "132",
+      "raw_value": "гимнастика",
+      "canonical_value": "спортна гимнастика",
+      "classification": "relabelled",
+      "reviewed_on": "2026-12-08",
+      "note": "До 02.2020 категорията е вписана като „гимнастика“, след това като „спортна гимнастика“. Същата федерация и същият префикс; третира се като преименуване."
+    },
+    {
+      "prefix": "160",
+      "raw_value": "тенис",
+      "canonical_value": "тенис, падел, пикълбол",
+      "classification": "scope_changed",
+      "reviewed_on": "2026-12-08",
+      "note": "До версията към 10.02.2026 категорията е „тенис“. От версията към 04.05.2026 е „тенис, падел, пикълбол“ – обхватът е разширен. По-широкият обхват не се приписва на по-ранните версии."
+    }
+  ],
+  "federations": [
+    {
+      "prefix": "136",
+      "raw_value": "БЪЛГАРСКА СТРЕЛКОВА ФЕДЕРАЦИЯ",
+      "canonical_value": "Българска федерация по трап, двоен трап и скийт",
+      "classification": "relabelled",
+      "reviewed_on": "2026-12-08",
+      "note": "Във версиите от 01.2025 до 20.11.2025 под този префикс е вписано друго наименование на федерацията; след това отново първоначалното. Спортната категория не се променя."
+    },
+    {
+      "prefix": "403",
+      "raw_value": "БЪЛГАРСКА ФЕДЕРАЦИЯ ПО МАЖОРЕТЕН СПОРТ И БАТОН ТУЪРЛИНГ",
+      "canonical_value": "Българска федерация по мажоретен спорт",
+      "classification": "relabelled",
+      "reviewed_on": "2026-12-08",
+      "note": "По-дългото наименование се среща само във версията към 20.11.2025."
+    }
+  ]
+}

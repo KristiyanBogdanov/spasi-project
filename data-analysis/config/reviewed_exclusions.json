@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "note": "Reviewed exclusions (SY-07). A resource listed here with exactly this SHA-256 is a known, reviewed exception and does not degrade a revision. A changed hash is validated again. Entries are added only by editing this file.",
+  "exclusions": [
+    {
+      "resource_id": "83954",
+      "sha256": "4f94f6052ef22a341ace1f271bae7f5ac4bdc3ff4c282064925bdea5ce555e61",
+      "reason_code": "content_matches_other_type",
+      "decided_on": "2026-12-07",
+      "note": "Titled as the list of deleted clubs as of 23.04.2025 but the file holds the main register. No deleted list exists for that date."
+    }
+  ]
+}
