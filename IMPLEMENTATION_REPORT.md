@@ -95,3 +95,80 @@ $ sportatlas-etl bundle build && sportatlas-etl bundle verify <dir> && sportatla
 5. **Произход.** Повторното изпълнение на анализа в тази сесия: `scripts/verify_reproducibility.py` при Git commit `09b7726` с некомитнати промени в работното дърво (рефакторингът от етап 1); `input_snapshot_index_sha256 = 95b2fb4f…8736b` и `outputs_digest = fbc44462…ad48f` — същите като записаните в `run_metadata.json` от първоначалния анализ (commit `31eeab2`). Независимо повторно изтегляне на данните за тази проверка не е правено: тя е върху същия локален кеш.
 
 **AC-02, 1070 срещу 1073.** Суровият текст „София-град“ в полето за област се среща в 1073 реда на последната версия. При 3 от тях населеното място и общината са в друга област (2 в София-област, 1 в Бургас); правилото „двете съвпадащи полета надделяват“ ги отнася там с флаг `district_corrected`. Нормализираната стойност за област София (столица) и за Столична община е 1070.
+
+### Етап 2 — Bootstrap и Compose
+
+Направено: `ops/docker/etl.Dockerfile`, `api.Dockerfile`, `web.Dockerfile`, `nginx.conf`, `ops/db/init/01-api-role.sh`, `compose.yaml` (услуги `db`, `migrate`, `bootstrap`, `api`, `web`, профили `tools` и `scheduler`), `compose.test.yaml` (fixture стек със собствен том и директория), `.dockerignore` (в образите не влизат данни, тестове, архивният демографски код и скриптовете само за анализа). Образите `api` и `web` се изграждат в етапи 3 и 4.
+
+Шестте изисквания към bootstrap (§8.2) — доказателства:
+
+**(а) Тази машина, съществуващ кеш** — `docker compose up -d db migrate bootstrap` (реални данни, 08.12.2026):
+
+```text
+[bootstrap] step 2/9 reference: ekatte_archive_2025 cached (sha256 ok)        (и останалите 5 файла)
+[bootstrap] step 3/9 discover: listing complete: 60 resources
+[bootstrap] step 4/9 registry: incremental: planned 0, accepted 0, unchanged 0, quarantined 0, reviewed exclusions 0, failed 0, duplicates 0, vanished 0
+[bootstrap] step 5/9 pipeline: inputs unchanged since the last successful run; skipped
+[bootstrap] step 6/9 bundle: bundle r-faf7672ba90e already built and verified; reused
+[bootstrap] step 7/9 publish: revision r-faf7672ba90e published
+[bootstrap] step 8/9 catalog: catalogue names loaded for r-faf7672ba90e: 5344 rows, 0 withheld
+[bootstrap] DONE revision r-faf7672ba90e published in 0m06s (status: ok, network requests: 4)
+
+# второ пускане: 2 s, без нито една заявка
+[bootstrap] step 1/9 preflight: source=portal offline=False catalog=on
+[bootstrap] Bootstrap already completed (revision r-faf7672ba90e); skipping
+```
+
+**(б) Fixture режим** — `compose.test.yaml`, само синтетични данни; всеки сценарий започва от изтрит том и празна директория:
+
+```text
+--- 1 clean start (FIXTURE_SCENARIO=base) exit=0
+[bootstrap] step 4/9 registry: backfill: planned 9, accepted 8, unchanged 0, quarantined 0, reviewed exclusions 1, failed 0, duplicates 0, vanished 0
+[bootstrap] DONE revision r-947ed5ba1ce1 published in 0m02s (status: ok, network requests: 12)
+--- 2 restart (skip) (FIXTURE_SCENARIO=base) exit=0
+[bootstrap] Bootstrap already completed (revision r-947ed5ba1ce1); skipping
+--- 3 source unavailable (FIXTURE_SCENARIO=source_down) exit=1
+[bootstrap] FAILED at step 3/9 (discover): accepted files and the current revision (if any) are untouched
+[bootstrap] ERROR source_unavailable: the portal API could not be reached (source_unavailable) | what to do: nothing was changed; check the connection and re-run `docker compose up bootstrap` (or `sportatlas-etl sync`)
+--- 3b recovery (FIXTURE_SCENARIO=base) exit=0
+[bootstrap] step 4/9 registry: backfill: planned 9, accepted 8, unchanged 0, quarantined 0, reviewed exclusions 1, failed 0, duplicates 0, vanished 0
+[bootstrap] DONE revision r-bedd62c1a3ed published in 0m02s (status: ok, network requests: 12)
+--- 4 interrupted download (FIXTURE_SCENARIO=interrupt_after:4) exit=1
+[bootstrap] interrupted; accepted files and state are on disk, re-run to continue
+accepted files on disk: 4
+--- 4b resume (FIXTURE_SCENARIO=base) exit=0
+[bootstrap] step 4/9 registry: incremental: planned 5, accepted 4, unchanged 0, quarantined 0, reviewed exclusions 1, failed 0, duplicates 0, vanished 0
+[bootstrap] DONE revision r-8297c2305105 published in 0m02s (status: ok, network requests: 8)
+--- 5 corrupted resource (FIXTURE_SCENARIO=truncated_resource) exit=2
+[bootstrap] step 4/9 registry: backfill: planned 10, accepted 8, unchanged 0, quarantined 1, reviewed exclusions 1, failed 0, duplicates 0, vanished 0
+[bootstrap] resource 900062 is excluded (unparseable_csv); the revision will be marked degraded
+[bootstrap] DONE revision r-b95de12f741a published in 0m02s (status: degraded, network requests: 13)
+--- 6 resource that cannot be downloaded (FIXTURE_SCENARIO=html_resource) exit=2
+[bootstrap] step 4/9 registry: backfill: planned 10, accepted 8, unchanged 0, quarantined 1, reviewed exclusions 1, failed 0, duplicates 0, vanished 0
+[bootstrap] INCOMPLETE 1 resource(s) could not be downloaded: 900061 (html_instead_of_csv). Nothing was published. What to do: re-run `docker compose up bootstrap` (only the missing files are downloaded), or set BOOTSTRAP_ALLOW_PA
+```
+
+Същите сценарии (и още: непълна пагинация, сменена схема, грешен тип, рязък спад на редовете, паралелно изпълнение, офлайн режим, прегледано изключение) са автоматични тестове в `backend/tests/etl/test_bootstrap.py` и `test_sync.py`.
+
+**(в) Еднократно реално чисто зареждане** — празна временна директория извън репото и отделен Compose проект (`sportatlas-clean`) с празен том; каталогът изключен:
+
+```text
+clean bootstrap exit=0 wall=109s
+[bootstrap] step 2/9 reference: ekatte_archive_2022 downloaded (sha256 ok)     (и останалите 5 файла — всичките съвпадат със закрепените хешове)
+[bootstrap] step 3/9 discover: listing complete: 60 resources
+[bootstrap] step 4/9 registry: backfill: planned 60, accepted 59, unchanged 0, quarantined 0, reviewed exclusions 1, failed 0, duplicates 1, vanished 0
+[bootstrap] step 5/9 pipeline: profile.py ok in 11.1s - profile: inventory=59 analysis_snapshots=59 (active=43, deleted=16) active_rows=132036 deleted_rows=5399
+[bootstrap] step 6/9 bundle: 43 active snapshots, 16 deletion lists, 132036 rows -> r-faf7672ba90e
+[bootstrap] step 6/9 bundle: verify: 46 checks, 0 failed; privacy scan 0 findings
+[bootstrap] step 7/9 publish: revision r-faf7672ba90e published
+[bootstrap] DONE revision r-faf7672ba90e published in 1m44s (status: ok, network requests: 70)
+```
+
+- 70 заявки общо: 6 към НСИ, 4 към API-то на портала (набор, условия, две страници на списъка), 60 изтегляния; най-много една заявка в секунда. Изтеглени около 130 MB.
+- Чистото зареждане дава **същата ревизия** `r-faf7672ba90e` като локалния кеш от анализа: идентификаторът зависи само от входовете, правилата и справочниците.
+- Ресурс 83954 е разпознат като прегледано изключение още при първото изтегляне и не деградира ревизията.
+- След проверката временната директория (59 сурови файла с лични данни) и томът на временната база са изтрити. Това е единственото пълно реално изтегляне в тази сесия.
+
+Съответствие с §8.2: (1) всички исторически ресурси — (в); (2) ЕКАТТЕ и граници от НСИ — (в); (3) валидиране, нормализация, минимизация и публикуване — (а) и (в); (4) пропускане при следващ старт — (а) и (б.2); (5) прекъсване и неуспешни изтегляния без загуба — (б.3), (б.4), (б.6); (6) напредък и диагностика — логовете по-горе и `ops.app_state['bootstrap']`, който интерфейсът показва.
+
+Бележка за потребителя на контейнерите: ETL услугите работят с UID/GID от `SPORTATLAS_UID`/`SPORTATLAS_GID` (по подразбиране 1000:1000; `make up` подава тези на текущия потребител). На macOS с Docker Desktop собствеността на файловете в директорията с данни остава на потребителя на хоста; `git status` остава чист.

@@ -22,9 +22,17 @@ TOTAL = len(STEP_NAMES) + 1  # + preflight
 TAG = "bootstrap"
 
 
-def sync_catalog(settings: Settings, engine: Engine, log_tag: str = TAG) -> str:
+def sync_catalog(settings: Settings, engine: Engine, log_tag: str = TAG, only_if_needed: bool = False) -> str:
     """Bring ``catalog.club_name`` in line with the flag: loaded when enabled, empty when disabled."""
     from .catalog import clear_catalog, load_catalog
+
+    if settings.catalog_enabled and only_if_needed:
+        with engine.connect() as conn:
+            loaded = conn.execute(
+                text("SELECT count(*) FROM catalog.club_name c JOIN core.revision r USING (revision_id) WHERE r.is_current")
+            ).scalar()
+        if loaded:
+            return "loaded"
 
     if not settings.catalog_enabled:
         with engine.connect() as conn:
@@ -123,7 +131,7 @@ def run_bootstrap(
             boot = get_state(conn, "bootstrap", {}) or {}
         if cur and boot.get("completed_at") and cur["data_mode"] == settings.bootstrap_source and not force:
             say(TAG, f"Bootstrap already completed (revision {cur['revision_id']}); skipping")
-            sync_catalog(settings, engine)
+            sync_catalog(settings, engine, only_if_needed=True)
             return 0
         rec = RunRecorder(engine, "bootstrap", "offline" if offline else settings.bootstrap_source)
         step_no = 1

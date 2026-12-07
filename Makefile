@@ -13,10 +13,10 @@ help:
 venv: ## create backend/.venv with the ETL and dev dependencies
 	python3 -m venv backend/.venv
 	backend/.venv/bin/pip install -q --upgrade pip
-	backend/.venv/bin/pip install -q -e data-analysis -e "backend[etl,dev]"
+	backend/.venv/bin/pip install -q -e "data-analysis[geo,dev]" -e "backend[etl,dev]"
 
 up: ## build and start the application (first start downloads and loads the data)
-	$(COMPOSE) up --build -d
+	SPORTATLAS_UID=$$(id -u) SPORTATLAS_GID=$$(id -g) GIT_COMMIT=$$(git rev-parse --short HEAD 2>/dev/null || echo unknown) $(COMPOSE) up --build -d
 	@echo "SportAtlas BG: http://localhost:$${WEB_PORT:-8080}  (progress: make logs)"
 
 down: ## stop the application (data and database volume are kept)
