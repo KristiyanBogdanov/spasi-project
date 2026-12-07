@@ -197,8 +197,27 @@ def step_git_files(index) -> bool:
             hits += [(h["kind"], h["position"]) for h in scan_text(text, index) if h["kind"].startswith("registry_")]
         for kind, pos in hits:
             problems.append(f"{rel}:{text.count(chr(10), 0, pos) + 1} {kind}")
+    # the built frontend (what a browser actually receives) is scanned as well when it exists
+    dist = REPO / "frontend" / "dist"
+    built = 0
+    if dist.exists():
+        for f in sorted(
+            x for x in dist.rglob("*") if x.is_file() and x.suffix.lower() in (".js", ".css", ".html", ".json", ".svg")
+        ):
+            text = f.read_text(encoding="utf-8", errors="replace")
+            built += 1
+            hits = [(k, pos) for k, pos in _pattern_hits(text) if k == "email_pattern"]
+            if index:
+                hits += [
+                    (h["kind"], h["position"])
+                    for h in scan_text(text, index)
+                    if h["kind"].startswith("registry_") and h["kind"] != "registry_eik_value"
+                ]
+            for kind, _pos in hits:
+                problems.append(f"{f.relative_to(REPO)} {kind}")
     out(
-        f"2/5 git-visible files: scanned {scanned}, findings {len(problems)}, private paths visible {len(private)}"
+        f"2/5 git-visible files: scanned {scanned} (+{built} built frontend files), findings {len(problems)}, "
+        f"private paths visible {len(private)}"
         + ("" if index else " (sensitive-value index unavailable: raw cache missing - patterns only)")
     )
     for p in problems[:20]:

@@ -272,3 +272,35 @@ E2E тестовете сравняват интерфейса с API-то на 
 4. **TypeScript 5.9 вместо 7.0:** `typescript-eslint` и `openapi-typescript` още не поддържат TypeScript 7; избрана е последната съвместима версия.
 5. **Собствен компонент за съобщения** вместо `Alert` на Mantine, за да се използват само цветовете за състояния от схемата „Атлас“; стандартните цветови променливи на Mantine са пренасочени към схемата.
 6. **Таблицата на сравненията е видима и под графиката**, не само зад превключвателя, защото носи A, B, разликата и относителната промяна.
+
+### Етап 6 — Синхронизация
+
+`sportatlas-etl sync` (режими `incremental`, `backfill`, `recheck`; `--dry-run`, `--replay-quarantine`, `--allow-partial`), правилата за публикуване, ревизии и задържане, `schedule`, лентата за по-нова ревизия и разделът „Състояние на обновяването“ са реализирани в етапи 1–5 и са покрити от `backend/tests/etl/test_sync.py` (14 теста), `tests/api/test_api.py::test_revision_handling_current_old_withdrawn_unknown` и `e2e/tests/revision.spec.ts`.
+
+**Една реална incremental проверка към портала** (08.12.2026, локалният стек с реалните данни):
+
+```text
+$ docker compose run --rm etl sportatlas-etl sync --mode incremental
+[sync] listing complete: 60 resources
+[sync] incremental: planned 0, accepted 0, unchanged 0, quarantined 0, reviewed exclusions 0, failed 0, duplicates 0, vanished 0
+[sync] checked: no new data (current revision r-faf7672ba90e is up to date)
+exit=0
+
+GET /api/v1/status → status ok · scheduler disabled · last_checked_at 2026-12-07T23:45:44Z · last_successful_publish_at 2026-12-07T23:08:24Z
+                     latest_snapshot_label 2026-09-25 · resources {accepted: 59, reviewed_exclusion: 1} · runs: sync/incremental no_change (4 заявки)
+```
+
+4 заявки (набор, условия, две страници на списъка), нито едно изтегляне: в портала няма нов или променен ресурс спрямо 07.12.2026. Проверката промени само `last_checked_at`; датата на последното публикуване остана същата.
+
+**Scheduler (изключен по подразбиране) и защита от масово изтегляне:**
+
+```text
+$ docker compose --profile scheduler run --rm scheduler
+[scheduler] SYNC_SCHEDULER_ENABLED=false: the scheduler is disabled and exits without contacting the portal
+$ docker compose run --rm etl sportatlas-etl sync --mode backfill
+[sync] ERROR bulk_download_not_confirmed: --mode backfill downloads many files | what to do: add --i-understand-bulk-download if this is intended
+```
+
+**Сценарий 4 от SRS §13 — само във fixture режим** (`e2e/tests/revision.spec.ts`, синтетични данни): (1) нов валиден ресурс → публикувана е нова ревизия, обикновеното разглеждане показва новата версия, а старият споделен линк в нов контекст на браузъра връща същите числа и показва лентата „Налична е по-нова“; (2) повторна синхронизация → `no_change`, датата на последното публикуване не се променя; (3) нов повреден ресурс (отрязан CSV) → кодът на изход е 2, данните и числата остават същите, състоянието е `degraded` с код на причината `unparseable_csv`, без стойности от редове.
+
+AC-13 по подточки: нова валидна версия публикува (`test_new_valid_version_publishes_a_new_revision_and_repeat_is_a_noop`); повторение без дубликат (същият тест); същият идентификатор с нов хеш (`test_same_id_changed_hash_…`); грешен тип, сменена схема, отрязан CSV (`test_malformed_new_resource_never_replaces_valid_data`); HTML (`test_html_instead_of_csv_is_pending_not_published`, `test_pending_resource_blocks_publication_…`); непълна пагинация и недостъпен източник с възстановяване (`test_source_down_and_incomplete_listing_keep_the_current_revision`); паралелно изпълнение (`test_concurrent_sync_is_rejected`).

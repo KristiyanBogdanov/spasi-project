@@ -232,3 +232,21 @@ def test_scheduler_refuses_to_run_when_disabled(env, monkeypatch, capsys):
     now = datetime(2026, 12, 8, 2, 0, tzinfo=TZ)
     assert next_run(now, "03:00").isoformat().startswith("2026-12-08T03:00")
     assert next_run(now.replace(hour=4), "03:00").isoformat().startswith("2026-12-09T03:00")
+
+
+def test_replay_quarantine_revalidates_without_the_network(fx_env):
+    """A quarantined payload is re-checked from disk; a still-invalid file stays out and nothing is downloaded."""
+    settings, engine = fx_env()
+    assert bootstrap(settings, engine, {"unreviewed"})[0] == 2
+    first = cur(engine)
+    code, transport = sync(settings, engine, {"unreviewed"}, replay_quarantine=True)
+    assert transport.request_count == 0 and transport.downloads == 0
+    assert code in (0, 2) and cur(engine)["revision_id"] == first["revision_id"]
+    with engine.connect() as conn:
+        status = conn.execute(
+            text(
+                "SELECT validation_status FROM core.source_resource sr JOIN core.revision r USING (revision_id) "
+                "WHERE r.is_current AND sr.resource_id = '900050'"
+            )
+        ).scalar()
+    assert status == "quarantined"
