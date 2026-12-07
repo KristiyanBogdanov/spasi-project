@@ -72,6 +72,35 @@ def _git_state() -> dict:
     return {"git_commit": os.environ.get("SPORTATLAS_GIT_COMMIT", "unknown"), "dirty": None}
 
 
+def _source_info(settings: Settings, data_mode: str) -> dict:
+    """Publisher, dataset and licence as stated by the portal (shown with every result)."""
+    from .runtime import source_config
+
+    cfg = source_config(settings)
+    disc = read_json(settings.egov_raw / "state" / "discovery.json", {}) or {}
+    dataset = disc.get("dataset") or {}
+    terms = (disc.get("terms_of_use") or {}).get("name")
+    if data_mode == "fixture":
+        return {
+            "publisher": (dataset.get("org") or {}).get("name"),
+            "dataset_name": dataset.get("name"),
+            "dataset_id": dataset.get("uri"),
+            "dataset_url": None,
+            "license": terms,
+            "license_url": None,
+            "portal": None,
+        }
+    return {
+        "publisher": (dataset.get("org") or {}).get("name"),
+        "dataset_name": dataset.get("name"),
+        "dataset_id": cfg["egov"]["dataset_uri"],
+        "dataset_url": cfg["egov"]["dataset_page"],
+        "license": terms,
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.bg",
+        "portal": cfg["egov"]["source"],
+    }
+
+
 def _dense_keys(df, value_col: str, seq_col: str) -> dict:
     """Deterministic surrogate keys: order by (first snapshot in which the value was seen, value)."""
     first = df.groupby(value_col)[seq_col].min().reset_index().sort_values([seq_col, value_col])
@@ -466,6 +495,7 @@ def build_bundle(
         "geo_sources": geo_sources,
         "warnings": sorted(warnings, key=lambda w: (w["code"], w.get("detail", ""))),
         "data_mode": data_mode,
+        "source": _source_info(settings, data_mode),
         "degraded": selection.degraded,
         "latest_active_label": str(latest["snapshot_label"]),
         "inputs": sorted(selection.pin, key=lambda p: p["snapshot_id"]),

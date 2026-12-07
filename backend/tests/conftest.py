@@ -170,3 +170,107 @@ def reload_settings(monkeypatch, **env: str) -> Settings:
     for key, value in env.items():
         monkeypatch.setenv(key, value)
     return load_settings()
+
+
+# ------------------------------------------------------------------------------------------------
+# Longer-lived environments (module/session scope) for read-only API and domain tests
+# ------------------------------------------------------------------------------------------------
+class EnvFactory:
+    """Creates fixture-mode environments (own database + data dir) that outlive a single test."""
+
+    def __init__(self, pg_server, tmp_root: Path):
+        self.pg_server, self.tmp_root = pg_server, tmp_root
+        host, port = pg_server
+        owner_pw = os.environ.get("TEST_PG_OWNER_PASSWORD", OWNER_PW)
+        self.admin = create_engine(
+            f"postgresql+psycopg://sportatlas_owner:{owner_pw}@{host}:{port}/postgres", isolation_level="AUTOCOMMIT"
+        )
+        self.created: list[str] = []
+        self.engines: list = []
+
+    def make(self, **env: str):
+        from sportatlas_app.db.engine import owner_engine
+        from sportatlas_app.etl.cli import cmd_db_migrate
+        from sportatlas_app.etl.runtime import configure_logging, prepare_environment
+
+        name = f"t_{uuid.uuid4().hex[:12]}"
+        with self.admin.connect() as conn:
+            conn.exec_driver_sql(f"CREATE DATABASE {name}")
+        self.created.append(name)
+        with pytest.MonkeyPatch.context() as mp:
+            settings = make_settings(mp, self.pg_server, name, self.tmp_root / name / "data", **env)
+            configure_logging("WARNING")
+            prepare_environment(settings)
+            cmd_db_migrate(settings, None)
+        engine = owner_engine(settings)
+        self.engines.append(engine)
+        return settings, engine
+
+    def close(self) -> None:
+        for e in self.engines:
+            e.dispose()
+        for name in self.created:
+            with self.admin.connect() as conn:
+                conn.exec_driver_sql(f"DROP DATABASE IF EXISTS {name} WITH (FORCE)")
+        self.admin.dispose()
+
+
+@pytest.fixture(scope="session")
+def env_factory(pg_server, tmp_path_factory):
+    factory = EnvFactory(pg_server, tmp_path_factory.mktemp("envs"))
+    yield factory
+    factory.close()
+
+
+class ApiEnv:
+    def __init__(self, settings, engine):
+        from fastapi.testclient import TestClient
+        from sqlalchemy import create_engine as mk
+
+        from sportatlas_app.api.main import create_app
+        from sportatlas_app.etl.fixture_source import World
+
+        self.settings, self.engine = settings, engine
+        self.api_engine = mk(settings.api_url)
+        self.app = create_app(settings, engine=self.api_engine)
+        self.client = TestClient(self.app)
+        self.world = World()
+
+    def get(self, path: str, **params):
+        return self.client.get("/api/v1" + path, params={k: v for k, v in params.items() if v is not None})
+
+    def ok(self, path: str, **params):
+        r = self.get(path, **params)
+        assert r.status_code == 200, (path, params, r.status_code, r.text[:300])
+        return r.json()
+
+    def refresh(self) -> None:
+        """Forget cached responses and dimensions (after a new publication in the same process)."""
+        from sportatlas_app.domain.context import clear_dimension_cache
+
+        self.app.state.cache.clear()
+        clear_dimension_cache()
+
+
+@pytest.fixture(scope="session")
+def api(env_factory):
+    """Fixture data, catalogue OFF (the default mode)."""
+    from tests.etl.helpers import bootstrap
+
+    settings, engine = env_factory.make()
+    assert bootstrap(settings, engine)[0] == 0
+    env = ApiEnv(settings, engine)
+    yield env
+    env.api_engine.dispose()
+
+
+@pytest.fixture(scope="session")
+def api_catalog(env_factory):
+    """Fixture data, catalogue ON (synthetic names only)."""
+    from tests.etl.helpers import bootstrap
+
+    settings, engine = env_factory.make(CATALOG_ENABLED="true")
+    assert bootstrap(settings, engine)[0] == 0
+    env = ApiEnv(settings, engine)
+    yield env
+    env.api_engine.dispose()

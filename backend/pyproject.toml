@@ -22,7 +22,7 @@ dependencies = [
 etl = ["tzdata>=2025.1"]
 dev = [
     "pytest==9.2.0",
-    "httpx==0.29.0",
+    "httpx2==2.18.1",
     "ruff==0.17.6",
     "mypy==2.4.1",
     "pip-audit==2.10.1",
