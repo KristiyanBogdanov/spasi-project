@@ -1,0 +1,11 @@
+metric,value
+deletion_records_distinct_across_all_lists,739.0
+in_latest_list,725.0
+no_longer_in_latest_list,14.0
+of_which_reinstated_in_active_register,12.0
+with_usable_date,675.0
+date_equals_registration_date_excluded,52.0
+date_sequential_autofill_excluded,12.0
+placeholder_registration_number,125.0
+rows_summed_over_all_lists_NOT_a_count_of_events,5399.0
+legal_entities_of_matched_records_active_later_under_other_number,120.0

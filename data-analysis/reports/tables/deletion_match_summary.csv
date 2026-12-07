@@ -1,0 +1,7 @@
+match_status,match_rule,deletion_records,in_latest_list,share_of_records,rules_version
+ambiguous,placeholder_regno:multiple_candidates,2,2,0.0027,identity-1.0
+confirmed,regno+name+seat,580,566,0.7848,identity-1.0
+probable,placeholder_regno:prefix+name+seat_unique_candidate,114,114,0.1543,identity-1.0
+probable,regno_never_observed_active:prefix+name+seat_unique_candidate,3,3,0.0041,identity-1.0
+unmatched,placeholder_regno,9,9,0.0122,identity-1.0
+unmatched,regno_never_observed_active,31,31,0.0419,identity-1.0

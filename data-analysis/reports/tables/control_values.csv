@@ -1,0 +1,13 @@
+file_kind,metric,expected,observed,match
+active,rows,4487,4487,True
+active,cols,17,17,True
+active,distinct_registration_no,4487,4487,True
+active,distinct_eik,4481,4481,True
+active,distinct_sport,109,109,True
+active,distinct_district,28,28,True
+active,sha256_equals_portal_resource,identical bytes,129493,True
+deleted,rows,725,725,True
+deleted,cols,7,7,True
+deleted,distinct_registration_no,603,603,True
+deleted,distinct_sport,46,46,True
+deleted,sha256_equals_portal_resource,identical bytes,129492,True

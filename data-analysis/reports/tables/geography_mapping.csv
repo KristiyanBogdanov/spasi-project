@@ -1,0 +1,750 @@
+seat_raw,municipality_raw,district_raw,settlement_ekatte,municipality_code,district_code,geo_level,geo_method,geo_flags,rows_total,first_seen,last_seen,municipality_name_ekatte,district_name_ekatte,ekatte_version,mapping_version
+гр. Айтос,Айтос,Бургас,00151,BGS01,BGS,settlement,exact,,325,2019-12,2026-09-25,Айтос,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Бургас,Бургас,Бургас,07079,BGS04,BGS,settlement,exact,,4673,2019-07,2026-09-25,Бургас,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Бургас,Бургас,София-град,07079,BGS04,BGS,settlement,settlement+municipality,district_corrected,37,2020-01,2026-09-25,Бургас,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Българово,Бургас,Бургас,07332,BGS04,BGS,settlement,exact,,10,2025-01,2026-09-25,Бургас,Бургас,ekatte_archive_2025,mapping-1.0
+кв. Ветрен,Бургас,Бургас,,BGS04,BGS,municipality,municipality+district,seat_is_not_a_settlement,3,2020-06,2020-08,Бургас,Бургас,ekatte_archive_2025,mapping-1.0
+с. Братово,Бургас,Бургас,06152,BGS04,BGS,settlement,exact,,38,2019-12,2026-09-25,Бургас,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Средец,Средец,Бургас,17974,BGS06,BGS,settlement,exact,,138,2019-07,2026-09-25,Средец,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Камено,Камено,Бургас,35883,BGS08,BGS,settlement,exact,,56,2020-05,2026-09-25,Камено,Бургас,ekatte_archive_2025,mapping-1.0
+с. Русокастро,Камено,Бургас,63478,BGS08,BGS,settlement,exact,,22,2020-06,2022-04,Камено,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Карнобат,Карнобат,Бургас,36525,BGS09,BGS,settlement,exact,,147,2019-10,2026-09-25,Карнобат,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Малко Търново,Малко Търново,Бургас,46663,BGS12,BGS,settlement,exact,,10,2025-01,2026-09-25,Малко Търново,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Царево,Царево,Бургас,48619,BGS13,BGS,settlement,exact,,208,2019-11,2026-09-25,Царево,Бургас,ekatte_archive_2025,mapping-1.0
+с. Резово,Царево,Бургас,62459,BGS13,BGS,settlement,exact,,5,2025-11-20,2026-09-25,Царево,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Несебър,Несебър,Бургас,51500,BGS15,BGS,settlement,exact,,796,2019-07,2026-09-25,Несебър,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Обзор,Несебър,Бургас,53045,BGS15,BGS,settlement,exact,,64,2020-05,2026-09-25,Несебър,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Свети Влас,Несебър,Бургас,11538,BGS15,BGS,settlement,exact,,45,2020-03,2026-09-25,Несебър,Бургас,ekatte_archive_2025,mapping-1.0
+с. Кошарица,Несебър,Бургас,39164,BGS15,BGS,settlement,exact,,52,2020-01,2026-09-25,Несебър,Бургас,ekatte_archive_2025,mapping-1.0
+с. Равда,Несебър,Бургас,61056,BGS15,BGS,settlement,exact,,28,2020-10,2026-09-25,Несебър,Бургас,ekatte_archive_2025,mapping-1.0
+с. Тънково,Несебър,Бургас,73571,BGS15,BGS,settlement,exact,,30,2020-08,2026-09-25,Несебър,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Ахелой,Поморие,Бургас,00833,BGS17,BGS,settlement,exact,,34,2020-04,2026-09-25,Поморие,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Ахелой,Поморие,Благоевград,00833,BGS17,BGS,settlement,settlement+municipality,district_corrected,29,2020-09,2026-09-25,Поморие,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Каблешково,Поморие,Бургас,35033,BGS17,BGS,settlement,exact,,21,2020-07,2022-04,Поморие,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Поморие,Поморие,Бургас,57491,BGS17,BGS,settlement,exact,,615,2019-10,2026-09-25,Поморие,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Поморие,Бургас,Бургас,57491,BGS17,BGS,settlement,settlement+district,municipality_corrected,1,2025-04-23,2025-04-23,Поморие,Бургас,ekatte_archive_2025,mapping-1.0
+с. Зайчар,Руен,Бургас,30243,BGS18,BGS,settlement,exact,,21,2020-07,2022-04,Руен,Бургас,ekatte_archive_2025,mapping-1.0
+с. Руен,Руен,Бургас,63224,BGS18,BGS,settlement,exact,,37,2020-01,2026-09-25,Руен,Бургас,ekatte_archive_2025,mapping-1.0
+с. Череша,Руен,Бургас,80563,BGS18,BGS,settlement,exact,,19,2020-09,2022-04,Руен,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Созопол,Созопол,Бургас,67800,BGS21,BGS,settlement,exact,,149,2019-11,2026-09-25,Созопол,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Черноморец,Созопол,Бургас,81178,BGS21,BGS,settlement,exact,,10,2025-01,2026-09-25,Созопол,Бургас,ekatte_archive_2025,mapping-1.0
+с. Равна гора,Созопол,Бургас,61114,BGS21,BGS,settlement,exact,,37,2020-01,2026-09-25,Созопол,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Сунгурларе,Сунгурларе,Бургас,70247,BGS23,BGS,settlement,exact,,52,2019-11,2026-09-25,Сунгурларе,Бургас,ekatte_archive_2025,mapping-1.0
+с. Манолич,Сунгурларе,Бургас,47096,BGS23,BGS,settlement,exact,,27,2020-01,2022-04,Сунгурларе,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Приморско,Приморско,Бургас,58356,BGS27,BGS,settlement,exact,,199,2019-12,2026-09-25,Приморско,Бургас,ekatte_archive_2025,mapping-1.0
+с. Веселие,Приморско,Бургас,10731,BGS27,BGS,settlement,exact,,10,2025-01,2026-09-25,Приморско,Бургас,ekatte_archive_2025,mapping-1.0
+гр. Банско,Банско,Благоевград,02676,BLG01,BLG,settlement,exact,,358,2019-10,2026-09-25,Банско,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Добринище,Банско,Благоевград,21498,BLG01,BLG,settlement,exact,,66,2019-11,2026-09-25,Банско,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Белица,Белица,Благоевград,03504,BLG02,BLG,settlement,exact,,38,2020-06,2026-09-25,Белица,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Благоевград,Благоевград,Благоевград,04279,BLG03,BLG,settlement,exact,,1637,2019-07,2026-09-25,Благоевград,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Благоевград,Благоевград,Бургас,04279,BLG03,BLG,settlement,settlement+municipality,district_corrected,38,2019-12,2026-09-25,Благоевград,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Бистрица,Благоевград,Благоевград,04217,BLG03,BLG,settlement,exact,,1,2026-09-25,2026-09-25,Благоевград,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Зелендол,Благоевград,Благоевград,30702,BLG03,BLG,settlement,exact,,42,2020-03,2026-09-25,Благоевград,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Логодаж,Благоевград,Благоевград,68792,BLG03,BLG,settlement,exact,,10,2025-01,2026-09-25,Благоевград,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Падеш,Благоевград,Благоевград,55107,BLG03,BLG,settlement,exact,,16,2025-01,2026-09-25,Благоевград,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Покровник,Благоевград,Благоевград,57159,BLG03,BLG,settlement,exact,,36,2020-02,2026-09-25,Благоевград,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Рилци,Благоевград,Благоевград,62699,BLG03,BLG,settlement,exact,,31,2020-07,2026-09-25,Благоевград,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Гоце Делчев,Гоце Делчев,Благоевград,17395,BLG11,BLG,settlement,exact,,532,2019-12,2026-09-25,Гоце Делчев,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Брезница,Гоце Делчев,Благоевград,06306,BLG11,BLG,settlement,exact,,22,2020-06,2022-04,Гоце Делчев,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Корница,Гоце Делчев,Благоевград,38666,BLG11,BLG,settlement,exact,,37,2020-01,2026-09-25,Гоце Делчев,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Мусомища,Гоце Делчев,Благоевград,,BLG11,BLG,municipality,municipality+district,settlement_not_found,10,2021-07,2022-04,Гоце Делчев,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Дебрен,Гърмен,Благоевград,20331,BLG13,BLG,settlement,exact,,40,2020-08,2026-09-25,Гърмен,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Огняново,Гърмен,Благоевград,53326,BLG13,BLG,settlement,exact,,29,2020-09,2026-09-25,Гърмен,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Рибново,Гърмен,Благоевград,62640,BLG13,BLG,settlement,exact,,32,2020-06,2026-09-25,Гърмен,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Кресна,Кресна,Благоевград,14492,BLG28,BLG,settlement,exact,,75,2019-10,2026-09-25,Кресна,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Петрич,Петрич,Благоевград,56126,BLG33,BLG,settlement,exact,,455,2019-11,2026-09-25,Петрич,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Беласица,Петрич,Благоевград,03294,BLG33,BLG,settlement,exact,,21,2020-07,2022-04,Петрич,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Марикостиново,Петрич,Благоевград,47189,BLG33,BLG,settlement,exact,,10,2025-01,2026-09-25,Петрич,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Митино,Петрич,Благоевград,48458,BLG33,BLG,settlement,exact,,30,2020-04,2025-11-20,Петрич,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Първомай,Петрич,Благоевград,59077,BLG33,BLG,settlement,exact,,41,2020-07,2026-09-25,Петрич,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Самуилово,Петрич,Благоевград,65293,BLG33,BLG,settlement,exact,,67,2020-03,2026-09-25,Петрич,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Разлог,Разлог,Благоевград,61813,BLG37,BLG,settlement,exact,,281,2020-02,2026-09-25,Разлог,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Баня,Разлог,Благоевград,02693,BLG37,BLG,settlement,exact,,47,2019-11,2026-09-25,Разлог,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Бачево,Разлог,Благоевград,02960,BLG37,BLG,settlement,exact,,22,2020-09,2026-09-25,Разлог,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Годлево,Разлог,Благоевград,15326,BLG37,BLG,settlement,exact,,26,2020-08,2025-11-20,Разлог,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Горно Драглище,Разлог,Благоевград,16754,BLG37,BLG,settlement,exact,,30,2020-08,2026-09-25,Разлог,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Елешница,Разлог,Благоевград,27293,BLG37,BLG,settlement,exact,,20,2020-08,2022-04,Разлог,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Сандански,Сандански,Благоевград,65334,BLG40,BLG,settlement,exact,,751,2019-07,2026-09-25,Сандански,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Дамяница,Сандански,Благоевград,20105,BLG40,BLG,settlement,exact,,32,2020-06,2026-09-25,Сандански,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Лебница,Сандански,Благоевград,43181,BLG40,BLG,settlement,exact,,30,2020-08,2026-09-25,Сандански,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Поленица,Сандански,Благоевград,57176,BLG40,BLG,settlement,exact,,31,2020-07,2026-09-25,Сандански,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Склаве,Сандански,Благоевград,66785,BLG40,BLG,settlement,exact,,32,2020-06,2026-09-25,Сандански,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Вълкосел,Сатовча,Благоевград,12499,BLG42,BLG,settlement,exact,,33,2020-05,2026-09-25,Сатовча,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Кочан,Сатовча,Благоевград,39089,BLG42,BLG,settlement,exact,,51,2020-09,2026-09-25,Сатовча,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Симитли,Симитли,Благоевград,66460,BLG44,BLG,settlement,exact,,87,2020-02,2026-09-25,Симитли,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Долно Осеново,Симитли,Благоевград,22753,BLG44,BLG,settlement,exact,,29,2020-09,2026-09-25,Симитли,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Крупник,Симитли,Благоевград,40052,BLG44,BLG,settlement,exact,,31,2020-07,2026-09-25,Симитли,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Полена,Симитли,Благоевград,57162,BLG44,BLG,settlement,exact,,23,2021-04,2026-09-25,Симитли,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Полето,Симитли,Благоевград,57203,BLG44,BLG,settlement,exact,,27,2020-12,2026-09-25,Симитли,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Микрево,Струмяни,Благоевград,49686,BLG49,BLG,settlement,exact,,48,2020-08,2026-09-25,Струмяни,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Микрево,Срумяни,Благоевград,49686,BLG49,BLG,settlement,settlement+district,municipality_corrected,1,2020-09,2020-09,Струмяни,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Хаджидимово,Хаджидимово,Благоевград,77058,BLG52,BLG,settlement,exact,,31,2020-07,2026-09-25,Хаджидимово,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Абланица,Хаджидимово,Благоевград,00014,BLG52,BLG,settlement,exact,,27,2020-01,2022-04,Хаджидимово,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Копривлен,Хаджидимово,Благоевград,38532,BLG52,BLG,settlement,exact,,10,2025-01,2026-09-25,Хаджидимово,Благоевград,ekatte_archive_2025,mapping-1.0
+с. Садово,Хаджидимово,Благоевград,65108,BLG52,BLG,settlement,exact,,13,2021-04,2022-04,Хаджидимово,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Якоруда,Якоруда,Благоевград,87338,BLG53,BLG,settlement,exact,,35,2019-12,2026-02-10,Якоруда,Благоевград,ekatte_archive_2025,mapping-1.0
+Стадион Ахелой,Поморие,Благоевград,,,BLG,district,district_only,seat_is_not_a_settlement|municipality_unmatched,1,2020-08,2020-08,,Благоевград,ekatte_archive_2025,mapping-1.0
+гр. Балчик,Балчик,Добрич,02508,DOB03,DOB,settlement,exact,,283,2019-07,2026-09-25,Балчик,Добрич,ekatte_archive_2025,mapping-1.0
+гр. Кранево,Балчик,Добрич,,DOB03,DOB,municipality,municipality+district,settlement_not_found,4,2020-01,2020-04,Балчик,Добрич,ekatte_archive_2025,mapping-1.0
+с. Кранево,Балчик,Добрич,39459,DOB03,DOB,settlement,exact,,33,2020-05,2026-09-25,Балчик,Добрич,ekatte_archive_2025,mapping-1.0
+с. Оброчище,Балчик,Добрич,53120,DOB03,DOB,settlement,exact,,13,2022-02,2026-09-25,Балчик,Добрич,ekatte_archive_2025,mapping-1.0
+с. Рогачево,Балчик,Добрич,62788,DOB03,DOB,settlement,exact,,34,2020-04,2026-09-25,Балчик,Добрич,ekatte_archive_2025,mapping-1.0
+с. Соколово,Балчик,Добрич,67951,DOB03,DOB,settlement,exact,,37,2020-01,2026-09-25,Балчик,Добрич,ekatte_archive_2025,mapping-1.0
+Генерал Тошево,Генерал Тошево,Добрич,14711,DOB12,DOB,settlement,exact,seat_without_type,10,2025-01,2026-09-25,Генерал Тошево,Добрич,ekatte_archive_2025,mapping-1.0
+гр. Генерал Тошево,Генерал Тошево,Добрич,14711,DOB12,DOB,settlement,exact,,211,2019-10,2026-09-25,Генерал Тошево,Добрич,ekatte_archive_2025,mapping-1.0
+с. Василево,Генерал Тошево,Добрич,10183,DOB12,DOB,settlement,exact,,31,2020-07,2026-09-25,Генерал Тошево,Добрич,ekatte_archive_2025,mapping-1.0
+с. Люляково,Генерал Тошево,Добрич,44714,DOB12,DOB,settlement,exact,,29,2020-09,2026-09-25,Генерал Тошево,Добрич,ekatte_archive_2025,mapping-1.0
+с. Присад,Генерал Тошево,Добрич,58414,DOB12,DOB,settlement,exact,,21,2020-09,2025-02,Генерал Тошево,Добрич,ekatte_archive_2025,mapping-1.0
+с. Бенковски,Добрич-селска,Добрич,03860,DOB15,DOB,settlement,exact,,29,2020-09,2026-09-25,Добрич-селска,Добрич,ekatte_archive_2025,mapping-1.0
+с. Богдан,Добрич-селска,Добрич,04580,DOB15,DOB,settlement,exact,,3,2026-05-04,2026-09-25,Добрич-селска,Добрич,ekatte_archive_2025,mapping-1.0
+с. Бранище,Добрич-селска,Добрич,06104,DOB15,DOB,settlement,exact,,33,2020-05,2026-09-25,Добрич-селска,Добрич,ekatte_archive_2025,mapping-1.0
+с. Дончево,Добрич-селска,Добрич,22988,DOB15,DOB,settlement,exact,,37,2020-01,2026-09-25,Добрич-селска,Добрич,ekatte_archive_2025,mapping-1.0
+с. Малка Смолница,Добрич-селска,Добрич,46454,DOB15,DOB,settlement,exact,,8,2025-04-23,2026-09-25,Добрич-селска,Добрич,ekatte_archive_2025,mapping-1.0
+с. Овчарово,Добрич-селска,Добрич,53210,DOB15,DOB,settlement,exact,,25,2021-02,2026-09-25,Добрич-селска,Добрич,ekatte_archive_2025,mapping-1.0
+с. Победа,Добрич-селска,Добрич,21083,DOB15,DOB,settlement,exact,,33,2020-05,2026-09-25,Добрич-селска,Добрич,ekatte_archive_2025,mapping-1.0
+с. Стефан Караджа,Добрич-селска,Добрич,69198,DOB15,DOB,settlement,exact,,33,2020-05,2026-09-25,Добрич-селска,Добрич,ekatte_archive_2025,mapping-1.0
+с. Стефаново,Добрич-селска,Добрич,69242,DOB15,DOB,settlement,exact,,48,2020-01,2026-09-25,Добрич-селска,Добрич,ekatte_archive_2025,mapping-1.0
+с. Стожер,Добрич-селска,Добрич,69300,DOB15,DOB,settlement,exact,,10,2021-09,2025-02,Добрич-селска,Добрич,ekatte_archive_2025,mapping-1.0
+гр. Каварна,Каварна,Добрич,35064,DOB17,DOB,settlement,exact,,218,2020-01,2026-09-25,Каварна,Добрич,ekatte_archive_2025,mapping-1.0
+с. Топола,Каварна,Добрич,72693,DOB17,DOB,settlement,exact,,37,2020-01,2026-09-25,Каварна,Добрич,ekatte_archive_2025,mapping-1.0
+с. Крушари,Крушари,Добрич,40097,DOB20,DOB,settlement,exact,,29,2020-09,2026-09-25,Крушари,Добрич,ekatte_archive_2025,mapping-1.0
+с. Лозенец,Крушари,Добрич,44104,DOB20,DOB,settlement,exact,,21,2020-07,2022-04,Крушари,Добрич,ekatte_archive_2025,mapping-1.0
+гр. Тервел,Тервел,Добрич,72271,DOB27,DOB,settlement,exact,,120,2019-12,2026-09-25,Тервел,Добрич,ekatte_archive_2025,mapping-1.0
+с. Безмер,Тервел,Добрич,03215,DOB27,DOB,settlement,exact,,30,2020-08,2026-09-25,Тервел,Добрич,ekatte_archive_2025,mapping-1.0
+с. Жегларци,Тервел,Добрич,29035,DOB27,DOB,settlement,exact,,31,2020-07,2026-09-25,Тервел,Добрич,ekatte_archive_2025,mapping-1.0
+с. Зърнево,Тервел,Добрич,31396,DOB27,DOB,settlement,exact,,31,2020-07,2026-09-25,Тервел,Добрич,ekatte_archive_2025,mapping-1.0
+с. Орляк,Тервел,Добрич,53953,DOB27,DOB,settlement,exact,,20,2020-08,2022-04,Тервел,Добрич,ekatte_archive_2025,mapping-1.0
+гр. Добреч,Добрич,Добрич,,DOB28,DOB,municipality,municipality+district,settlement_not_found,2,2020-10,2020-12,Добрич,Добрич,ekatte_archive_2025,mapping-1.0
+гр. Добрич,Добрич,Добрич,72624,DOB28,DOB,settlement,exact,,1547,2019-07,2026-09-25,Добрич,Добрич,ekatte_archive_2025,mapping-1.0
+гр. Шабла,Шабла,Добрич,83017,DOB29,DOB,settlement,exact,,159,2020-01,2026-09-25,Шабла,Добрич,ekatte_archive_2025,mapping-1.0
+гр. Габрово,Габрово,Габрово,14218,GAB05,GAB,settlement,exact,,1644,2019-07,2026-09-25,Габрово,Габрово,ekatte_archive_2025,mapping-1.0
+гр. Габрово,Ямбол,Габрово,14218,GAB05,GAB,settlement,settlement+district,municipality_corrected,1,2021-11,2021-11,Габрово,Габрово,ekatte_archive_2025,mapping-1.0
+с. Велковци,Габрово,Габрово,10536,GAB05,GAB,settlement,exact,,3,2025-04-23,2026-09-25,Габрово,Габрово,ekatte_archive_2025,mapping-1.0
+с. Новаковци,Габрово,Габрово,51843,GAB05,GAB,settlement,exact,,36,2020-02,2026-09-25,Габрово,Габрово,ekatte_archive_2025,mapping-1.0
+гр. Дряново,Дряново,Габрово,23947,GAB12,GAB,settlement,exact,,204,2019-10,2026-09-25,Дряново,Габрово,ekatte_archive_2025,mapping-1.0
+с. Царева ливада,Дряново,Габрово,12677,GAB12,GAB,settlement,exact,,36,2020-02,2026-09-25,Дряново,Габрово,ekatte_archive_2025,mapping-1.0
+гр. Севлиево,Севлиево,Габрово,65927,GAB29,GAB,settlement,exact,,794,2019-07,2026-09-25,Севлиево,Габрово,ekatte_archive_2025,mapping-1.0
+с. Душево,Севлиево,Габрово,24178,GAB29,GAB,settlement,exact,,36,2020-02,2026-09-25,Севлиево,Габрово,ekatte_archive_2025,mapping-1.0
+с. Кормянско,Севлиево,Габрово,38652,GAB29,GAB,settlement,exact,,23,2020-08,2025-04-23,Севлиево,Габрово,ekatte_archive_2025,mapping-1.0
+с. Петко Славейков,Севлиево,Габрово,56037,GAB29,GAB,settlement,exact,,26,2020-08,2025-11-20,Севлиево,Габрово,ekatte_archive_2025,mapping-1.0
+с. Ряховците,Севлиево,Габрово,63673,GAB29,GAB,settlement,exact,,32,2020-02,2025-11-20,Севлиево,Габрово,ekatte_archive_2025,mapping-1.0
+с. Сенник,Севлиево,Габрово,66216,GAB29,GAB,settlement,exact,,33,2020-05,2026-09-25,Севлиево,Габрово,ekatte_archive_2025,mapping-1.0
+с. Шумата,Севлиево,Габрово,83497,GAB29,GAB,settlement,exact,,36,2020-02,2026-09-25,Севлиево,Габрово,ekatte_archive_2025,mapping-1.0
+гр. Плачковци,Трявна,Габрово,56719,GAB35,GAB,settlement,exact,,33,2020-05,2026-09-25,Трявна,Габрово,ekatte_archive_2025,mapping-1.0
+гр. Трявна,Трявна,Габрово,73403,GAB35,GAB,settlement,exact,,236,2020-02,2026-09-25,Трявна,Габрово,ekatte_archive_2025,mapping-1.0
+гр. Трявна,"Трявна,",Габрово,73403,GAB35,GAB,settlement,exact,,2,2026-06-18,2026-09-25,Трявна,Габрово,ekatte_archive_2025,mapping-1.0
+гр. Димитровград,Димитровград,Хасково,21052,HKV09,HKV,settlement,exact,,607,2019-07,2026-09-25,Димитровград,Хасково,ekatte_archive_2025,mapping-1.0
+с. Горски извор,Димитровград,Хасково,17141,HKV09,HKV,settlement,exact,,10,2020-08,2021-06,Димитровград,Хасково,ekatte_archive_2025,mapping-1.0
+гр. Ивайловград,Ивайловград,Хасково,32024,HKV11,HKV,settlement,exact,,52,2020-10,2026-09-25,Ивайловград,Хасково,ekatte_archive_2025,mapping-1.0
+гр. Любимец,Любимец,Хасково,44570,HKV17,HKV,settlement,exact,,137,2020-01,2026-09-25,Любимец,Хасково,ekatte_archive_2025,mapping-1.0
+гр. Маджарово,Маджарово,Хасково,46084,HKV18,HKV,settlement,exact,,10,2025-01,2026-09-25,Маджарово,Хасково,ekatte_archive_2025,mapping-1.0
+с. Караманци,Минерални бани,Хасково,36325,HKV19,HKV,settlement,exact,,70,2020-01,2026-09-25,Минерални бани,Хасково,ekatte_archive_2025,mapping-1.0
+с. Минерални бани,Минерални бани,Хасково,48297,HKV19,HKV,settlement,exact,,74,2020-01,2026-09-25,Минерални бани,Хасково,ekatte_archive_2025,mapping-1.0
+гр. Свиленград,Свиленград,Хасково,65677,HKV28,HKV,settlement,exact,,552,2019-12,2026-09-25,Свиленград,Хасково,ekatte_archive_2025,mapping-1.0
+гр. Свиленград,Свилевград,Хасково,65677,HKV28,HKV,settlement,settlement+district,municipality_corrected,3,2020-02,2020-04,Свиленград,Хасково,ekatte_archive_2025,mapping-1.0
+гр. Симеоновград,Симеоновград,Хасково,47278,HKV29,HKV,settlement,exact,,66,2020-03,2026-09-25,Симеоновград,Хасково,ekatte_archive_2025,mapping-1.0
+с. Стамболово,Стамболово,Хасково,68727,HKV30,HKV,settlement,exact,,10,2025-01,2026-09-25,Стамболово,Хасково,ekatte_archive_2025,mapping-1.0
+гр. Тополовград,Тополовград,Хасково,72761,HKV32,HKV,settlement,exact,,136,2019-12,2026-09-25,Тополовград,Хасково,ekatte_archive_2025,mapping-1.0
+с. Срем,Тополовград,Хасково,68583,HKV32,HKV,settlement,exact,,21,2020-07,2022-04,Тополовград,Хасково,ekatte_archive_2025,mapping-1.0
+гр. Харманли,Харманли,Хасково,77181,HKV33,HKV,settlement,exact,,401,2019-07,2026-09-25,Харманли,Хасково,ekatte_archive_2025,mapping-1.0
+с. Бисер,Харманли,Хасково,04128,HKV33,HKV,settlement,exact,,37,2020-01,2026-09-25,Харманли,Хасково,ekatte_archive_2025,mapping-1.0
+гр. Хасково,Хасково,Хасково,77195,HKV34,HKV,settlement,exact,,1593,2019-10,2026-09-25,Хасково,Хасково,ekatte_archive_2025,mapping-1.0
+Болярово,Болярово,Ямбол,05284,JAM03,JAM,settlement,exact,seat_without_type,10,2025-01,2026-09-25,Болярово,Ямбол,ekatte_archive_2025,mapping-1.0
+гр. Елхово,Елхово,Ямбол,27382,JAM07,JAM,settlement,exact,,140,2020-02,2026-09-25,Елхово,Ямбол,ekatte_archive_2025,mapping-1.0
+гр. Стралджа,Стралджа,Ямбол,69660,JAM22,JAM,settlement,exact,,37,2020-01,2026-09-25,Стралджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Воденичане,Стралджа,Ямбол,11661,JAM22,JAM,settlement,exact,,29,2020-09,2026-09-25,Стралджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Зимница,Стралджа,Ямбол,30898,JAM22,JAM,settlement,exact,,26,2020-02,2022-04,Стралджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Каменец,Стралджа,Ямбол,35794,JAM22,JAM,settlement,exact,,24,2020-04,2022-04,Стралджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Безмер,Тунджа,Ямбол,03229,JAM25,JAM,settlement,exact,,63,2020-01,2026-09-25,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Бояджик,Тунджа,Ямбол,05952,JAM25,JAM,settlement,exact,,59,2020-01,2026-09-25,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Генерал Инзово,Тунджа,Ямбол,32740,JAM25,JAM,settlement,exact,,30,2020-08,2026-09-25,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Кабиле,Тунджа,Ямбол,35028,JAM25,JAM,settlement,exact,,75,2020-09,2026-09-25,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Кукорево,Тунджа,Ямбол,40484,JAM25,JAM,settlement,exact,,58,2020-01,2026-09-25,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Маломир,Тунджа,Ямбол,46783,JAM25,JAM,settlement,exact,,4,2026-02-10,2026-09-25,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Межда,Тунджа,Ямбол,47682,JAM25,JAM,settlement,exact,,34,2020-04,2026-09-25,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Окоп,Тунджа,Ямбол,53480,JAM25,JAM,settlement,exact,,19,2020-09,2022-04,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Роза,Тунджа,Ямбол,62921,JAM25,JAM,settlement,exact,,23,2021-04,2026-09-25,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Симеоново,Тунджа,Ямбол,66456,JAM25,JAM,settlement,exact,,30,2020-08,2026-09-25,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Тенево,Тунджа,Ямбол,72240,JAM25,JAM,settlement,exact,,1,2022-04,2022-04,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+с. Чарган,Тунджа,Ямбол,80217,JAM25,JAM,settlement,exact,,38,2020-10,2026-09-25,Тунджа,Ямбол,ekatte_archive_2025,mapping-1.0
+гр. Ямбол,Ямбол,Ямбол,87374,JAM26,JAM,settlement,exact,,1568,2019-07,2026-09-25,Ямбол,Ямбол,ekatte_archive_2025,mapping-1.0
+гр. Ямбол 8600,Ямбол,Ямбол,,JAM26,JAM,municipality,municipality+district,settlement_not_found,4,2020-01,2020-04,Ямбол,Ямбол,ekatte_archive_2025,mapping-1.0
+гр. Бобов дол,Бобов дол,Кюстендил,04501,KNL04,KNL,settlement,exact,,30,2020-08,2026-09-25,Бобов дол,Кюстендил,ekatte_archive_2025,mapping-1.0
+гр. Бобошево,Бобошево,Кюстендил,04532,KNL05,KNL,settlement,exact,,37,2020-01,2026-09-25,Бобошево,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Боровец,Кочериново,Кюстендил,05565,KNL27,KNL,settlement,exact,,27,2020-07,2025-11-20,Кочериново,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Пороминово,Кочериново,Кюстендил,57830,KNL27,KNL,settlement,exact,,11,2022-04,2026-09-25,Кочериново,Кюстендил,ekatte_archive_2025,mapping-1.0
+гр. Кюстендил,Кюстендил,Кюстендил,41112,KNL29,KNL,settlement,exact,,1419,2019-07,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Багренци,Кюстендил,Кюстендил,02138,KNL29,KNL,settlement,exact,,10,2025-01,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Богослов,Кюстендил,Кюстендил,04796,KNL29,KNL,settlement,exact,,24,2020-10,2025-11-20,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Горна Гращица,Кюстендил,Кюстендил,16198,KNL29,KNL,settlement,exact,,10,2025-01,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Граница,Кюстендил,Кюстендил,17751,KNL29,KNL,settlement,exact,,10,2025-01,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Жабокрът,Кюстендил,Кюстендил,29026,KNL29,KNL,settlement,exact,,29,2020-09,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Копиловци,Кюстендил,Кюстендил,38474,KNL29,KNL,settlement,exact,,29,2020-09,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Лозно,Кюстендил,Кюстендил,44183,KNL29,KNL,settlement,exact,,22,2020-06,2022-04,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Нови чифлик,Кюстендил,Кюстендил,52026,KNL29,KNL,settlement,exact,,30,2020-08,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Пиперков чифлик,Кюстендил,Кюстендил,56378,KNL29,KNL,settlement,exact,,11,2022-04,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Слокощица,Кюстендил,Кюстендил,67461,KNL29,KNL,settlement,exact,,30,2020-08,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Търновлаг,Кюстендил,Кюстендил,73691,KNL29,KNL,settlement,exact,,31,2020-07,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Ябълково,Кюстендил,Кюстендил,87062,KNL29,KNL,settlement,exact,,28,2020-07,2026-09-25,Кюстендил,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Ваксево,Невестино,Кюстендил,10050,KNL31,KNL,settlement,exact,,30,2020-08,2026-09-25,Невестино,Кюстендил,ekatte_archive_2025,mapping-1.0
+гр. Рила,Рила,Кюстендил,62671,KNL38,KNL,settlement,exact,,69,2019-12,2026-09-25,Рила,Кюстендил,ekatte_archive_2025,mapping-1.0
+гр. Сапарева баня,Сапарева баня,Кюстендил,65365,KNL41,KNL,settlement,exact,,185,2019-07,2026-09-25,Сапарева баня,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Овчарци,Сапарева баня,Кюстендил,53254,KNL41,KNL,settlement,exact,,23,2020-12,2025-11-20,Сапарева баня,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Ресилово,Сапарева баня,Кюстендил,62520,KNL41,KNL,settlement,exact,,71,2019-10,2026-09-25,Сапарева баня,Кюстендил,ekatte_archive_2025,mapping-1.0
+гр. Дупница,Дупница,Кюстендил,68789,KNL48,KNL,settlement,exact,,791,2019-10,2026-09-25,Дупница,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Бистрица,Дупница,Кюстендил,04220,KNL48,KNL,settlement,exact,,35,2020-03,2026-09-25,Дупница,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Джерман,Дупница,Кюстендил,20763,KNL48,KNL,settlement,exact,,17,2021-10,2026-09-25,Дупница,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Крайници,Дупница,Кюстендил,39339,KNL48,KNL,settlement,exact,,30,2020-08,2026-09-25,Дупница,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Самораново,Дупница,Кюстендил,65245,KNL48,KNL,settlement,exact,,40,2020-08,2026-09-25,Дупница,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Червен брег,Дупница,Кюстендил,80491,KNL48,KNL,settlement,exact,,11,2022-04,2026-09-25,Дупница,Кюстендил,ekatte_archive_2025,mapping-1.0
+с. Яхиново,Дупница,Кюстендил,87727,KNL48,KNL,settlement,exact,,21,2020-07,2022-04,Дупница,Кюстендил,ekatte_archive_2025,mapping-1.0
+гр. Ардино,Ардино,Кърджали,00607,KRZ02,KRZ,settlement,exact,,75,2019-12,2026-09-25,Ардино,Кърджали,ekatte_archive_2025,mapping-1.0
+гр. Джебел,Джебел,Кърджали,20746,KRZ08,KRZ,settlement,exact,,34,2020-01,2026-09-25,Джебел,Кърджали,ekatte_archive_2025,mapping-1.0
+с. Бенковски,Кирково,Кърджали,03825,KRZ14,KRZ,settlement,exact,,32,2020-06,2026-09-25,Кирково,Кърджали,ekatte_archive_2025,mapping-1.0
+с. Кирково,Кирково,Кърджали,36926,KRZ14,KRZ,settlement,exact,,73,2020-01,2026-09-25,Кирково,Кърджали,ekatte_archive_2025,mapping-1.0
+гр. Крумовград,Крумовград,Кърджали,39970,KRZ15,KRZ,settlement,exact,,47,2020-01,2026-09-25,Крумовград,Кърджали,ekatte_archive_2025,mapping-1.0
+гр. Кърджали,Кърджали,Кърджали,40909,KRZ16,KRZ,settlement,exact,,896,2019-12,2026-09-25,Кърджали,Кърджали,ekatte_archive_2025,mapping-1.0
+с. Опълченско,Кърджали,Кърджали,53638,KRZ16,KRZ,settlement,exact,,17,2020-12,2022-04,Кърджали,Кърджали,ekatte_archive_2025,mapping-1.0
+с. Перперек,Кърджали,Кърджали,55885,KRZ16,KRZ,settlement,exact,,22,2020-06,2022-04,Кърджали,Кърджали,ekatte_archive_2025,mapping-1.0
+с. Стремци,Кърджали,Кърджали,69852,KRZ16,KRZ,settlement,exact,,37,2020-01,2026-09-25,Кърджали,Кърджали,ekatte_archive_2025,mapping-1.0
+гр. Момчилград,Момчилград,Кърджали,48996,KRZ21,KRZ,settlement,exact,,148,2019-12,2026-09-25,Момчилград,Кърджали,ekatte_archive_2025,mapping-1.0
+с. Черноочене,Черноочене,Кърджали,81236,KRZ35,KRZ,settlement,exact,,31,2020-07,2026-09-25,Черноочене,Кърджали,ekatte_archive_2025,mapping-1.0
+гр. Априлци,Априлци,Ловеч,52218,LOV02,LOV,settlement,exact,,34,2020-06,2026-09-25,Априлци,Ловеч,ekatte_archive_2025,mapping-1.0
+гр. Ловеч,Ловеч,Ловеч,43952,LOV18,LOV,settlement,exact,,637,2019-07,2026-09-25,Ловеч,Ловеч,ekatte_archive_2025,mapping-1.0
+гр. Луковит,Луковит,Ловеч,44327,LOV19,LOV,settlement,exact,,186,2019-11,2026-09-25,Луковит,Ловеч,ekatte_archive_2025,mapping-1.0
+гр. Тетевен,Тетевен,Ловеч,72343,LOV33,LOV,settlement,exact,,263,2019-12,2026-09-25,Тетевен,Ловеч,ekatte_archive_2025,mapping-1.0
+с. Български извор,Тетевен,Ловеч,07357,LOV33,LOV,settlement,exact,,32,2020-06,2026-09-25,Тетевен,Ловеч,ekatte_archive_2025,mapping-1.0
+с. Галата,Тетевен,Ловеч,14386,LOV33,LOV,settlement,exact,,32,2020-06,2026-09-25,Тетевен,Ловеч,ekatte_archive_2025,mapping-1.0
+с. Голям извор,Тетевен,Ловеч,15758,LOV33,LOV,settlement,exact,,30,2020-08,2026-09-25,Тетевен,Ловеч,ekatte_archive_2025,mapping-1.0
+с. Градежница,Тетевен,Ловеч,17419,LOV33,LOV,settlement,exact,,32,2020-06,2026-09-25,Тетевен,Ловеч,ekatte_archive_2025,mapping-1.0
+гр. Троян,Троян,Ловеч,73198,LOV34,LOV,settlement,exact,,776,2019-07,2026-09-25,Троян,Ловеч,ekatte_archive_2025,mapping-1.0
+с. Орешак,Троян,Ловеч,53707,LOV34,LOV,settlement,exact,,6,2022-04,2026-09-25,Троян,Ловеч,ekatte_archive_2025,mapping-1.0
+гр. Угърчин,Угърчин,Ловеч,75054,LOV36,LOV,settlement,exact,,25,2020-12,2026-05-04,Угърчин,Ловеч,ekatte_archive_2025,mapping-1.0
+с. Кирчево,Угърчин,Ловеч,36943,LOV36,LOV,settlement,exact,,10,2025-01,2026-09-25,Угърчин,Ловеч,ekatte_archive_2025,mapping-1.0
+гр. Ябланица,Ябланица,Ловеч,87014,LOV38,LOV,settlement,exact,,93,2020-02,2026-09-25,Ябланица,Ловеч,ekatte_archive_2025,mapping-1.0
+гр. Берковица,Берковица,Монтана,03928,MON02,MON,settlement,exact,,346,2019-12,2026-09-25,Берковица,Монтана,ekatte_archive_2025,mapping-1.0
+с. Бързия,Берковица,Монтана,07510,MON02,MON,settlement,exact,,27,2020-12,2026-09-25,Берковица,Монтана,ekatte_archive_2025,mapping-1.0
+с. Ерден,Бойчиновци,Монтана,27557,MON04,MON,settlement,exact,,113,2020-04,2026-09-25,Бойчиновци,Монтана,ekatte_archive_2025,mapping-1.0
+с. Кобиляк,Бойчиновци,Монтана,37424,MON04,MON,settlement,exact,,34,2020-04,2026-09-25,Бойчиновци,Монтана,ekatte_archive_2025,mapping-1.0
+гр. Вълчедръм,Вълчедръм,Монтана,12543,MON11,MON,settlement,exact,,27,2020-01,2022-04,Вълчедръм,Монтана,ekatte_archive_2025,mapping-1.0
+гр. Вършец,Вършец,Монтана,12961,MON12,MON,settlement,exact,,114,2019-12,2026-09-25,Вършец,Монтана,ekatte_archive_2025,mapping-1.0
+с. Гаврил Геново,Георги Дамяново,Монтана,14283,MON14,MON,settlement,exact,,7,2025-01,2026-02-10,Георги Дамяново,Монтана,ekatte_archive_2025,mapping-1.0
+с. Георги Дамяново,Георги Дамяново,Монтана,14773,MON14,MON,settlement,exact,,18,2020-10,2022-04,Георги Дамяново,Монтана,ekatte_archive_2025,mapping-1.0
+гр. Лом,Лом,Монтана,44238,MON24,MON,settlement,exact,,215,2019-12,2026-09-25,Лом,Монтана,ekatte_archive_2025,mapping-1.0
+с. Ковачица,Лом,Монтана,37544,MON24,MON,settlement,exact,,23,2021-04,2026-09-25,Лом,Монтана,ekatte_archive_2025,mapping-1.0
+с. Расово,Медковец,Монтана,62222,MON26,MON,settlement,exact,,18,2020-10,2022-04,Медковец,Монтана,ekatte_archive_2025,mapping-1.0
+гр. Монтана,Монтана,Монтана,48489,MON29,MON,settlement,exact,,802,2019-11,2026-09-25,Монтана,Монтана,ekatte_archive_2025,mapping-1.0
+с. Долно Белотинци,Монтана,Монтана,03736,MON29,MON,settlement,exact,,35,2020-03,2026-09-25,Монтана,Монтана,ekatte_archive_2025,mapping-1.0
+с. Николово,Монтана,Монтана,51665,MON29,MON,settlement,exact,,55,2020-04,2026-09-25,Монтана,Монтана,ekatte_archive_2025,mapping-1.0
+с. Стубел,Монтана,Монтана,70024,MON29,MON,settlement,exact,,21,2020-07,2022-04,Монтана,Монтана,ekatte_archive_2025,mapping-1.0
+гр. Чипровци,Чипровци,Монтана,81390,MON36,MON,settlement,exact,,25,2020-03,2022-04,Чипровци,Монтана,ekatte_archive_2025,mapping-1.0
+с. Якимово,Якимово,Монтана,87299,MON38,MON,settlement,exact,,35,2020-03,2026-09-25,Якимово,Монтана,ekatte_archive_2025,mapping-1.0
+гр. Батак,Батак,Пазарджик,02837,PAZ03,PAZ,settlement,exact,,54,2020-08,2026-09-25,Батак,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Белово,Белово,Пазарджик,03592,PAZ04,PAZ,settlement,exact,,66,2020-02,2026-09-25,Белово,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Брацигово,Брацигово,Пазарджик,06207,PAZ06,PAZ,settlement,exact,,31,2020-07,2026-09-25,Брацигово,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Бяга,Брацигово,Пазарджик,07586,PAZ06,PAZ,settlement,exact,,28,2020-10,2026-09-25,Брацигово,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Козарско,Брацигово,Пазарджик,37705,PAZ06,PAZ,settlement,exact,,19,2020-09,2022-04,Брацигово,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Велинград,Велинград,Пазарджик,10450,PAZ08,PAZ,settlement,exact,,452,2019-11,2026-09-25,Велинград,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Абланица,Велинград,Пазарджик,00881,PAZ08,PAZ,settlement,exact,,14,2022-01,2026-09-25,Велинград,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Калугерово,Лесичово,Пазарджик,35571,PAZ14,PAZ,settlement,exact,,23,2021-04,2026-09-25,Лесичово,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Щърково,Лесичо,Пазарджик,84067,PAZ14,PAZ,settlement,settlement+district,municipality_corrected,3,2020-02,2020-04,Лесичово,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Щърково,Лесичово,Пазарджик,84067,PAZ14,PAZ,settlement,exact,,33,2020-05,2026-09-25,Лесичово,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Пазарджик,Пазарджик,Пазарджик,55155,PAZ19,PAZ,settlement,exact,,1927,2019-07,2026-09-25,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Пазарджик 4400,Пазарджик,Пазарджик,,PAZ19,PAZ,municipality,municipality+district,settlement_not_found,3,2020-02,2020-04,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Братаница,Пазарджик,Пазарджик,06149,PAZ19,PAZ,settlement,exact,,32,2020-06,2026-09-25,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Величково,Пазарджик,Пазарджик,10505,PAZ19,PAZ,settlement,exact,,32,2020-06,2026-09-25,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Главиница,Пазарджик,Пазарджик,15028,PAZ19,PAZ,settlement,exact,,10,2025-01,2026-09-25,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Дебръщица,Пазарджик,Пазарджик,20362,PAZ19,PAZ,settlement,exact,,17,2020-12,2022-04,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Драгор,Пазарджик,Пазарджик,23457,PAZ19,PAZ,settlement,exact,,36,2020-02,2026-09-25,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Ивайло,Пазарджик,Пазарджик,32010,PAZ19,PAZ,settlement,exact,,5,2025-08-21,2026-06-18,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Мокрище,Пазарджик,Пазарджик,48876,PAZ19,PAZ,settlement,exact,,18,2020-10,2022-04,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Паталеница,Пазарджик,Пазарджик,55556,PAZ19,PAZ,settlement,exact,,36,2020-02,2026-09-25,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Сарая,Пазарджик,Пазарджик,65437,PAZ19,PAZ,settlement,exact,,28,2020-10,2026-09-25,Пазарджик,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Панагюрище,Панагюрище,Пазарджик,55302,PAZ20,PAZ,settlement,exact,,624,2019-10,2026-09-25,Панагюрище,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Бъта,Панагюрище,Пазарджик,07572,PAZ20,PAZ,settlement,exact,,78,2019-10,2026-09-25,Панагюрище,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Въта,Панагюрище,Пазарджик,,PAZ20,PAZ,municipality,municipality+district,settlement_not_found,3,2019-07,2019-09,Панагюрище,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Елшица,Панагюрище,Пазарджик,27406,PAZ20,PAZ,settlement,exact,,28,2020-10,2026-09-25,Панагюрище,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Пещера,Пещера,Пазарджик,56277,PAZ21,PAZ,settlement,exact,,263,2019-07,2026-09-25,Пещера,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Костандово,Ракитово,Пазарджик,38844,PAZ24,PAZ,settlement,exact,,45,2020-03,2026-09-25,Ракитово,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Ракитово,Ракитово,Пазарджик,62004,PAZ24,PAZ,settlement,exact,,28,2020-10,2026-09-25,Ракитово,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Ветрен,Септември,Пазарджик,10820,PAZ29,PAZ,settlement,exact,,25,2021-02,2026-09-25,Септември,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Септември,Септември,Пазарджик,66264,PAZ29,PAZ,settlement,exact,,68,2019-12,2026-09-25,Септември,Пазарджик,ekatte_archive_2025,mapping-1.0
+с. Варвара,Септември,Пазарджик,10104,PAZ29,PAZ,settlement,exact,,36,2020-02,2026-09-25,Септември,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Стрелча,Стрелча,Пазарджик,69835,PAZ32,PAZ,settlement,exact,,29,2020-09,2026-09-25,Стрелча,Пазарджик,ekatte_archive_2025,mapping-1.0
+гр. Асеновград,Асеновград,Пловдив,00702,PDV01,PDV,settlement,exact,,996,2019-10,2026-09-25,Асеновград,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Златовръх,Асеновград,Пловдив,31108,PDV01,PDV,settlement,exact,,14,2021-05,2025-02,Асеновград,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Избеглии,Асеновград,Пловдив,32341,PDV01,PDV,settlement,exact,,29,2020-09,2026-09-25,Асеновград,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Нови извор,Асеновград,Пловдив,32398,PDV01,PDV,settlement,exact,,21,2020-09,2025-02,Асеновград,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Тополово,Асеновград,Пловдив,72789,PDV01,PDV,settlement,exact,,72,2020-02,2026-09-25,Асеновград,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Брезово,Брезово,Пловдив,06361,PDV07,PDV,settlement,exact,,63,2020-02,2026-09-25,Брезово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Пъдарско,Брезово,Пловдив,58983,PDV07,PDV,settlement,exact,,32,2020-06,2026-09-25,Брезово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Стрелци,Брезово,Пловдив,69818,PDV07,PDV,settlement,exact,,22,2021-05,2026-09-25,Брезово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Дълго поле,Калояново,Пловдив,24582,PDV12,PDV,settlement,exact,,32,2020-06,2026-09-25,Калояново,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Житница,Калояново,Пловдив,29475,PDV12,PDV,settlement,exact,,67,2020-03,2026-09-25,Калояново,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Калояново,Калояново,Пловдив,35523,PDV12,PDV,settlement,exact,,33,2020-06,2026-09-25,Калояново,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Песнопой,Калояново,Пловдив,55926,PDV12,PDV,settlement,exact,,10,2025-01,2026-09-25,Калояново,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Черноземен,Калояново,Пловдив,81133,PDV12,PDV,settlement,exact,,24,2020-06,2025-02,Калояново,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Баня,Карлово,Пловдив,02720,PDV13,PDV,settlement,exact,,34,2020-04,2026-09-25,Карлово,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Карлово,Карлово,Пловдив,36498,PDV13,PDV,settlement,exact,,451,2019-12,2026-09-25,Карлово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Богдан,Карлово,Пловдив,04563,PDV13,PDV,settlement,exact,,5,2025-11-20,2026-09-25,Карлово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Ведраре,Карлово,Пловдив,10291,PDV13,PDV,settlement,exact,,37,2020-01,2026-09-25,Карлово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Войнягово,Карлово,Пловдив,12005,PDV13,PDV,settlement,exact,,33,2020-03,2026-09-25,Карлово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Дъбене,Карлово,Пловдив,24241,PDV13,PDV,settlement,exact,,27,2020-12,2026-09-25,Карлово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Кърнаре,Карлово,Пловдив,40939,PDV13,PDV,settlement,exact,,26,2021-01,2026-09-25,Карлово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Войводиново,Марица,Пловдив,11845,PDV17,PDV,settlement,exact,,68,2020-02,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Войсил,Марица,Пловдив,12019,PDV17,PDV,settlement,exact,,78,2020-01,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Граф Игнатиево,Марица,Пловдив,17806,PDV17,PDV,settlement,exact,,68,2020-01,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Калековец,Марица,Пловдив,35300,PDV17,PDV,settlement,exact,,30,2020-08,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Маноле,Марица,Пловдив,47086,PDV17,PDV,settlement,exact,,31,2020-07,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Манолско Конаре,Марица,Пловдив,47113,PDV17,PDV,settlement,exact,,31,2020-07,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Рогош,Марица,Пловдив,62858,PDV17,PDV,settlement,exact,,58,2020-07,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Скутаре,Марица,Пловдив,66915,PDV17,PDV,settlement,exact,,31,2020-07,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Строево,Марица,Пловдив,69874,PDV17,PDV,settlement,exact,,23,2021-04,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Труд,Марица,Пловдив,73242,PDV17,PDV,settlement,exact,,64,2020-01,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Царацово,Марица,Пловдив,78080,PDV17,PDV,settlement,exact,,58,2019-12,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Ясно поле,Марица,Пловдив,87669,PDV17,PDV,settlement,exact,,29,2020-09,2026-09-25,Марица,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Пловдив,Пловдив,Пловдив,56784,PDV22,PDV,settlement,exact,,6730,2019-07,2026-09-25,Пловдив,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Пловдив,Пловдив,София-град,56784,PDV22,PDV,settlement,settlement+municipality,district_corrected,27,2020-01,2022-04,Пловдив,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Пловдив,,Пловдив,56784,PDV22,PDV,settlement,settlement+district,municipality_empty_filled,3,2020-02,2020-04,Пловдив,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Пловдив,Пловдив,Бургас,56784,PDV22,PDV,settlement,settlement+municipality,district_corrected,18,2021-09,2026-09-25,Пловдив,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Пловдив,Пловдив Пловдив,Пловдив,56784,PDV22,PDV,settlement,exact,,16,2021-10,2026-09-25,Пловдив,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Пловдив,гр. Пловдив,Пловдив,56784,PDV22,PDV,settlement,exact,,10,2025-01,2026-09-25,Пловдив,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Пловдив,Пловдив_x000D_ Пловдив,Пловдив,56784,PDV22,PDV,settlement,exact,,1,2025-02,2025-02,Пловдив,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Пловидв,Пловдив,Пловдив,,PDV22,PDV,municipality,municipality+district,settlement_not_found,2,2020-10,2020-12,Пловдив,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Първомай,Първомай,Пловдив,59080,PDV23,PDV,settlement,exact,,269,2020-01,2026-09-25,Първомай,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Градина,Първомай,Пловдив,17484,PDV23,PDV,settlement,exact,,32,2020-06,2026-09-25,Първомай,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Крушево,Първомай,Пловдив,40155,PDV23,PDV,settlement,exact,,5,2025-11-20,2026-09-25,Първомай,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Раковски,Раковски,Пловдив,62075,PDV25,PDV,settlement,exact,,125,2020-02,2026-09-25,Раковски,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Белозем,Раковски,Пловдив,03620,PDV25,PDV,settlement,exact,,54,2020-01,2026-09-25,Раковски,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Браниполе,Родопи,Пловдив,06077,PDV26,PDV,settlement,exact,,107,2020-01,2026-09-25,Родопи,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Брестовица,Родопи,Пловдив,06505,PDV26,PDV,settlement,exact,,10,2025-01,2026-09-25,Родопи,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Крумово,Родопи,Пловдив,40004,PDV26,PDV,settlement,exact,,67,2019-12,2026-09-25,Родопи,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Марково,Родопи,Пловдив,47295,PDV26,PDV,settlement,exact,,34,2020-04,2026-09-25,Родопи,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Първенец,Родопи,Пловдив,59032,PDV26,PDV,settlement,exact,,48,2020-01,2026-09-25,Родопи,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Устина,Родопи,Пловдив,75188,PDV26,PDV,settlement,exact,,10,2025-01,2026-09-25,Родопи,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Цалапица,Родопи,Пловдив,78029,PDV26,PDV,settlement,exact,,17,2020-12,2022-04,Родопи,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Ягодово,Родопи,Пловдив,87240,PDV26,PDV,settlement,exact,,62,2020-05,2026-09-25,Родопи,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Садово,Садово,Пловдив,65139,PDV28,PDV,settlement,exact,,71,2020-07,2026-09-25,Садово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Болярци,Садово,Пловдив,05339,PDV28,PDV,settlement,exact,,10,2025-01,2026-09-25,Садово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Катуница,Садово,Пловдив,36676,PDV28,PDV,settlement,exact,,10,2025-01,2026-09-25,Садово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Милево,Садово,Пловдив,48152,PDV28,PDV,settlement,exact,,10,2025-01,2026-09-25,Садово,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Поповица,Садово,Пловдив,57621,PDV28,PDV,settlement,exact,,35,2020-03,2026-09-25,Садово,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Съединение,Съединение,Пловдив,70528,PDV33,PDV,settlement,exact,,71,2019-12,2026-09-25,Съединение,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Голям чардак,Съединение,Пловдив,15970,PDV33,PDV,settlement,exact,,31,2020-07,2026-09-25,Съединение,Пловдив,ekatte_archive_2025,mapping-1.0
+с. Царимир,Съединение,Пловдив,78171,PDV33,PDV,settlement,exact,,30,2020-08,2026-09-25,Съединение,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Хисаря,Хисаря,Пловдив,77270,PDV37,PDV,settlement,exact,,30,2025-01,2026-09-25,Хисаря,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Кричим,Кричим,Пловдив,39921,PDV39,PDV,settlement,exact,,29,2020-09,2026-09-25,Кричим,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Перущица,Перущица,Пловдив,55909,PDV40,PDV,settlement,exact,,73,2020-03,2026-09-25,Перущица,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Стамболийски,Стамболийски,Пловдив,51980,PDV41,PDV,settlement,exact,,265,2019-11,2026-09-25,Стамболийски,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Стамболийски,"Стамболийски,",Пловдив,51980,PDV41,PDV,settlement,exact,,5,2025-11-20,2026-09-25,Стамболийски,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Куклен,Куклен,Пловдив,40467,PDV42,PDV,settlement,exact,,113,2019-12,2026-09-25,Куклен,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Сопот,Сопот,Пловдив,68080,PDV43,PDV,settlement,exact,,141,2019-12,2026-09-25,Сопот,Пловдив,ekatte_archive_2025,mapping-1.0
+гр. Брезник,Брезник,Перник,06286,PER08,PER,settlement,exact,,32,2020-06,2026-09-25,Брезник,Перник,ekatte_archive_2025,mapping-1.0
+с. Кошарево,Брезник,Перник,39150,PER08,PER,settlement,exact,,29,2020-09,2026-09-25,Брезник,Перник,ekatte_archive_2025,mapping-1.0
+с. Ноевци,Брезник,Перник,52324,PER08,PER,settlement,exact,,34,2020-04,2026-09-25,Брезник,Перник,ekatte_archive_2025,mapping-1.0
+гр. Земен,Земен,Перник,30778,PER19,PER,settlement,exact,,33,2020-05,2026-09-25,Земен,Перник,ekatte_archive_2025,mapping-1.0
+с. Еловдол,Земен,Перник,27320,PER19,PER,settlement,exact,,18,2020-10,2022-04,Земен,Перник,ekatte_archive_2025,mapping-1.0
+с. Ковачевци,Ковачевци,Перник,37513,PER22,PER,settlement,exact,,66,2020-01,2026-09-25,Ковачевци,Перник,ekatte_archive_2025,mapping-1.0
+с. Светля,Ковачевци,Перник,65591,PER22,PER,settlement,exact,,10,2025-01,2026-09-25,Ковачевци,Перник,ekatte_archive_2025,mapping-1.0
+гр. Батановци,Перник,Перник,72223,PER32,PER,settlement,exact,,19,2020-09,2022-04,Перник,Перник,ekatte_archive_2025,mapping-1.0
+гр. Перник,Перник,Перник,55871,PER32,PER,settlement,exact,,1898,2019-07,2026-09-25,Перник,Перник,ekatte_archive_2025,mapping-1.0
+с. Големо Бучино,Перник,Перник,15504,PER32,PER,settlement,exact,,27,2020-12,2026-09-25,Перник,Перник,ekatte_archive_2025,mapping-1.0
+с. Дивотино,Перник,Перник,20986,PER32,PER,settlement,exact,,29,2020-09,2026-09-25,Перник,Перник,ekatte_archive_2025,mapping-1.0
+с. Драгичево,Перник,Перник,23251,PER32,PER,settlement,exact,,18,2025-01,2026-09-25,Перник,Перник,ekatte_archive_2025,mapping-1.0
+с. Кладница,Перник,Перник,37174,PER32,PER,settlement,exact,,10,2025-01,2026-09-25,Перник,Перник,ekatte_archive_2025,mapping-1.0
+с. Мещица,Перник,Перник,48037,PER32,PER,settlement,exact,,28,2020-10,2026-09-25,Перник,Перник,ekatte_archive_2025,mapping-1.0
+с. Расник,Перник,Перник,62219,PER32,PER,settlement,exact,,34,2020-04,2026-09-25,Перник,Перник,ekatte_archive_2025,mapping-1.0
+с. Рударци,Перник,Перник,63152,PER32,PER,settlement,exact,,36,2019-11,2026-09-25,Перник,Перник,ekatte_archive_2025,mapping-1.0
+с. Ярджиловци,Перник,Перник,87480,PER32,PER,settlement,exact,,43,2019-12,2022-04,Перник,Перник,ekatte_archive_2025,mapping-1.0
+с. Ярджиловци,Перник Перник,Перник,87480,PER32,PER,settlement,exact,,3,2020-10,2021-01,Перник,Перник,ekatte_archive_2025,mapping-1.0
+гр. Радомир,Радомир,Плевен,61577,PER36,PER,settlement,settlement+municipality,district_corrected,37,2020-01,2026-09-25,Радомир,Перник,ekatte_archive_2025,mapping-1.0
+гр. Радомир,Радомир,Перник,61577,PER36,PER,settlement,exact,,57,2020-03,2026-09-25,Радомир,Перник,ekatte_archive_2025,mapping-1.0
+с. Долна Диканя,Радомир,Перник,22085,PER36,PER,settlement,exact,,32,2020-06,2026-09-25,Радомир,Перник,ekatte_archive_2025,mapping-1.0
+с. Дрен,Радомир,Перник,23649,PER36,PER,settlement,exact,,7,2021-10,2022-04,Радомир,Перник,ekatte_archive_2025,mapping-1.0
+с. Друган,Радомир,Перник,24832,PER36,PER,settlement,exact,,29,2020-09,2026-09-25,Радомир,Перник,ekatte_archive_2025,mapping-1.0
+с. Негованци,Радомир,Перник,51278,PER36,PER,settlement,exact,,10,2025-01,2026-09-25,Радомир,Перник,ekatte_archive_2025,mapping-1.0
+гр. Трън,Трън,Перник,73273,PER51,PER,settlement,exact,,64,2020-02,2026-09-25,Трън,Перник,ekatte_archive_2025,mapping-1.0
+гр. Трън,Перник,Перник,73273,PER51,PER,settlement,settlement+district,municipality_corrected,1,2020-09,2020-09,Трън,Перник,ekatte_archive_2025,mapping-1.0
+гр. Белене,Белене,Плевен,03366,PVN03,PVN,settlement,exact,,206,2019-07,2026-09-25,Белене,Плевен,ekatte_archive_2025,mapping-1.0
+с. Брест,Гулянци,Плевен,06402,PVN08,PVN,settlement,exact,,31,2020-07,2026-09-25,Гулянци,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Долна Митрополия,Долна Митрополия,Плевен,22215,PVN10,PVN,settlement,exact,,83,2020-01,2026-09-25,Долна Митрополия,Плевен,ekatte_archive_2025,mapping-1.0
+с. Байкал,Долна Митрополия,Плевен,02227,PVN10,PVN,settlement,exact,,38,2019-12,2026-09-25,Долна Митрополия,Плевен,ekatte_archive_2025,mapping-1.0
+с. Биволаре,Долна Митрополия,Плевен,03993,PVN10,PVN,settlement,exact,,11,2019-12,2020-10,Долна Митрополия,Плевен,ekatte_archive_2025,mapping-1.0
+с. Комарево,Долна Митрополия,Плевен,38145,PVN10,PVN,settlement,exact,,18,2020-10,2022-04,Долна Митрополия,Плевен,ekatte_archive_2025,mapping-1.0
+с. Рибен,Долна Митрополия,Плевен,62596,PVN10,PVN,settlement,exact,,12,2022-03,2026-09-25,Долна Митрополия,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Долни Дъбник,Долни Дъбник,Плевен,22407,PVN11,PVN,settlement,exact,,37,2020-01,2026-09-25,Долни Дъбник,Плевен,ekatte_archive_2025,mapping-1.0
+с. Горни Дъбник,Долни Дъбник,Плевен,16537,PVN11,PVN,settlement,exact,,1,2026-09-25,2026-09-25,Долни Дъбник,Плевен,ekatte_archive_2025,mapping-1.0
+с. Садовец,Долни дъбник,Плевен,65070,PVN11,PVN,settlement,exact,,6,2019-12,2020-05,Долни Дъбник,Плевен,ekatte_archive_2025,mapping-1.0
+с. Садовец,Долни Дъбник,Плевен,65070,PVN11,PVN,settlement,exact,,32,2020-06,2026-09-25,Долни Дъбник,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Левски,Левски,Плевен,43236,PVN16,PVN,settlement,exact,,199,2020-01,2026-09-25,Левски,Плевен,ekatte_archive_2025,mapping-1.0
+с. Българене,Левски,Плевен,07274,PVN16,PVN,settlement,exact,,17,2025-01,2026-09-25,Левски,Плевен,ekatte_archive_2025,mapping-1.0
+с. Малчика,Левски,Плевен,46841,PVN16,PVN,settlement,exact,,20,2021-07,2026-09-25,Левски,Плевен,ekatte_archive_2025,mapping-1.0
+с. Обнова,Левски,Плевен,53089,PVN16,PVN,settlement,exact,,16,2021-01,2022-04,Левски,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Никопол,Никопол,Плевен,51723,PVN21,PVN,settlement,exact,,76,2019-12,2026-09-25,Никопол,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Искър,Искър,Плевен,55782,PVN23,PVN,settlement,exact,,21,2021-07,2026-09-25,Искър,Плевен,ekatte_archive_2025,mapping-1.0
+с. Долни Луковит,Искър,Плевен,22438,PVN23,PVN,settlement,exact,,11,2022-04,2026-09-25,Искър,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Плевен,Плевен,Плевен,56722,PVN24,PVN,settlement,exact,,2250,2019-07,2026-09-25,Плевен,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Плевен 5800,Плевен,Плевен,,PVN24,PVN,municipality,municipality+district,settlement_not_found,4,2020-01,2020-04,Плевен,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Славяново,Плевен,Плевен,67088,PVN24,PVN,settlement,exact,,37,2020-01,2026-09-25,Плевен,Плевен,ekatte_archive_2025,mapping-1.0
+с. Бръшляница,Плевен,Плевен,06690,PVN24,PVN,settlement,exact,,17,2020-12,2022-04,Плевен,Плевен,ekatte_archive_2025,mapping-1.0
+с. Вълчитрън,Пордим,Плевен,12601,PVN27,PVN,settlement,exact,,18,2020-10,2022-04,Пордим,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Койнаре,Червен бряг,Плевен,37863,PVN37,PVN,settlement,exact,,65,2019-10,2026-09-25,Червен бряг,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Червен бря,Червен бряг,Плевен,,PVN37,PVN,municipality,municipality+district,settlement_not_found,6,2019-11,2020-04,Червен бряг,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Червен бряг,Червен бряг,Плевен,80501,PVN37,PVN,settlement,exact,,308,2019-12,2026-09-25,Червен бряг,Плевен,ekatte_archive_2025,mapping-1.0
+с. Чомаковци,Червен бряг,Плевен,81551,PVN37,PVN,settlement,exact,,38,2019-12,2026-09-25,Червен бряг,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Кнежа,Плевен,Плевен,37376,PVN39,PVN,settlement,settlement+district,municipality_corrected,3,2020-02,2020-04,Кнежа,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Кнежа,Кнежа,Плевен,37376,PVN39,PVN,settlement,exact,,139,2020-03,2026-09-25,Кнежа,Плевен,ekatte_archive_2025,mapping-1.0
+гр. Завет,Завет,Разград,30065,RAZ11,RAZ,settlement,exact,,34,2020-04,2026-09-25,Завет,Разград,ekatte_archive_2025,mapping-1.0
+с. Брестовене,Завет,Разград,06481,RAZ11,RAZ,settlement,exact,,30,2020-08,2026-09-25,Завет,Разград,ekatte_archive_2025,mapping-1.0
+с. Острово,Завет,Разград,54417,RAZ11,RAZ,settlement,exact,,62,2020-05,2026-09-25,Завет,Разград,ekatte_archive_2025,mapping-1.0
+гр. Исперих,Исперих,Разград,32874,RAZ14,RAZ,settlement,exact,,147,2019-12,2026-09-25,Исперих,Разград,ekatte_archive_2025,mapping-1.0
+с. Китанчево,Исперих,Разград,37010,RAZ14,RAZ,settlement,exact,,37,2020-01,2026-09-25,Исперих,Разград,ekatte_archive_2025,mapping-1.0
+с. Подайва,Исперих,Разград,56945,RAZ14,RAZ,settlement,exact,,25,2021-02,2026-09-25,Исперих,Разград,ekatte_archive_2025,mapping-1.0
+с. Тодорово,Исперих,Разград,72578,RAZ14,RAZ,settlement,exact,,19,2020-12,2025-02,Исперих,Разград,ekatte_archive_2025,mapping-1.0
+гр. Кубрат,Кубрат,Разград,40422,RAZ16,RAZ,settlement,exact,,105,2020-01,2026-09-25,Кубрат,Разград,ekatte_archive_2025,mapping-1.0
+с. Мъдрево,Кубрат,Разград,49518,RAZ16,RAZ,settlement,exact,,10,2025-01,2026-09-25,Кубрат,Разград,ekatte_archive_2025,mapping-1.0
+с. Точилари,Кубрат,Разград,72895,RAZ16,RAZ,settlement,exact,,28,2020-10,2026-09-25,Кубрат,Разград,ekatte_archive_2025,mapping-1.0
+гр. Лозница,Лозница,Разград,44166,RAZ17,RAZ,settlement,exact,,67,2020-01,2026-09-25,Лозница,Разград,ekatte_archive_2025,mapping-1.0
+гр. Разград,Разград,Разград,61710,RAZ26,RAZ,settlement,exact,,942,2019-11,2026-09-25,Разград,Разград,ekatte_archive_2025,mapping-1.0
+с. Гецово,Разград,Разград,18589,RAZ26,RAZ,settlement,exact,,35,2020-03,2026-09-25,Разград,Разград,ekatte_archive_2025,mapping-1.0
+с. Дряновец,Разград,Разград,23902,RAZ26,RAZ,settlement,exact,,24,2021-03,2026-09-25,Разград,Разград,ekatte_archive_2025,mapping-1.0
+с. Пороище,Разград,Разград,59416,RAZ26,RAZ,settlement,exact,,17,2021-02,2025-02,Разград,Разград,ekatte_archive_2025,mapping-1.0
+с. Ясеновец,Разград,Разград,87624,RAZ26,RAZ,settlement,exact,,19,2020-09,2022-04,Разград,Разград,ekatte_archive_2025,mapping-1.0
+с. Владимировци,Самуил,Разград,11449,RAZ29,RAZ,settlement,exact,,29,2020-09,2026-09-25,Самуил,Разград,ekatte_archive_2025,mapping-1.0
+с. Самуил,Самуил,Разград,65276,RAZ29,RAZ,settlement,exact,,70,2020-09,2026-09-25,Самуил,Разград,ekatte_archive_2025,mapping-1.0
+с. Езерче,Цар Калоян,Разград,27156,RAZ36,RAZ,settlement,exact,,15,2021-11,2026-06-18,Цар Калоян,Разград,ekatte_archive_2025,mapping-1.0
+с. Батин,Борово,Русе,02854,RSE03,RSE,settlement,exact,,32,2020-06,2026-09-25,Борово,Русе,ekatte_archive_2025,mapping-1.0
+с. Екзарх Йосиф,Борово,Русе,27173,RSE03,RSE,settlement,exact,,30,2020-08,2026-09-25,Борово,Русе,ekatte_archive_2025,mapping-1.0
+гр. Бяла,Бяла,Русе,07603,RSE04,RSE,settlement,exact,,110,2020-01,2026-09-25,Бяла,Русе,ekatte_archive_2025,mapping-1.0
+с. Босилковци,Бяла,Русе,05743,RSE04,RSE,settlement,exact,,32,2020-06,2026-09-25,Бяла,Русе,ekatte_archive_2025,mapping-1.0
+с. Копривец,Бяла,Русе,38529,RSE04,RSE,settlement,exact,,32,2020-06,2026-09-25,Бяла,Русе,ekatte_archive_2025,mapping-1.0
+гр. Ветово,Ветово,Русе,10803,RSE05,RSE,settlement,exact,,25,2020-03,2022-04,Ветово,Русе,ekatte_archive_2025,mapping-1.0
+гр. Глоджево,Ветово,Русе,15151,RSE05,RSE,settlement,exact,,70,2020-01,2026-09-25,Ветово,Русе,ekatte_archive_2025,mapping-1.0
+гр. Сеново,Ветово,Русе,66229,RSE05,RSE,settlement,exact,,23,2021-04,2026-09-25,Ветово,Русе,ekatte_archive_2025,mapping-1.0
+с. Смирненски,Ветово,Русе,67578,RSE05,RSE,settlement,exact,,23,2020-07,2025-02,Ветово,Русе,ekatte_archive_2025,mapping-1.0
+гр. Две могили,Две могили,Русе,20184,RSE08,RSE,settlement,exact,,65,2020-03,2026-09-25,Две могили,Русе,ekatte_archive_2025,mapping-1.0
+с. Пиргово,Иваново,Русе,56397,RSE13,RSE,settlement,exact,,10,2025-01,2026-09-25,Иваново,Русе,ekatte_archive_2025,mapping-1.0
+с. Тръстеник,Иваново,Русе,73362,RSE13,RSE,settlement,exact,,30,2020-08,2026-09-25,Иваново,Русе,ekatte_archive_2025,mapping-1.0
+гр. Мартен,Русе,Русе,47336,RSE27,RSE,settlement,exact,,37,2020-01,2026-09-25,Русе,Русе,ekatte_archive_2025,mapping-1.0
+гр. Русе,Русе,Русе,63427,RSE27,RSE,settlement,exact,,3269,2019-07,2026-09-25,Русе,Русе,ekatte_archive_2025,mapping-1.0
+с. Бъзън,Русе,Русе,07231,RSE27,RSE,settlement,exact,,10,2025-01,2026-09-25,Русе,Русе,ekatte_archive_2025,mapping-1.0
+с. Николово,Русе,Русе,51679,RSE27,RSE,settlement,exact,,77,2020-12,2026-09-25,Русе,Русе,ekatte_archive_2025,mapping-1.0
+с. Сандрово,Русе,Русе,65348,RSE27,RSE,settlement,exact,,37,2020-01,2026-09-25,Русе,Русе,ekatte_archive_2025,mapping-1.0
+с. Червена вода,Русе,Русе,80460,RSE27,RSE,settlement,exact,,26,2020-02,2022-04,Русе,Русе,ekatte_archive_2025,mapping-1.0
+гр. Сливо поле,Сливо поле,Русе,67444,RSE33,RSE,settlement,exact,,67,2020-01,2026-09-25,Сливо поле,Русе,ekatte_archive_2025,mapping-1.0
+с. Голямо Враново,Сливо поле,Русе,15829,RSE33,RSE,settlement,exact,,19,2020-09,2022-04,Сливо поле,Русе,ekatte_archive_2025,mapping-1.0
+с. Ряхово,Сливо поле,Русе,63668,RSE33,RSE,settlement,exact,,39,2019-11,2026-09-25,Сливо поле,Русе,ekatte_archive_2025,mapping-1.0
+с. Юделник,Сливо поле,Русе,86026,RSE33,RSE,settlement,exact,,31,2020-07,2026-09-25,Сливо поле,Русе,ekatte_archive_2025,mapping-1.0
+с. Долна Студена,Ценово,Русе,22277,RSE37,RSE,settlement,exact,,28,2020-10,2026-09-25,Ценово,Русе,ekatte_archive_2025,mapping-1.0
+с. Караманово,Ценово,Русе,36316,RSE37,RSE,settlement,exact,,36,2020-02,2026-09-25,Ценово,Русе,ekatte_archive_2025,mapping-1.0
+с. Новград,Ценово,Русе,51977,RSE37,RSE,settlement,exact,,31,2020-07,2026-09-25,Ценово,Русе,ekatte_archive_2025,mapping-1.0
+с. Ценово,Ценово,Русе,78361,RSE37,RSE,settlement,exact,,63,2020-02,2026-09-25,Ценово,Русе,ekatte_archive_2025,mapping-1.0
+гр. Божурище,Божурище,София-област,05027,SFO06,SFO,settlement,exact,,190,2019-12,2026-09-25,Божурище,София,ekatte_archive_2025,mapping-1.0
+гр. София,Божурище,София-област,,SFO06,SFO,municipality,municipality+district,seat_conflicts_with_stated_area,5,2019-12,2020-04,Божурище,София,ekatte_archive_2025,mapping-1.0
+с. Хераково,Божурище,София-област,77246,SFO06,SFO,settlement,exact,,10,2025-01,2026-09-25,Божурище,София,ekatte_archive_2025,mapping-1.0
+гр. Ботевград,Ботевград,София-област,05815,SFO07,SFO,settlement,exact,,499,2019-10,2026-09-25,Ботевград,София,ekatte_archive_2025,mapping-1.0
+гр. Ботевград,Ботевград,София-град,05815,SFO07,SFO,settlement,settlement+municipality,district_corrected,37,2020-01,2026-09-25,Ботевград,София,ekatte_archive_2025,mapping-1.0
+с. Скравена,Ботевград,София-област,66860,SFO07,SFO,settlement,exact,,29,2020-09,2026-09-25,Ботевград,София,ekatte_archive_2025,mapping-1.0
+с. Трудовец,Ботевград,София-област,73256,SFO07,SFO,settlement,exact,,30,2020-08,2026-09-25,Ботевград,София,ekatte_archive_2025,mapping-1.0
+гр. Годеч,Годеч,София-област,15309,SFO09,SFO,settlement,exact,,37,2020-01,2026-09-25,Годеч,София,ekatte_archive_2025,mapping-1.0
+с. Горна Малина,Горна Малина,София-област,16314,SFO10,SFO,settlement,exact,,165,2019-12,2026-09-25,Горна Малина,София,ekatte_archive_2025,mapping-1.0
+с. Негушево,Горна Малина,София-област,51281,SFO10,SFO,settlement,exact,,12,2019-12,2020-12,Горна Малина,София,ekatte_archive_2025,mapping-1.0
+с. Осоица,Горна Малина,София-област,54287,SFO10,SFO,settlement,exact,,35,2020-03,2026-09-25,Горна Малина,София,ekatte_archive_2025,mapping-1.0
+гр. Драгоман,Драгоман,София-област,23409,SFO16,SFO,settlement,exact,,21,2022-04,2026-09-25,Драгоман,София,ekatte_archive_2025,mapping-1.0
+гр. Елин Пелин,Елин Пелин,София-област,27303,SFO17,SFO,settlement,exact,,177,2019-11,2026-09-25,Елин Пелин,София,ekatte_archive_2025,mapping-1.0
+с. Елешница,Елин Пелин,София-област,34120,SFO17,SFO,settlement,exact,,17,2021-07,2026-02-10,Елин Пелин,София,ekatte_archive_2025,mapping-1.0
+с. Елин Пелин,Елин Пелин,София-област,18490,SFO17,SFO,settlement,exact,,101,2019-11,2026-09-25,Елин Пелин,София,ekatte_archive_2025,mapping-1.0
+с. Нови хан,Елин Пелин,София-област,52012,SFO17,SFO,settlement,exact,,61,2020-07,2025-06-10,Елин Пелин,София,ekatte_archive_2025,mapping-1.0
+с. Петково,Елин Пелин,София-област,56006,SFO17,SFO,settlement,exact,,13,2025-01,2026-09-25,Елин Пелин,София,ekatte_archive_2025,mapping-1.0
+с. Равно поле,Елин Пелин,София-област,61248,SFO17,SFO,settlement,exact,,73,2020-12,2026-09-25,Елин Пелин,София,ekatte_archive_2025,mapping-1.0
+с. Столник,Елин Пелин,София-област,69448,SFO17,SFO,settlement,exact,,38,2019-12,2026-09-25,Елин Пелин,София,ekatte_archive_2025,mapping-1.0
+гр. Етрополе,Етрополе,София-област,27632,SFO18,SFO,settlement,exact,,274,2020-02,2026-09-25,Етрополе,София,ekatte_archive_2025,mapping-1.0
+гр. Ихтиман,Ихтиман,София-област,32901,SFO20,SFO,settlement,exact,,327,2019-12,2026-09-25,Ихтиман,София,ekatte_archive_2025,mapping-1.0
+с. Вакарел,Ихтиман,София-област,10029,SFO20,SFO,settlement,exact,,15,2021-09,2026-09-25,Ихтиман,София,ekatte_archive_2025,mapping-1.0
+с. Селянин,Ихтиман,София-област,66144,SFO20,SFO,settlement,exact,,38,2019-12,2026-09-25,Ихтиман,София,ekatte_archive_2025,mapping-1.0
+с. Стамболово,Ихтиман,София-област,04830,SFO20,SFO,settlement,exact,,37,2020-01,2026-09-25,Ихтиман,София,ekatte_archive_2025,mapping-1.0
+гр. Костенец,Костенец,София-област,38902,SFO25,SFO,settlement,exact,,178,2019-10,2026-09-25,Костенец,София,ekatte_archive_2025,mapping-1.0
+гр. Момин проход,Костенец,София-област,50245,SFO25,SFO,settlement,exact,,34,2020-04,2026-09-25,Костенец,София,ekatte_archive_2025,mapping-1.0
+с. Костенец,Костенец,София-област,38916,SFO25,SFO,settlement,exact,,29,2020-01,2025-02,Костенец,София,ekatte_archive_2025,mapping-1.0
+гр. Костинброд,Костинброд,София-област,38978,SFO26,SFO,settlement,exact,,279,2019-10,2026-09-25,Костинброд,София,ekatte_archive_2025,mapping-1.0
+гр. Костинброд,Костинброд,София-град,38978,SFO26,SFO,settlement,settlement+municipality,district_corrected,5,2025-08-21,2026-09-25,Костинброд,София,ekatte_archive_2025,mapping-1.0
+с. Безден,Костинброд,София-област,03191,SFO26,SFO,settlement,exact,,19,2020-09,2022-04,Костинброд,София,ekatte_archive_2025,mapping-1.0
+с. Градец,Костинброд,София-област,17449,SFO26,SFO,settlement,exact,,23,2021-04,2026-09-25,Костинброд,София,ekatte_archive_2025,mapping-1.0
+с. Драговищица,Костинброд,София-област,23296,SFO26,SFO,settlement,exact,,10,2025-01,2026-09-25,Костинброд,София,ekatte_archive_2025,mapping-1.0
+с. Петърч,Костинброд,София-област,56215,SFO26,SFO,settlement,exact,,11,2022-04,2026-09-25,Костинброд,София,ekatte_archive_2025,mapping-1.0
+гр. Правец,Правец,София-област,58030,SFO34,SFO,settlement,exact,,221,2019-12,2026-09-25,Правец,София,ekatte_archive_2025,mapping-1.0
+гр. Самоков,Самоков,София-област,65231,SFO39,SFO,settlement,exact,,1018,2019-10,2026-09-25,Самоков,София,ekatte_archive_2025,mapping-1.0
+с. Говедарци,Самоков,София-област,15285,SFO39,SFO,settlement,exact,,29,2020-09,2026-09-25,Самоков,София,ekatte_archive_2025,mapping-1.0
+с. Доспей,Самоков,София-област,23039,SFO39,SFO,settlement,exact,,3,2025-08-21,2026-02-10,Самоков,София,ekatte_archive_2025,mapping-1.0
+с. Злокучене,Самоков,София-област,31228,SFO39,SFO,settlement,exact,,10,2025-01,2026-09-25,Самоков,София,ekatte_archive_2025,mapping-1.0
+с. Широки дол,Самоков,София-област,83291,SFO39,SFO,settlement,exact,,10,2025-01,2026-09-25,Самоков,София,ekatte_archive_2025,mapping-1.0
+гр. Своге,Своге,София-област,65869,SFO43,SFO,settlement,exact,,149,2020-01,2026-09-25,Своге,София,ekatte_archive_2025,mapping-1.0
+с. Церово,Своге,София-област,78481,SFO43,SFO,settlement,exact,,61,2020-08,2026-09-25,Своге,София,ekatte_archive_2025,mapping-1.0
+гр. Сливница,Сливница,София-област,67372,SFO45,SFO,settlement,exact,,203,2020-01,2026-09-25,Сливница,София,ekatte_archive_2025,mapping-1.0
+гр. Златица,Златица,София-област,31044,SFO47,SFO,settlement,exact,,112,2019-12,2026-09-25,Златица,София,ekatte_archive_2025,mapping-1.0
+гр. Пирдоп,,София-област,56407,SFO55,SFO,settlement,settlement+district,municipality_empty_filled,1,2019-11,2019-11,Пирдоп,София,ekatte_archive_2025,mapping-1.0
+гр. Пирдоп,Пирдоп,София-област,56407,SFO55,SFO,settlement,exact,,236,2019-12,2026-09-25,Пирдоп,София,ekatte_archive_2025,mapping-1.0
+с. Челопеч,Челопеч,София-област,80323,SFO58,SFO,settlement,exact,,161,2020-01,2026-09-25,Челопеч,София,ekatte_archive_2025,mapping-1.0
+гр. Долна баня,Долна баня,София-област,22006,SFO59,SFO,settlement,exact,,136,2019-10,2026-09-25,Долна баня,София,ekatte_archive_2025,mapping-1.0
+с. Боян,Венец,Шумен,05966,SHU07,SHU,settlement,exact,,30,2020-08,2026-09-25,Венец,Шумен,ekatte_archive_2025,mapping-1.0
+с. Осеновец,Венец,Шумен,54119,SHU07,SHU,settlement,exact,,31,2020-07,2026-09-25,Венец,Шумен,ekatte_archive_2025,mapping-1.0
+с. Черноглавци,Венец,Шумен,81061,SHU07,SHU,settlement,exact,,31,2020-07,2026-09-25,Венец,Шумен,ekatte_archive_2025,mapping-1.0
+с. Ясенково,Венец,Шумен,87610,SHU07,SHU,settlement,exact,,23,2021-04,2026-09-25,Венец,Шумен,ekatte_archive_2025,mapping-1.0
+гр. Върбица,Върбица,Шумен,12766,SHU10,SHU,settlement,exact,,22,2020-06,2022-04,Върбица,Шумен,ekatte_archive_2025,mapping-1.0
+с. Звегор,Хитрино,Шумен,30421,SHU11,SHU,settlement,exact,,29,2020-09,2026-09-25,Хитрино,Шумен,ekatte_archive_2025,mapping-1.0
+с. Трем,Хитрино,Шумен,73050,SHU11,SHU,settlement,exact,,30,2020-08,2026-09-25,Хитрино,Шумен,ekatte_archive_2025,mapping-1.0
+с. Хитрино,Хитрино,Шумен,14516,SHU11,SHU,settlement,exact,,19,2020-09,2022-04,Хитрино,Шумен,ekatte_archive_2025,mapping-1.0
+гр. Каолиново,Каолиново,Шумен,36079,SHU18,SHU,settlement,exact,,29,2020-09,2026-09-25,Каолиново,Шумен,ekatte_archive_2025,mapping-1.0
+с. Климент,Каолиново,Шумен,37232,SHU18,SHU,settlement,exact,,27,2020-12,2026-09-25,Каолиново,Шумен,ekatte_archive_2025,mapping-1.0
+гр. Каспичан,Капсичан,Шумен,36587,SHU19,SHU,settlement,settlement+district,municipality_corrected,10,2019-07,2020-04,Каспичан,Шумен,ekatte_archive_2025,mapping-1.0
+гр. Каспичан,Каспичан,Шумен,36587,SHU19,SHU,settlement,exact,,82,2020-01,2026-09-25,Каспичан,Шумен,ekatte_archive_2025,mapping-1.0
+с. Върбяне,Каспичан,Шумен,12838,SHU19,SHU,settlement,exact,,10,2025-01,2026-09-25,Каспичан,Шумен,ekatte_archive_2025,mapping-1.0
+с. Каспичан,Каспичан,Шумен,36590,SHU19,SHU,settlement,exact,,31,2020-05,2026-05-04,Каспичан,Шумен,ekatte_archive_2025,mapping-1.0
+с. Никола Козлево,Никола Козлево,Шумен,51651,SHU21,SHU,settlement,exact,,34,2020-04,2026-09-25,Никола Козлево,Шумен,ekatte_archive_2025,mapping-1.0
+с. Пет могили,Никола Козлево,Шумен,56071,SHU21,SHU,settlement,exact,,29,2020-09,2026-09-25,Никола Козлево,Шумен,ekatte_archive_2025,mapping-1.0
+гр. Нови пазар,Нови пазар,Шумен,52009,SHU22,SHU,settlement,exact,,268,2019-10,2026-09-25,Нови пазар,Шумен,ekatte_archive_2025,mapping-1.0
+с. Зайчино ореше,Нови пазар,Шумен,30274,SHU22,SHU,settlement,exact,,32,2020-06,2026-09-25,Нови пазар,Шумен,ekatte_archive_2025,mapping-1.0
+гр. Велики Преслав,Велики Преслав,Шумен,58222,SHU23,SHU,settlement,exact,,317,2019-11,2026-09-25,Велики Преслав,Шумен,ekatte_archive_2025,mapping-1.0
+с. Троица,Велики Преслав,Шумен,73170,SHU23,SHU,settlement,exact,,10,2025-01,2026-09-25,Велики Преслав,Шумен,ekatte_archive_2025,mapping-1.0
+гр. Смядово,Смядово,Шумен,67708,SHU25,SHU,settlement,exact,,28,2020-10,2026-09-25,Смядово,Шумен,ekatte_archive_2025,mapping-1.0
+гр. Шумен,Шумен,Шумен,83510,SHU30,SHU,settlement,exact,,1875,2019-07,2026-09-25,Шумен,Шумен,ekatte_archive_2025,mapping-1.0
+с. Средня,Шумен,Шумен,68504,SHU30,SHU,settlement,exact,,29,2020-09,2026-09-25,Шумен,Шумен,ekatte_archive_2025,mapping-1.0
+с. Царев брод,Шумен,Шумен,78104,SHU30,SHU,settlement,exact,,31,2020-07,2026-09-25,Шумен,Шумен,ekatte_archive_2025,mapping-1.0
+гр. Алфатар,Алфатар,Силистра,00415,SLS01,SLS,settlement,exact,,30,2020-08,2026-09-25,Алфатар,Силистра,ekatte_archive_2025,mapping-1.0
+гр. Главиница,Главиница,Силистра,15031,SLS07,SLS,settlement,exact,,30,2020-08,2026-09-25,Главиница,Силистра,ekatte_archive_2025,mapping-1.0
+гр. Дулово,Дулово,Силистра,24030,SLS10,SLS,settlement,exact,,58,2020-01,2026-09-25,Дулово,Силистра,ekatte_archive_2025,mapping-1.0
+с. Вокил,Дулово,Силистра,12022,SLS10,SLS,settlement,exact,,25,2020-03,2022-04,Дулово,Силистра,ekatte_archive_2025,mapping-1.0
+с. Окорш,Дулово,Силистра,53494,SLS10,SLS,settlement,exact,,36,2020-02,2026-09-25,Дулово,Силистра,ekatte_archive_2025,mapping-1.0
+с. Паисиево,Дулово,Силистра,55186,SLS10,SLS,settlement,exact,,41,2020-12,2026-09-25,Дулово,Силистра,ekatte_archive_2025,mapping-1.0
+с. Черник,Дулово,Силистра,81966,SLS10,SLS,settlement,exact,,35,2020-03,2026-09-25,Дулово,Силистра,ekatte_archive_2025,mapping-1.0
+с. Чернолик,Дулово,Силистра,81150,SLS10,SLS,settlement,exact,,33,2020-05,2026-09-25,Дулово,Силистра,ekatte_archive_2025,mapping-1.0
+с. Кайнарджа,Кайнарджа,Силистра,35242,SLS15,SLS,settlement,exact,,30,2020-08,2026-09-25,Кайнарджа,Силистра,ekatte_archive_2025,mapping-1.0
+гр. Силистра,Силистра,Силистра,66425,SLS31,SLS,settlement,exact,,888,2019-11,2026-09-25,Силистра,Силистра,ekatte_archive_2025,mapping-1.0
+с. Айдемир,Силистра,Силистра,00895,SLS31,SLS,settlement,exact,,34,2020-04,2026-09-25,Силистра,Силистра,ekatte_archive_2025,mapping-1.0
+с. Брадвари,Силистра,Силистра,06032,SLS31,SLS,settlement,exact,,29,2020-09,2026-09-25,Силистра,Силистра,ekatte_archive_2025,mapping-1.0
+с. Калипетрово,Силистра,Силистра,41143,SLS31,SLS,settlement,exact,,30,2020-08,2026-09-25,Силистра,Силистра,ekatte_archive_2025,mapping-1.0
+с. Искра,Ситово,Силистра,32839,SLS32,SLS,settlement,exact,,27,2020-12,2026-09-25,Ситово,Силистра,ekatte_archive_2025,mapping-1.0
+с. Любен,Ситово,Силистра,44495,SLS32,SLS,settlement,exact,,35,2020-03,2026-09-25,Ситово,Силистра,ekatte_archive_2025,mapping-1.0
+с. Ситово,Ситово,Силистра,66665,SLS32,SLS,settlement,exact,,25,2020-03,2022-04,Ситово,Силистра,ekatte_archive_2025,mapping-1.0
+гр. Тутракан,Тутракан,Силистра,73496,SLS34,SLS,settlement,exact,,93,2020-01,2026-09-25,Тутракан,Силистра,ekatte_archive_2025,mapping-1.0
+с. Цар Самуил,Тутракан,Силистра,78238,SLS34,SLS,settlement,exact,,25,2020-03,2022-04,Тутракан,Силистра,ekatte_archive_2025,mapping-1.0
+гр. Котел,Котел,Сливен,39030,SLV11,SLV,settlement,exact,,37,2020-01,2026-09-25,Котел,Сливен,ekatte_archive_2025,mapping-1.0
+гр. Нова Загора,Нова Загора,Сливен,51809,SLV16,SLV,settlement,exact,,378,2019-10,2026-09-25,Нова Загора,Сливен,ekatte_archive_2025,mapping-1.0
+с. Кортен,Нова Загора,Сливен,38683,SLV16,SLV,settlement,exact,,29,2020-09,2026-09-25,Нова Загора,Сливен,ekatte_archive_2025,mapping-1.0
+с. Млекарево,Нова Загора,Сливен,48725,SLV16,SLV,settlement,exact,,10,2025-01,2026-09-25,Нова Загора,Сливен,ekatte_archive_2025,mapping-1.0
+гр. Кермен,Сливен,Сливен,36779,SLV20,SLV,settlement,exact,,35,2020-03,2026-09-25,Сливен,Сливен,ekatte_archive_2025,mapping-1.0
+гр. Сливен,Сливен,Сливен,67338,SLV20,SLV,settlement,exact,,1864,2019-07,2026-09-25,Сливен,Сливен,ekatte_archive_2025,mapping-1.0
+"гр. Сливен,",Сливен,Сливен,67338,SLV20,SLV,settlement,exact,,1,2022-04,2022-04,Сливен,Сливен,ekatte_archive_2025,mapping-1.0
+с. Бяла,Сливен,Сливен,07613,SLV20,SLV,settlement,exact,,30,2020-08,2026-09-25,Сливен,Сливен,ekatte_archive_2025,mapping-1.0
+с. Градско,Сливен,Сливен,17600,SLV20,SLV,settlement,exact,,33,2020-05,2026-09-25,Сливен,Сливен,ekatte_archive_2025,mapping-1.0
+с. Мечкарево,Сливен,Сливен,47980,SLV20,SLV,settlement,exact,,36,2020-02,2026-09-25,Сливен,Сливен,ekatte_archive_2025,mapping-1.0
+с. Младово,Сливен,Сливен,48708,SLV20,SLV,settlement,exact,,35,2020-03,2026-09-25,Сливен,Сливен,ekatte_archive_2025,mapping-1.0
+с. Самуилово,Сливен,Сливен,65303,SLV20,SLV,settlement,exact,,61,2020-07,2026-09-25,Сливен,Сливен,ekatte_archive_2025,mapping-1.0
+с. Селиминово,Сливен,Сливен,66041,SLV20,SLV,settlement,exact,,17,2021-02,2025-02,Сливен,Сливен,ekatte_archive_2025,mapping-1.0
+гр. Твърдица,Твърдица,Сливен,72165,SLV24,SLV,settlement,exact,,83,2019-12,2026-09-25,Твърдица,Сливен,ekatte_archive_2025,mapping-1.0
+гр. Шивачево,Твърдица,Сливен,15944,SLV24,SLV,settlement,exact,,49,2020-02,2026-09-25,Твърдица,Сливен,ekatte_archive_2025,mapping-1.0
+с. Бяла паланка,Твърдица,Сливен,07644,SLV24,SLV,settlement,exact,,29,2020-01,2025-02,Твърдица,Сливен,ekatte_archive_2025,mapping-1.0
+с. Баните,Баните,Смолян,44402,SML02,SML,settlement,exact,,21,2021-06,2026-09-25,Баните,Смолян,ekatte_archive_2025,mapping-1.0
+гр. Девин,Девин,Смолян,20465,SML09,SML,settlement,exact,,103,2020-01,2026-09-25,Девин,Смолян,ekatte_archive_2025,mapping-1.0
+гр. Доспат,Доспат,Смолян,23025,SML10,SML,settlement,exact,,38,2019-12,2026-09-25,Доспат,Смолян,ekatte_archive_2025,mapping-1.0
+гр. Златоград,Златоград,Смолян,31111,SML11,SML,settlement,exact,,147,2019-12,2026-09-25,Златоград,Смолян,ekatte_archive_2025,mapping-1.0
+гр. Мадан,Мадан,Смолян,46045,SML16,SML,settlement,exact,,60,2020-03,2026-09-25,Мадан,Смолян,ekatte_archive_2025,mapping-1.0
+гр. Неделино,Неделино,Смолян,51319,SML18,SML,settlement,exact,,83,2019-12,2026-09-25,Неделино,Смолян,ekatte_archive_2025,mapping-1.0
+гр. Рудозем,Рудозем,Смолян,63207,SML27,SML,settlement,exact,,51,2020-01,2026-09-25,Рудозем,Смолян,ekatte_archive_2025,mapping-1.0
+с. Чепинци,Рудозем,Смолян,80399,SML27,SML,settlement,exact,,38,2019-12,2026-09-25,Рудозем,Смолян,ekatte_archive_2025,mapping-1.0
+гр. Смолян,Смолян,Смолян,67653,SML31,SML,settlement,exact,,925,2019-11,2026-09-25,Смолян,Смолян,ekatte_archive_2025,mapping-1.0
+с. Момчиловци,Смолян,Смолян,49014,SML31,SML,settlement,exact,,3,2026-05-04,2026-09-25,Смолян,Смолян,ekatte_archive_2025,mapping-1.0
+гр. Чепеларе,Чепеларе,Смолян,80371,SML38,SML,settlement,exact,,167,2020-01,2026-09-25,Чепеларе,Смолян,ekatte_archive_2025,mapping-1.0
+с. Хвойна,Чепеларе,Смолян,77219,SML38,SML,settlement,exact,,8,2025-04-23,2026-09-25,Чепеларе,Смолян,ekatte_archive_2025,mapping-1.0
+София,Столична,София-град,68134,SOF46,SOF,settlement,exact,seat_without_type,4,2020-01,2020-04,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+гр. Банкя,Столична,София-град,02659,SOF46,SOF,settlement,exact,,173,2019-07,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+гр. Бухово,Столична,София-град,07140,SOF46,SOF,settlement,exact,,10,2025-01,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+гр. Нови Искър,Столична,София-град,00357,SOF46,SOF,settlement,exact,,142,2019-12,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+гр. НовиИакър,Столична,София-град,,SOF46,SOF,municipality,municipality+district,settlement_not_found,4,2020-01,2020-04,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+гр. Поморие,Столична,София-град,,SOF46,SOF,municipality,municipality+district,seat_conflicts_with_stated_area,3,2020-02,2020-04,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+гр. София,Столична,София-град,68134,SOF46,SOF,settlement,exact,,28377,2019-07,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+гр. София,,София-град,68134,SOF46,SOF,settlement,settlement+district,municipality_empty_filled,4,2020-01,2020-04,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+гр. София,Солична,София-град,68134,SOF46,SOF,settlement,settlement+district,municipality_corrected,1,2020-02,2020-02,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+гр. София,СТолична,София-град,68134,SOF46,SOF,settlement,exact,,4,2020-03,2020-12,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+гр. София,Столи(на,София-град,68134,SOF46,SOF,settlement,settlement+district,municipality_corrected,9,2025-02,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+"гр. София,",Столична,София-град,68134,SOF46,SOF,settlement,exact,,9,2025-02,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+кв. Требич,Столична,София-град,,SOF46,SOF,municipality,municipality+district,seat_is_not_a_settlement,3,2020-06,2020-08,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Бистрица,Столична,София-град,04234,SOF46,SOF,settlement,exact,,186,2020-01,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Бусманци,Столична,София-град,07106,SOF46,SOF,settlement,exact,,12,2022-03,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Владая,Столична,София-град,11394,SOF46,SOF,settlement,exact,,107,2020-02,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Войнеговци,Столична,София-град,11884,SOF46,SOF,settlement,exact,,36,2020-02,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Герман,Столична,София-град,14831,SOF46,SOF,settlement,exact,,3,2026-05-04,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Доброславци,Столична,София-град,21662,SOF46,SOF,settlement,exact,,30,2020-08,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Долни Богров,Столична,София-град,22304,SOF46,SOF,settlement,exact,,4,2026-05-04,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Долни Пасарел,Столична,София-град,22472,SOF46,SOF,settlement,exact,,13,2021-04,2022-04,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Железница,Столична,София-град,29150,SOF46,SOF,settlement,exact,,33,2020-10,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Житен,Столична,София-град,29430,SOF46,SOF,settlement,exact,,31,2020-07,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Иваняне,Столична,София-град,32216,SOF46,SOF,settlement,exact,,38,2019-12,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Казичене,Столична,София-град,35239,SOF46,SOF,settlement,exact,,39,2019-12,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Кокаляне,Столична,София-град,37914,SOF46,SOF,settlement,exact,,29,2020-12,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Кривина,Столична,София-град,39791,SOF46,SOF,settlement,exact,,1,2026-09-25,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Кубратово,Столична,София-град,40436,SOF46,SOF,settlement,exact,,20,2025-01,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Лозен,Столична,София-град,44063,SOF46,SOF,settlement,exact,,18,2021-09,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Мало Бучино,Столична,София-град,46721,SOF46,SOF,settlement,exact,,12,2022-03,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Мировяне,Столична,София-град,48393,SOF46,SOF,settlement,exact,,16,2021-11,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Мрамор,Столична,София-град,49206,SOF46,SOF,settlement,exact,,35,2021-04,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Мърчаево,Столична,София-град,49597,SOF46,SOF,settlement,exact,,10,2025-01,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Негован,Столична,София-град,51250,SOF46,SOF,settlement,exact,,10,2025-01,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Панчарево,Столична,София-град,55419,SOF46,SOF,settlement,exact,,199,2019-12,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Подгумер,Столична,София-град,57011,SOF46,SOF,settlement,exact,,42,2020-06,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Световрачене,Столична,София-град,65601,SOF46,SOF,settlement,exact,,20,2020-08,2022-04,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+с. Чепинци,Столична,София-град,80409,SOF46,SOF,settlement,exact,,33,2020-05,2026-09-25,Столична,София (столица),ekatte_archive_2025,mapping-1.0
+,,София-град,,,SOF,district,district_only,,5,2025-08-21,2026-06-18,,София (столица),ekatte_archive_2025,mapping-1.0
+гр. Гълъбово,Гълъбово,Стара Загора,18280,SZR07,SZR,settlement,exact,,111,2019-10,2026-09-25,Гълъбово,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Гълъбово,Гълъбово,Габрово,18280,SZR07,SZR,settlement,settlement+municipality,district_corrected,33,2020-05,2026-09-25,Гълъбово,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Казанлък,Казанлък,Стара Загора,35167,SZR12,SZR,settlement,exact,,1190,2019-07,2026-09-25,Казанлък,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Крън,Казанлък,Стара Загора,40292,SZR12,SZR,settlement,exact,,44,2020-10,2026-09-25,Казанлък,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Шипка,Казанлък,Стара Загора,83199,SZR12,SZR,settlement,exact,,19,2021-03,2025-08-21,Казанлък,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Енина,Казанлък,Стара Загора,27499,SZR12,SZR,settlement,exact,,38,2020-05,2026-02-10,Казанлък,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Копринка,Казанлък,Стара Загора,38563,SZR12,SZR,settlement,exact,,31,2020-07,2026-09-25,Казанлък,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Овощник,Казанлък,Стара Загора,53179,SZR12,SZR,settlement,exact,,54,2020-09,2026-09-25,Казанлък,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Розово,Казанлък,Стара Загора,62983,SZR12,SZR,settlement,exact,,10,2025-01,2026-09-25,Казанлък,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Шейново,Казанлък,Стара Загора,83106,SZR12,SZR,settlement,exact,,28,2020-10,2026-09-25,Казанлък,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Тулово,Мъглиж,Стара Загора,73420,SZR22,SZR,settlement,exact,,12,2021-05,2022-04,Мъглиж,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Ягода,Мъглиж,Стара Загора,87212,SZR22,SZR,settlement,exact,,10,2025-01,2026-09-25,Мъглиж,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Павел баня,Павел баня,Стара Загора,55021,SZR24,SZR,settlement,exact,,29,2020-12,2026-09-25,Павел баня,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Горно Сахране,Павел баня,Стара Загора,16924,SZR24,SZR,settlement,exact,,29,2020-09,2026-09-25,Павел баня,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Раднево,Раднево,Стара Загора,61460,SZR27,SZR,settlement,exact,,358,2019-11,2026-09-25,Раднево,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Ковачево,Раднево,Стара Загора,37507,SZR27,SZR,settlement,exact,,24,2021-03,2026-09-25,Раднево,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Коларово,Раднево,Стара Загора,38008,SZR27,SZR,settlement,exact,,35,2020-03,2026-09-25,Раднево,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Сърнево,Раднево,Стара Загора,70586,SZR27,SZR,settlement,exact,,22,2021-05,2026-09-25,Раднево,Стара Загора,ekatte_archive_2025,mapping-1.0
+ГР. Стара Загора,Стара Загора,Стара Загора,68850,SZR31,SZR,settlement,exact,,4,2021-05,2021-08,Стара Загора,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Стара Загора,Стара Загора,Стара Загора,68850,SZR31,SZR,settlement,exact,,3511,2019-07,2026-09-25,Стара Загора,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Стара Загора,,Стара Загора,68850,SZR31,SZR,settlement,settlement+district,municipality_empty_filled,3,2020-02,2020-04,Стара Загора,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Стара Загора,гр. Стара Загора,Стара Загора,68850,SZR31,SZR,settlement,exact,,2,2020-07,2020-08,Стара Загора,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Богомилово,Стара Загора,Стара Загора,04738,SZR31,SZR,settlement,exact,,39,2019-11,2026-09-25,Стара Загора,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Малка Верея,Стара Загора,Стара Загора,46417,SZR31,SZR,settlement,exact,,10,2025-01,2026-09-25,Стара Загора,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Чирпан,Чирпан,Стара Загора,81414,SZR36,SZR,settlement,exact,,164,2020-02,2026-09-25,Чирпан,Стара Загора,ekatte_archive_2025,mapping-1.0
+с. Свобода,Чирпан,Стара Загора,65810,SZR36,SZR,settlement,exact,,37,2020-01,2026-09-25,Чирпан,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Гурково,Гурково,Стара Загора,18157,SZR37,SZR,settlement,exact,,22,2022-04,2026-09-25,Гурково,Стара Загора,ekatte_archive_2025,mapping-1.0
+гр. Антоново,Антоново,Търговище,00518,TGV02,TGV,settlement,exact,,70,2019-12,2026-09-25,Антоново,Търговище,ekatte_archive_2025,mapping-1.0
+с. Длъжка поляна,Антоново,Търговище,21275,TGV02,TGV,settlement,exact,,10,2025-01,2026-09-25,Антоново,Търговище,ekatte_archive_2025,mapping-1.0
+с. Трескавец,Антоново,Търговище,73078,TGV02,TGV,settlement,exact,,27,2020-12,2026-09-25,Антоново,Търговище,ekatte_archive_2025,mapping-1.0
+гр. Омуртаг,Омуртаг,Търговище,53535,TGV22,TGV,settlement,exact,,99,2020-02,2026-09-25,Омуртаг,Търговище,ekatte_archive_2025,mapping-1.0
+с. Обител,Омуртаг,Търговище,53062,TGV22,TGV,settlement,exact,,28,2020-10,2026-09-25,Омуртаг,Търговище,ekatte_archive_2025,mapping-1.0
+гр. Опака,Опака,Търговище,53552,TGV23,TGV,settlement,exact,,31,2020-07,2026-09-25,Опака,Търговище,ekatte_archive_2025,mapping-1.0
+с. Голямо градище,Опака,Търговище,15833,TGV23,TGV,settlement,exact,,17,2020-12,2022-04,Опака,Търговище,ekatte_archive_2025,mapping-1.0
+с. Гърчиново,Опака,Търговище,18407,TGV23,TGV,settlement,exact,,19,2020-09,2022-04,Опака,Търговище,ekatte_archive_2025,mapping-1.0
+с. Люблен,Опака,Търговище,44608,TGV23,TGV,settlement,exact,,18,2020-10,2022-04,Опака,Търговище,ekatte_archive_2025,mapping-1.0
+гр. Попово,Попово,Търговище,57649,TGV24,TGV,settlement,exact,,182,2019-11,2026-09-25,Попово,Търговище,ekatte_archive_2025,mapping-1.0
+с. Кардам,Попово,Търговище,36470,TGV24,TGV,settlement,exact,,27,2020-07,2025-11-20,Попово,Търговище,ekatte_archive_2025,mapping-1.0
+гр. Търговище,Търговище,Търговище,73626,TGV35,TGV,settlement,exact,,879,2019-07,2026-09-25,Търговище,Търговище,ekatte_archive_2025,mapping-1.0
+с. Кралево,Търговище,Търговище,39390,TGV35,TGV,settlement,exact,,18,2020-10,2022-04,Търговище,Търговище,ekatte_archive_2025,mapping-1.0
+с. Макариополско,Търговище,Търговище,46190,TGV35,TGV,settlement,exact,,28,2020-10,2026-09-25,Търговище,Търговище,ekatte_archive_2025,mapping-1.0
+с. Подгорица,Търговище,Търговище,57008,TGV35,TGV,settlement,exact,,37,2020-01,2026-09-25,Търговище,Търговище,ekatte_archive_2025,mapping-1.0
+с. Разбойна,Търговище,Търговище,61676,TGV35,TGV,settlement,exact,,32,2020-06,2026-09-25,Търговище,Търговище,ekatte_archive_2025,mapping-1.0
+с. Черковна,Търговище,Търговище,80741,TGV35,TGV,settlement,exact,,19,2020-09,2022-04,Търговище,Търговище,ekatte_archive_2025,mapping-1.0
+с. Бенковски,Аврен,Варна,03811,VAR01,VAR,settlement,exact,,10,2025-01,2026-09-25,Аврен,Варна,ekatte_archive_2025,mapping-1.0
+с. Болярци,Аврен,Варна,05311,VAR01,VAR,settlement,exact,,3,2026-05-04,2026-09-25,Аврен,Варна,ekatte_archive_2025,mapping-1.0
+гр. Аксаково,Аксаково,Варна,00182,VAR02,VAR,settlement,exact,,111,2020-01,2026-09-25,Аксаково,Варна,ekatte_archive_2025,mapping-1.0
+гр. Игнатиево,Аксаково,Варна,32278,VAR02,VAR,settlement,exact,,27,2020-12,2026-09-25,Аксаково,Варна,ekatte_archive_2025,mapping-1.0
+с. Орешак,Аксаково,Варна,53691,VAR02,VAR,settlement,exact,,10,2025-01,2026-09-25,Аксаково,Варна,ekatte_archive_2025,mapping-1.0
+гр. Белослав,Белослав,Варна,03719,VAR04,VAR,settlement,exact,,96,2020-01,2026-09-25,Белослав,Варна,ekatte_archive_2025,mapping-1.0
+гр. Бяла,Бяла,Варна,07598,VAR05,VAR,settlement,exact,,70,2020-02,2026-09-25,Бяла,Варна,ekatte_archive_2025,mapping-1.0
+гр. Вана,Варна,Варна,,VAR06,VAR,municipality,municipality+district,settlement_not_found,2,2020-03,2020-04,Варна,Варна,ekatte_archive_2025,mapping-1.0
+гр. Варна,Варна,Варна,10135,VAR06,VAR,settlement,exact,,7879,2019-07,2026-09-25,Варна,Варна,ekatte_archive_2025,mapping-1.0
+гр. Варна,Варна,Бургас,10135,VAR06,VAR,settlement,settlement+municipality,district_corrected,37,2020-01,2026-09-25,Варна,Варна,ekatte_archive_2025,mapping-1.0
+гр. Варна,,Варна,10135,VAR06,VAR,settlement,settlement+district,municipality_empty_filled,1,2026-09-25,2026-09-25,Варна,Варна,ekatte_archive_2025,mapping-1.0
+с. Константиново,Варна,Варна,38354,VAR06,VAR,settlement,exact,,6,2019-07,2019-12,Варна,Варна,ekatte_archive_2025,mapping-1.0
+с. Тополи,Варна,Варна,72709,VAR06,VAR,settlement,exact,,72,2020-01,2026-09-25,Варна,Варна,ekatte_archive_2025,mapping-1.0
+с. Белоградец,Ветрино,Варна,03602,VAR08,VAR,settlement,exact,,32,2020-06,2026-09-25,Ветрино,Варна,ekatte_archive_2025,mapping-1.0
+с. Ветрино,Ветрино,Варна,10865,VAR08,VAR,settlement,exact,,2,2026-06-18,2026-09-25,Ветрино,Варна,ekatte_archive_2025,mapping-1.0
+с. Момчилово,Ветрино,Варна,49000,VAR08,VAR,settlement,exact,,19,2020-12,2025-02,Ветрино,Варна,ekatte_archive_2025,mapping-1.0
+гр. Вълчи дол,Вълчи дол,Варна,12574,VAR09,VAR,settlement,exact,,100,2020-01,2026-09-25,Вълчи дол,Варна,ekatte_archive_2025,mapping-1.0
+гр. Вълчи дол,"Вълчи дол,",Варна,12574,VAR09,VAR,settlement,exact,,10,2025-01,2026-09-25,Вълчи дол,Варна,ekatte_archive_2025,mapping-1.0
+с. Брестак,Вълчи дол,Варна,06416,VAR09,VAR,settlement,exact,,35,2020-03,2026-09-25,Вълчи дол,Варна,ekatte_archive_2025,mapping-1.0
+с. Караманите,Вълчи дол,Варна,36302,VAR09,VAR,settlement,exact,,36,2020-02,2026-09-25,Вълчи дол,Варна,ekatte_archive_2025,mapping-1.0
+с. Михалич,Вълчи дол,Варна,48524,VAR09,VAR,settlement,exact,,36,2020-02,2026-09-25,Вълчи дол,Варна,ekatte_archive_2025,mapping-1.0
+гр. Долни чифлик,Долни чифлик,Варна,21912,VAR13,VAR,settlement,exact,,91,2020-01,2026-09-25,Долни чифлик,Варна,ekatte_archive_2025,mapping-1.0
+с. Старо Оряхово,Долни чифлик,Варна,68998,VAR13,VAR,settlement,exact,,52,2020-03,2025-11-20,Долни чифлик,Варна,ekatte_archive_2025,mapping-1.0
+гр. Девня,Девня,Варна,20482,VAR14,VAR,settlement,exact,,105,2020-01,2026-09-25,Девня,Варна,ekatte_archive_2025,mapping-1.0
+гр. Дългопол,Дългопол,Варна,24565,VAR16,VAR,settlement,exact,,58,2020-03,2026-09-25,Дългопол,Варна,ekatte_archive_2025,mapping-1.0
+с. Партизани,Дългопол,Варна,55470,VAR16,VAR,settlement,exact,,35,2020-03,2026-09-25,Дългопол,Варна,ekatte_archive_2025,mapping-1.0
+с. Цонево,Дългопол,Варна,78519,VAR16,VAR,settlement,exact,,27,2020-01,2022-04,Дългопол,Варна,ekatte_archive_2025,mapping-1.0
+гр. Провадия,Провадия,Варна,58503,VAR24,VAR,settlement,exact,,156,2019-10,2026-09-25,Провадия,Варна,ekatte_archive_2025,mapping-1.0
+гр. Суворово,Суворово,Варна,70175,VAR26,VAR,settlement,exact,,73,2020-03,2026-09-25,Суворово,Варна,ekatte_archive_2025,mapping-1.0
+с. Чернево,Суворово,Варна,80861,VAR26,VAR,settlement,exact,,56,2020-03,2026-09-25,Суворово,Варна,ekatte_archive_2025,mapping-1.0
+гр. Белоградчик,Белоградчик,Видин,03616,VID01,VID,settlement,exact,,83,2020-01,2026-09-25,Белоградчик,Видин,ekatte_archive_2025,mapping-1.0
+гр. Брегово,Брегово,Видин,06224,VID06,VID,settlement,exact,,34,2020-04,2026-09-25,Брегово,Видин,ekatte_archive_2025,mapping-1.0
+гр. Видин,Видин,Видин,10971,VID09,VID,settlement,exact,,845,2019-10,2026-09-25,Видин,Видин,ekatte_archive_2025,mapping-1.0
+гр. Дунавци,Видин,Видин,24061,VID09,VID,settlement,exact,,30,2020-08,2026-09-25,Видин,Видин,ekatte_archive_2025,mapping-1.0
+с. Жеглица,Видин,Видин,29043,VID09,VID,settlement,exact,,5,2025-11-20,2026-09-25,Видин,Видин,ekatte_archive_2025,mapping-1.0
+с. Синаговци,Видин,Видин,66473,VID09,VID,settlement,exact,,16,2021-06,2026-06-18,Видин,Видин,ekatte_archive_2025,mapping-1.0
+гр. Грамада,Грамада,Видин,17645,VID15,VID,settlement,exact,,33,2020-05,2026-09-25,Грамада,Видин,ekatte_archive_2025,mapping-1.0
+с. Арчар,Димово,Видин,00672,VID16,VID,settlement,exact,,33,2020-05,2026-09-25,Димово,Видин,ekatte_archive_2025,mapping-1.0
+гр. Кула,Кула,Видин,40525,VID22,VID,settlement,exact,,100,2020-01,2026-09-25,Кула,Видин,ekatte_archive_2025,mapping-1.0
+с. Старопатица,Кула,Видин,69002,VID22,VID,settlement,exact,,19,2020-09,2022-04,Кула,Видин,ekatte_archive_2025,mapping-1.0
+с. Макреш,Макреш,Видин,46245,VID25,VID,settlement,exact,,37,2020-01,2026-09-25,Макреш,Видин,ekatte_archive_2025,mapping-1.0
+с. Ново село,Ново село,Видин,52180,VID30,VID,settlement,exact,,25,2020-03,2022-04,Ново село,Видин,ekatte_archive_2025,mapping-1.0
+с. Дреновец,Ружинци,Видин,23672,VID33,VID,settlement,exact,,37,2020-01,2026-09-25,Ружинци,Видин,ekatte_archive_2025,mapping-1.0
+с. Ружинци,Ружинци,Видин,63255,VID33,VID,settlement,exact,,35,2020-03,2026-09-25,Ружинци,Видин,ekatte_archive_2025,mapping-1.0
+с. Горни Лом,Чупрене,Видин,16571,VID37,VID,settlement,exact,,35,2020-03,2026-09-25,Чупрене,Видин,ekatte_archive_2025,mapping-1.0
+с. Борован,Борован,Враца,05548,VRC05,VRC,settlement,exact,,37,2020-01,2026-09-25,Борован,Враца,ekatte_archive_2025,mapping-1.0
+с. Сираково,Борован,Враца,66617,VRC05,VRC,settlement,exact,,3,2026-05-04,2026-09-25,Борован,Враца,ekatte_archive_2025,mapping-1.0
+гр. Бяла Слатина,Бяла Слатина,Враца,07702,VRC08,VRC,settlement,exact,,190,2019-07,2026-09-25,Бяла Слатина,Враца,ekatte_archive_2025,mapping-1.0
+с. Алтимир,Бяла Слатина,Враца,00401,VRC08,VRC,settlement,exact,,10,2025-01,2026-09-25,Бяла Слатина,Враца,ekatte_archive_2025,mapping-1.0
+с. Алтимир,Бяла Слатина,Видин,00401,VRC08,VRC,settlement,settlement+municipality,district_corrected,10,2025-01,2026-09-25,Бяла Слатина,Враца,ekatte_archive_2025,mapping-1.0
+с. Галиче,Бяла Слатина,Враца,14406,VRC08,VRC,settlement,exact,,3,2026-05-04,2026-09-25,Бяла Слатина,Враца,ekatte_archive_2025,mapping-1.0
+с. Попица,Бяла Слатина,Враца,57594,VRC08,VRC,settlement,exact,,10,2025-01,2026-09-25,Бяла Слатина,Враца,ekatte_archive_2025,mapping-1.0
+с. Търнава,Бяла Слатина,Враца,73643,VRC08,VRC,settlement,exact,,10,2025-01,2026-09-25,Бяла Слатина,Враца,ekatte_archive_2025,mapping-1.0
+гр. Враца,Враца,Враца,12259,VRC10,VRC,settlement,exact,,1326,2019-07,2026-09-25,Враца,Враца,ekatte_archive_2025,mapping-1.0
+гр. Враца,Варна,Враца,12259,VRC10,VRC,settlement,settlement+district,municipality_corrected,4,2019-12,2020-03,Враца,Враца,ekatte_archive_2025,mapping-1.0
+с. Згориград,Враца,Враца,30606,VRC10,VRC,settlement,exact,,27,2020-12,2026-09-25,Враца,Враца,ekatte_archive_2025,mapping-1.0
+Хърлец,Козлодуй,Враца,77548,VRC20,VRC,settlement,exact,seat_without_type,10,2025-01,2026-09-25,Козлодуй,Враца,ekatte_archive_2025,mapping-1.0
+гр. Козлодуй,Козлодуй,Враца,37798,VRC20,VRC,settlement,exact,,341,2019-10,2026-09-25,Козлодуй,Враца,ekatte_archive_2025,mapping-1.0
+с. Бутан,Козлодуй,Враца,07116,VRC20,VRC,settlement,exact,,63,2020-02,2026-09-25,Козлодуй,Враца,ekatte_archive_2025,mapping-1.0
+с. Гложене,Козлодуй,Враца,18505,VRC20,VRC,settlement,exact,,60,2020-06,2026-09-25,Козлодуй,Враца,ekatte_archive_2025,mapping-1.0
+гр. Криводол,Кливодол,Враца,39846,VRC21,VRC,settlement,settlement+district,municipality_corrected,1,2020-12,2020-12,Криводол,Враца,ekatte_archive_2025,mapping-1.0
+гр. Криводол,Криводол,Враца,39846,VRC21,VRC,settlement,exact,,26,2021-01,2026-06-18,Криводол,Враца,ekatte_archive_2025,mapping-1.0
+гр. Мездра,Мездра,Враца,47714,VRC27,VRC,settlement,exact,,264,2019-10,2026-09-25,Мездра,Враца,ekatte_archive_2025,mapping-1.0
+с. Зверино,Мездра,Враца,30510,VRC27,VRC,settlement,exact,,4,2022-01,2022-04,Мездра,Враца,ekatte_archive_2025,mapping-1.0
+с. Моравица,Мездра,Враца,49031,VRC27,VRC,settlement,exact,,27,2020-12,2026-09-25,Мездра,Враца,ekatte_archive_2025,mapping-1.0
+с. Оселна,Мездра,Враца,54047,VRC27,VRC,settlement,exact,,28,2020-10,2026-09-25,Мездра,Враца,ekatte_archive_2025,mapping-1.0
+гр. Мизия,Мизия,Враца,48043,VRC28,VRC,settlement,exact,,39,2019-11,2026-09-25,Мизия,Враца,ekatte_archive_2025,mapping-1.0
+гр. Оряхово,Оряхово,Враца,54020,VRC31,VRC,settlement,exact,,99,2020-01,2026-09-25,Оряхово,Враца,ekatte_archive_2025,mapping-1.0
+с. Селановци,Оряхово,Враца,70723,VRC31,VRC,settlement,exact,,105,2020-01,2026-09-25,Оряхово,Враца,ekatte_archive_2025,mapping-1.0
+гр. Роман,Роман,Враца,62997,VRC32,VRC,settlement,exact,,74,2019-11,2026-09-25,Роман,Враца,ekatte_archive_2025,mapping-1.0
+с. Кунино,Роман,Враца,40645,VRC32,VRC,settlement,exact,,24,2020-10,2025-11-20,Роман,Враца,ekatte_archive_2025,mapping-1.0
+с. Манастирище,Хайредин,Враца,47010,VRC35,VRC,settlement,exact,,20,2021-07,2026-09-25,Хайредин,Враца,ekatte_archive_2025,mapping-1.0
+с. Рогозен,Хайредин,Враца,62815,VRC35,VRC,settlement,exact,,29,2020-09,2026-09-25,Хайредин,Враца,ekatte_archive_2025,mapping-1.0
+с. Хайредин,Хайредин,Враца,77102,VRC35,VRC,settlement,exact,,29,2020-09,2026-09-25,Хайредин,Враца,ekatte_archive_2025,mapping-1.0
+гр. Велико Търново,Велико Търново,Велико Търново,10447,VTR04,VTR,settlement,exact,,2365,2019-07,2026-09-25,Велико Търново,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Велико Търново,"Велико Търново,",Велико Търново,10447,VTR04,VTR,settlement,exact,,1,2026-09-25,2026-09-25,Велико Търново,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Дебелец,Велико Търново,Велико Търново,20242,VTR04,VTR,settlement,exact,,27,2020-12,2026-09-25,Велико Търново,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Килифарево,Велико Търново,Велико Търново,36837,VTR04,VTR,settlement,exact,,71,2020-02,2026-09-25,Велико Търново,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Арбанаси,Велико Търново,Велико Търново,00583,VTR04,VTR,settlement,exact,,48,2020-03,2026-09-25,Велико Търново,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Горен Еневец,Велико Търново,Велико Търново,16047,VTR04,VTR,settlement,exact,,10,2025-01,2026-09-25,Велико Търново,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Ресен,Велико Търново,Велико Търново,62517,VTR04,VTR,settlement,exact,,21,2020-07,2022-04,Велико Търново,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Шемшево,Велико Търново,Велико Търново,83586,VTR04,VTR,settlement,exact,,10,2025-01,2026-09-25,Велико Търново,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Горна Оряховица,Горна Оряховица,Велико Търново,16359,VTR06,VTR,settlement,exact,,859,2019-07,2026-09-25,Горна Оряховица,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Долна Оряховица,Горна Оряховица,Велико Търново,22232,VTR06,VTR,settlement,exact,,71,2020-02,2026-09-25,Горна Оряховица,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Драганово,Горна Оряховица,Велико Търново,23100,VTR06,VTR,settlement,exact,,36,2020-02,2026-09-25,Горна Оряховица,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Поликраище,Горна Оряховица,Велико Търново,57217,VTR06,VTR,settlement,exact,,36,2020-02,2026-09-25,Горна Оряховица,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Първомайци,Горна Оряховица,Велико Търново,59094,VTR06,VTR,settlement,exact,,22,2021-05,2026-09-25,Горна Оряховица,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Елена,Елена,Велико Търново,27190,VTR13,VTR,settlement,exact,,198,2019-10,2026-09-25,Елена,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Константин,Елена,Велико Търново,38337,VTR13,VTR,settlement,exact,,27,2020-03,2025-02,Елена,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Средни колиби,Елена,Велико Търново,68429,VTR13,VTR,settlement,exact,,28,2020-10,2026-09-25,Елена,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Златарица,Златарица,Велико Търново,30962,VTR14,VTR,settlement,exact,,40,2020-10,2026-09-25,Златарица,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Горско ново село,Златарица,Велико Търново,17213,VTR14,VTR,settlement,exact,,30,2020-08,2026-09-25,Златарица,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Лясковец,Лясковец,Велико Търново,44793,VTR20,VTR,settlement,exact,,91,2020-01,2026-09-25,Лясковец,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Джулюница,Лясковец,Велико Търново,20835,VTR20,VTR,settlement,exact,,6,2025-01,2025-11-20,Лясковец,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Бяла черква,Павликени,Велико Търново,07716,VTR22,VTR,settlement,exact,,36,2020-02,2026-09-25,Павликени,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Павликени,Павликени,Велико Търново,55052,VTR22,VTR,settlement,exact,,289,2019-10,2026-09-25,Павликени,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Бутово,Павликени,Велико Търново,07123,VTR22,VTR,settlement,exact,,23,2021-04,2026-09-25,Павликени,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Михалци,Павликени,Велико Търново,48550,VTR22,VTR,settlement,exact,,25,2021-02,2026-09-25,Павликени,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Недан,Павликени,Велико Търново,51295,VTR22,VTR,settlement,exact,,34,2020-04,2026-09-25,Павликени,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Полски Тръмбеш,Полски Тръмбеш,Велико Търново,57354,VTR26,VTR,settlement,exact,,133,2020-01,2026-09-25,Полски Тръмбеш,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Вързулица,Полски Тръмбеш,Велико Търново,12869,VTR26,VTR,settlement,exact,,11,2022-04,2026-09-25,Полски Тръмбеш,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Раданово,Полски Тръмбеш,Велико Търново,61279,VTR26,VTR,settlement,exact,,35,2020-03,2026-09-25,Полски Тръмбеш,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Свищов,Свищов,Велико Търново,65766,VTR28,VTR,settlement,exact,,447,2019-11,2026-09-25,Свищов,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Българско Сливово,Свищов,Велико Търново,07363,VTR28,VTR,settlement,exact,,27,2020-12,2026-09-25,Свищов,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Козловец,Свищов,Велико Търново,37784,VTR28,VTR,settlement,exact,,62,2020-03,2026-09-25,Свищов,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Морава,Свищов,Велико Търново,49028,VTR28,VTR,settlement,exact,,28,2020-10,2026-09-25,Свищов,Велико Търново,ekatte_archive_2025,mapping-1.0
+с. Царевец,Свищов,Велико Търново,78121,VTR28,VTR,settlement,exact,,37,2020-01,2026-09-25,Свищов,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Стражица,Стражица,Велико Търново,69633,VTR31,VTR,settlement,exact,,117,2020-01,2026-09-25,Стражица,Велико Търново,ekatte_archive_2025,mapping-1.0
+гр. Сухиндол,Сухиндол,Велико Търново,70295,VTR32,VTR,settlement,exact,,48,2020-07,2026-09-25,Сухиндол,Велико Търново,ekatte_archive_2025,mapping-1.0

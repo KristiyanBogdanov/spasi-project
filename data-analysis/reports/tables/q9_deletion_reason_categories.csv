@@ -1,0 +1,8 @@
+reason_category,deletion_records,with_usable_date,sports,share,category_bg
+membership_terminated_by_federation,383,383,39,0.5183,Прекратено членство във федерацията
+minister_order,138,138,3,0.1867,Заповед на министъра (във връзка със ЗФВС)
+expelled_by_federation,89,89,21,0.1204,Изключване от федерацията
+zfvs_new_federation_licence,66,54,2,0.0893,ЗФВС – издаден лиценз на друга федерация
+court_ruling,55,3,1,0.0744,Съдебно определение (адм. дело)
+zfvs_article_only,7,7,1,0.0095,Само позоваване на член от ЗФВС
+other,1,1,1,0.0014,Друго / некатегоризирано

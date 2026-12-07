@@ -1,0 +1,10 @@
+dimension,metric,value_a,value_b,note
+unit: records vs legal entities,national total latest,4487,4481,difference = entities with two registrations + records without entity
+geography: stated vs normalised district,records whose district differs (latest),10,4487,normalised district follows settlement+municipality
+geography: stated vs normalised district,records whose district differs (all snapshots),308,132036,
+sport: raw vs canonical labels,distinct categories latest,109,109,identical in the latest snapshot
+sport: raw vs canonical labels,distinct categories over all snapshots,112,110,relabelled categories merged
+sport: raw vs canonical labels,top category latest,футбол,футбол,
+unit: records vs legal entities,sum of district-level distinct entities vs national distinct,4481,4481,sum may exceed national distinct if an entity has seats in several districts
+unit: records vs legal entities,districts whose rank changes,0,28,
+history: matching rule strictness,deletion records matched (confirmed only vs confirmed+probable),580,697,of 739 records

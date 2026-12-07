@@ -1,0 +1,94 @@
+month,registrations_observed_in_any_snapshot,of_which_in_latest_snapshot,month_has_active_snapshot,coverage
+2019-01,0,0,False,before_first_snapshot (only records still listed in 07.2019 or later are visible)
+2019-02,0,0,False,before_first_snapshot (only records still listed in 07.2019 or later are visible)
+2019-03,0,0,False,before_first_snapshot (only records still listed in 07.2019 or later are visible)
+2019-04,15,0,False,before_first_snapshot (only records still listed in 07.2019 or later are visible)
+2019-05,0,0,False,before_first_snapshot (only records still listed in 07.2019 or later are visible)
+2019-06,16,15,False,before_first_snapshot (only records still listed in 07.2019 or later are visible)
+2019-07,55,51,True,covered_by_snapshots
+2019-08,1,1,True,covered_by_snapshots
+2019-09,0,0,True,covered_by_snapshots
+2019-10,104,97,True,covered_by_snapshots
+2019-11,172,148,True,covered_by_snapshots
+2019-12,549,514,True,covered_by_snapshots
+2020-01,585,538,True,covered_by_snapshots
+2020-02,432,402,True,covered_by_snapshots
+2020-03,342,307,True,covered_by_snapshots
+2020-04,178,156,True,covered_by_snapshots
+2020-05,66,53,True,covered_by_snapshots
+2020-06,187,163,True,covered_by_snapshots
+2020-07,134,99,True,covered_by_snapshots
+2020-08,101,79,True,covered_by_snapshots
+2020-09,105,82,True,covered_by_snapshots
+2020-10,169,139,True,covered_by_snapshots
+2020-11,35,30,False,covered_by_snapshots
+2020-12,130,74,True,covered_by_snapshots
+2021-01,24,18,True,covered_by_snapshots
+2021-02,54,43,True,covered_by_snapshots
+2021-03,42,35,True,covered_by_snapshots
+2021-04,63,52,True,covered_by_snapshots
+2021-05,27,21,True,covered_by_snapshots
+2021-06,40,37,True,covered_by_snapshots
+2021-07,12,8,True,covered_by_snapshots
+2021-08,22,7,True,covered_by_snapshots
+2021-09,34,28,True,covered_by_snapshots
+2021-10,18,12,True,covered_by_snapshots
+2021-11,47,37,True,covered_by_snapshots
+2021-12,15,14,True,covered_by_snapshots
+2022-01,19,13,True,covered_by_snapshots
+2022-02,23,23,True,covered_by_snapshots
+2022-03,32,25,True,covered_by_snapshots
+2022-04,47,43,True,covered_by_snapshots
+2022-05,22,22,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2022-06,20,19,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2022-07,27,27,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2022-08,9,9,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2022-09,43,41,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2022-10,26,26,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2022-11,50,18,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2022-12,31,25,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-01,25,18,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-02,37,29,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-03,16,16,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-04,26,25,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-05,36,36,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-06,11,7,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-07,21,20,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-08,23,23,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-09,31,25,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-10,10,10,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-11,53,50,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2023-12,19,18,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-01,19,19,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-02,31,27,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-03,18,16,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-04,29,29,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-05,18,16,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-06,7,6,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-07,10,6,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-08,18,18,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-09,17,17,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-10,12,12,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-11,24,22,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2024-12,27,27,False,archive_gap (only records still listed in 01.2025 or later are visible)
+2025-01,44,40,True,covered_by_snapshots
+2025-02,15,14,True,covered_by_snapshots
+2025-03,25,25,False,covered_by_snapshots
+2025-04,11,9,True,covered_by_snapshots
+2025-05,29,29,False,covered_by_snapshots
+2025-06,58,14,True,covered_by_snapshots
+2025-07,16,9,False,covered_by_snapshots
+2025-08,11,11,True,covered_by_snapshots
+2025-09,13,11,False,covered_by_snapshots
+2025-10,106,102,False,covered_by_snapshots
+2025-11,16,16,True,covered_by_snapshots
+2025-12,8,8,False,covered_by_snapshots
+2026-01,4,4,False,covered_by_snapshots
+2026-02,37,37,True,covered_by_snapshots
+2026-03,24,23,False,covered_by_snapshots
+2026-04,24,22,False,covered_by_snapshots
+2026-05,12,12,True,covered_by_snapshots
+2026-06,14,14,True,covered_by_snapshots
+2026-07,28,28,False,covered_by_snapshots
+2026-08,8,8,False,covered_by_snapshots
+2026-09,8,8,True,covered_by_snapshots

@@ -1,0 +1,19 @@
+{
+  "finished_at": "2026-12-07T16:08:56Z",
+  "code_version": "0.1.0",
+  "git_commit": "31eeab266e9ecffb2da66a853e311c9828440e8f",
+  "python": "3.13.3",
+  "steps": {
+    "profile.py": 9.3,
+    "normalize.py": 6.4,
+    "history.py": 2.5,
+    "analyze.py": 6.3,
+    "population.py": 4.5,
+    "check_public.py": 6.5
+  },
+  "with_population": true,
+  "exit_status": 0,
+  "input_snapshot_index_sha256": "95b2fb4fe96d35306bea3d060ddf612de74eaeb85da795d7fc3db97a31a8736b",
+  "outputs_digest": "fbc44462667e5a834a7717bb1a7b264964d1842310da859c4f9bb943a7aad48f",
+  "n_output_tables": 59
+}

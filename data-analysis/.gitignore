@@ -1,0 +1,15 @@
+# Private / raw data: never commit (may contain personal data)
+data/raw/
+data/processed/private/
+reports/private/
+# Environment, caches, logs, secrets
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+*.log
+.env
+.env.*
+*.secret
+.DS_Store

@@ -1,0 +1,6 @@
+geo_level,geo_method,deletion_records
+district,via_matched_registration,1
+municipality,via_matched_registration,1
+settlement,unique_settlement_name,41
+settlement,via_matched_registration,695
+unknown,unmatched,1

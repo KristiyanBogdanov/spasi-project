@@ -1,0 +1,9 @@
+year,snapshot_label,period_end,registry_records,legal_entities_distinct,municipalities_with_records,sports_canonical,note
+2019,2019-12,2019-12-31,767.0,765.0,118.0,39.0,labelled 12.YYYY (state near the end of December)
+2020,2020-12,2020-12-31,3368.0,3362.0,239.0,99.0,labelled 12.YYYY (state near the end of December)
+2021,2021-12,2021-12-31,3743.0,3737.0,243.0,103.0,labelled 12.YYYY (state near the end of December)
+2022,2022-04,2022-04-30,3830.0,3824.0,245.0,103.0,last available snapshot in the year; not a 31.12 value
+2023,,,,,,,no snapshot published for this year - not interpolated
+2024,,,,,,,no snapshot published for this year - not interpolated
+2025,2025-11-20,2025-11-20,4399.0,4394.0,245.0,107.0,last available snapshot in the year; not a 31.12 value
+2026,2026-09-25,2026-09-25,4487.0,4481.0,241.0,109.0,last available snapshot in the year; not a 31.12 value

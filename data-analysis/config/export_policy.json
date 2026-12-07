@@ -1,0 +1,30 @@
+{
+  "policy_version": "1.0.0",
+  "note": "Technical safeguard, not a legal opinion. Public artefacts are aggregated; entity-level rows are never exported.",
+  "source_fields_allowed_in_public_aggregates": [
+    "snapshot label/date", "registration_date (aggregated by month/year only)", "deletion_date (aggregated by month/year only)",
+    "seat -> EKATTE settlement/municipality/district codes and names", "sport (registry category)",
+    "federation name (legal entity exercising public functions) and registry prefix",
+    "benefit type (normalised)", "deletion reason (rule-based category only)",
+    "counts of records / distinct legal entities (never the identifiers themselves)"
+  ],
+  "source_fields_internal_only": ["registration_no", "eik", "club_name", "certificate_no", "osk_membership", "federation_admission", "deletion_reason (free text)"],
+  "source_fields_never_processed_beyond_presence_flag": ["address", "phone", "email", "representation"],
+  "forbidden_column_names": [
+    "Адрес", "Телефон, GSM за контакти", "e-mail", "Представителство", "Председател", "ЕИК", "Наименование на СК",
+    "Регистрационен № на СК", "Удостоверение №", "Мотиви заличаване",
+    "address", "phone", "email", "representation", "eik", "eik_norm", "legal_entity_id", "club_name", "name_key",
+    "registration_no", "matched_registration_no", "certificate_no", "deletion_reason", "snapshot_row_id"
+  ],
+  "public_tables": [
+    "snapshot_summary.csv", "snapshot_transitions.csv", "snapshot_timeline.csv", "yearly_series.csv",
+    "registration_event_summary.csv", "deletion_event_summary.csv", "deletion_event_totals.csv",
+    "q1_records_entities_by_snapshot.csv", "q2_district_counts_by_snapshot.csv", "q2_municipality_counts_latest.csv",
+    "q2_concentration_by_snapshot.csv", "q3_district_diversity_latest.csv", "q3_district_sport_matrix_latest.csv",
+    "q4_municipalities_without_records_latest.csv", "q4_zero_municipalities_by_district.csv", "q4_sport_coverage_latest.csv",
+    "q5_district_change_W1.csv", "q5_municipality_change_W1.csv", "q5_district_change_W2.csv", "q5_municipality_change_W2.csv",
+    "q6_sport_reach_change.csv", "q8_deletions_by_year_sport.csv", "q8_deletions_by_year_reason.csv",
+    "q9_deletion_reason_categories.csv", "q10_benefit_by_snapshot.csv", "q10_federations_latest.csv",
+    "sport_mapping.csv", "federation_mapping.csv", "findings.csv"
+  ]
+}

@@ -1,0 +1,15 @@
+check,value
+source_file,SU_BG_NSI_LAU_2024_1.gpkg
+source_crs_epsg,9391
+features,265
+geometries_valid_source,True
+codes_in_boundaries_not_in_ekatte,0
+codes_in_ekatte_not_in_boundaries,0
+geojson_crs_epsg,4326
+geojson_features,265
+geojson_geometries_valid,True
+geojson_empty_geometries,0
+geojson_bounds_lon_lat,"22.357,41.235,28.608,44.215"
+geojson_size_kb_simplified_150m,1610
+boundary_reference_date,2024-12-31 (v2024.1)
+ekatte_reference,archive 2025 (state at 31.12.2025)

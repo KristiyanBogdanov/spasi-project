@@ -1,0 +1,15 @@
+metric,value,note,rules_version
+registration_numbers_observed,5172,distinct well-formed registration numbers in all active snapshots,identity-1.0
+registration_numbers_with_changed_legal_entity,6,"same number, more than one resolved EIK over time",identity-1.0
+registration_numbers_with_changed_name,168,after name-key normalisation,identity-1.0
+registration_numbers_with_changed_settlement,43,EKATTE code changed,identity-1.0
+registration_numbers_with_changed_municipality,33,,identity-1.0
+registration_numbers_with_changed_district,25,,identity-1.0
+registration_numbers_with_changed_sport,0,canonical sport,identity-1.0
+registration_numbers_with_changed_federation,0,canonical federation label,identity-1.0
+registration_numbers_with_changed_benefit,18,normalised benefit type,identity-1.0
+registration_numbers_with_changed_registration_date,1,parsed ISO date,identity-1.0
+legal_entities_observed,4953,distinct resolved EIK in all active snapshots,identity-1.0
+legal_entities_with_multiple_registration_numbers_over_time,179,,identity-1.0
+legal_entities_with_registrations_under_multiple_prefixes,153,,identity-1.0
+legal_entities_with_concurrent_registrations,12,more than one registration in the same snapshot,identity-1.0

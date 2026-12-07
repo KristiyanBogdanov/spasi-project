@@ -1,0 +1,5 @@
+window_is_gap,has_deletion_record,registration_numbers
+False,False,2
+False,True,127
+True,False,3
+True,True,553

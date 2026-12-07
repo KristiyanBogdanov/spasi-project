@@ -1,0 +1,572 @@
+check_id,scope,passed,observed,expectation,severity
+control_active_rows,local_reference,True,4487,4487,error
+control_active_cols,local_reference,True,17,17,error
+control_active_distinct_registration_no,local_reference,True,4487,4487,error
+control_active_distinct_eik,local_reference,True,4481,4481,error
+control_active_distinct_sport,local_reference,True,109,109,error
+control_active_distinct_district,local_reference,True,28,28,error
+control_active_sha256_equals_portal_resource,local_reference,True,129493,identical bytes,error
+control_deleted_rows,local_reference,True,725,725,error
+control_deleted_cols,local_reference,True,7,7,error
+control_deleted_distinct_registration_no,local_reference,True,603,603,error
+control_deleted_distinct_sport,local_reference,True,46,46,error
+control_deleted_sha256_equals_portal_resource,local_reference,True,129492,identical bytes,error
+no_wrong_width_records,A_2019-07,True,0,0,error
+no_blank_records,A_2019-07,True,0,0,warning
+no_unknown_columns,A_2019-07,True,,,error
+rows_in_equals_rows_out,A_2019-07,True,86->86,equal,error
+registration_no_well_formed,A_2019-07,True,0,0,warning
+event_dates_parsed,A_2019-07,True,0,0,error
+event_dates_not_after_snapshot,A_2019-07,True,0,0,warning
+single_date_format,A_2019-07,True,"{""DD.MM.YYYY"": 86}",one layout,warning
+registration_no_unique,A_2019-07,True,0,0,error
+eik_valid,A_2019-07,False,1,0,warning
+no_wrong_width_records,A_2019-08,True,0,0,error
+no_blank_records,A_2019-08,True,0,0,warning
+no_unknown_columns,A_2019-08,True,,,error
+rows_in_equals_rows_out,A_2019-08,True,86->86,equal,error
+registration_no_well_formed,A_2019-08,True,0,0,warning
+event_dates_parsed,A_2019-08,True,0,0,error
+event_dates_not_after_snapshot,A_2019-08,True,0,0,warning
+single_date_format,A_2019-08,True,"{""DD.MM.YYYY"": 86}",one layout,warning
+registration_no_unique,A_2019-08,True,0,0,error
+eik_valid,A_2019-08,False,1,0,warning
+no_wrong_width_records,A_2019-09,True,0,0,error
+no_blank_records,A_2019-09,True,0,0,warning
+no_unknown_columns,A_2019-09,True,,,error
+rows_in_equals_rows_out,A_2019-09,True,87->87,equal,error
+registration_no_well_formed,A_2019-09,True,0,0,warning
+event_dates_parsed,A_2019-09,True,0,0,error
+event_dates_not_after_snapshot,A_2019-09,True,0,0,warning
+single_date_format,A_2019-09,True,"{""DD.MM.YYYY"": 87}",one layout,warning
+registration_no_unique,A_2019-09,True,0,0,error
+eik_valid,A_2019-09,False,1,0,warning
+no_wrong_width_records,A_2019-10,True,0,0,error
+no_blank_records,A_2019-10,True,0,0,warning
+no_unknown_columns,A_2019-10,True,,,error
+rows_in_equals_rows_out,A_2019-10,True,190->190,equal,error
+registration_no_well_formed,A_2019-10,True,0,0,warning
+event_dates_parsed,A_2019-10,True,0,0,error
+event_dates_not_after_snapshot,A_2019-10,True,0,0,warning
+single_date_format,A_2019-10,True,"{""DD.MM.YYYY"": 190}",one layout,warning
+registration_no_unique,A_2019-10,True,0,0,error
+eik_valid,A_2019-10,False,2,0,warning
+no_wrong_width_records,A_2019-11,True,0,0,error
+no_blank_records,A_2019-11,True,0,0,warning
+no_unknown_columns,A_2019-11,True,,,error
+rows_in_equals_rows_out,A_2019-11,True,341->341,equal,error
+registration_no_well_formed,A_2019-11,True,0,0,warning
+event_dates_parsed,A_2019-11,True,0,0,error
+event_dates_not_after_snapshot,A_2019-11,False,1,0,warning
+single_date_format,A_2019-11,True,"{""DD.MM.YYYY"": 341}",one layout,warning
+registration_no_unique,A_2019-11,True,0,0,error
+eik_valid,A_2019-11,False,2,0,warning
+no_wrong_width_records,A_2019-12,True,0,0,error
+no_blank_records,A_2019-12,True,0,0,warning
+no_unknown_columns,A_2019-12,True,,,error
+rows_in_equals_rows_out,A_2019-12,True,767->767,equal,error
+registration_no_well_formed,A_2019-12,True,0,0,warning
+event_dates_parsed,A_2019-12,True,0,0,error
+event_dates_not_after_snapshot,A_2019-12,True,0,0,warning
+single_date_format,A_2019-12,True,"{""DD.MM.YYYY"": 767}",one layout,warning
+registration_no_unique,A_2019-12,True,0,0,error
+eik_valid,A_2019-12,False,4,0,warning
+no_wrong_width_records,A_2020-01,True,0,0,error
+no_blank_records,A_2020-01,True,0,0,warning
+no_unknown_columns,A_2020-01,True,,,error
+rows_in_equals_rows_out,A_2020-01,True,1441->1441,equal,error
+registration_no_well_formed,A_2020-01,True,0,0,warning
+event_dates_parsed,A_2020-01,True,0,0,error
+event_dates_not_after_snapshot,A_2020-01,True,0,0,warning
+single_date_format,A_2020-01,True,"{""DD.MM.YYYY"": 1441}",one layout,warning
+registration_no_unique,A_2020-01,True,0,0,error
+eik_valid,A_2020-01,False,10,0,warning
+no_wrong_width_records,A_2020-02,True,0,0,error
+no_blank_records,A_2020-02,True,0,0,warning
+no_unknown_columns,A_2020-02,True,,,error
+rows_in_equals_rows_out,A_2020-02,True,1921->1921,equal,error
+registration_no_well_formed,A_2020-02,True,0,0,warning
+event_dates_parsed,A_2020-02,True,0,0,error
+event_dates_not_after_snapshot,A_2020-02,True,0,0,warning
+single_date_format,A_2020-02,True,"{""DD.MM.YYYY"": 1921}",one layout,warning
+registration_no_unique,A_2020-02,True,0,0,error
+eik_valid,A_2020-02,False,9,0,warning
+no_wrong_width_records,A_2020-03,True,0,0,error
+no_blank_records,A_2020-03,True,0,0,warning
+no_unknown_columns,A_2020-03,True,,,error
+rows_in_equals_rows_out,A_2020-03,True,2266->2266,equal,error
+registration_no_well_formed,A_2020-03,True,0,0,warning
+event_dates_parsed,A_2020-03,True,0,0,error
+event_dates_not_after_snapshot,A_2020-03,True,0,0,warning
+single_date_format,A_2020-03,True,"{""DD.MM.YYYY"": 2266}",one layout,warning
+registration_no_unique,A_2020-03,True,0,0,error
+eik_valid,A_2020-03,False,9,0,warning
+no_wrong_width_records,A_2020-04,True,0,0,error
+no_blank_records,A_2020-04,True,0,0,warning
+no_unknown_columns,A_2020-04,True,,,error
+rows_in_equals_rows_out,A_2020-04,True,2404->2404,equal,error
+registration_no_well_formed,A_2020-04,True,0,0,warning
+event_dates_parsed,A_2020-04,True,0,0,error
+event_dates_not_after_snapshot,A_2020-04,True,0,0,warning
+single_date_format,A_2020-04,True,"{""DD.MM.YYYY"": 2404}",one layout,warning
+registration_no_unique,A_2020-04,True,0,0,error
+eik_valid,A_2020-04,False,11,0,warning
+no_wrong_width_records,A_2020-05,True,0,0,error
+no_blank_records,A_2020-05,True,0,0,warning
+no_unknown_columns,A_2020-05,True,,,error
+rows_in_equals_rows_out,A_2020-05,True,2510->2510,equal,error
+registration_no_well_formed,A_2020-05,True,0,0,warning
+event_dates_parsed,A_2020-05,True,0,0,error
+event_dates_not_after_snapshot,A_2020-05,True,0,0,warning
+single_date_format,A_2020-05,True,"{""DD.MM.YYYY"": 2510}",one layout,warning
+registration_no_unique,A_2020-05,True,0,0,error
+eik_valid,A_2020-05,False,12,0,warning
+no_wrong_width_records,A_2020-06,True,0,0,error
+no_blank_records,A_2020-06,True,0,0,warning
+no_unknown_columns,A_2020-06,True,,,error
+rows_in_equals_rows_out,A_2020-06,True,2696->2696,equal,error
+registration_no_well_formed,A_2020-06,True,0,0,warning
+event_dates_parsed,A_2020-06,True,0,0,error
+event_dates_not_after_snapshot,A_2020-06,True,0,0,warning
+single_date_format,A_2020-06,True,"{""DD.MM.YYYY"": 2696}",one layout,warning
+registration_no_unique,A_2020-06,True,0,0,error
+eik_valid,A_2020-06,False,12,0,warning
+no_wrong_width_records,A_2020-07,True,0,0,error
+no_blank_records,A_2020-07,True,0,0,warning
+no_unknown_columns,A_2020-07,True,,,error
+rows_in_equals_rows_out,A_2020-07,True,2830->2830,equal,error
+registration_no_well_formed,A_2020-07,True,0,0,warning
+event_dates_parsed,A_2020-07,True,0,0,error
+event_dates_not_after_snapshot,A_2020-07,True,0,0,warning
+single_date_format,A_2020-07,True,"{""DD.MM.YYYY"": 2830}",one layout,warning
+registration_no_unique,A_2020-07,True,0,0,error
+eik_valid,A_2020-07,False,12,0,warning
+no_wrong_width_records,A_2020-08,True,0,0,error
+no_blank_records,A_2020-08,True,0,0,warning
+no_unknown_columns,A_2020-08,True,,,error
+rows_in_equals_rows_out,A_2020-08,True,2925->2925,equal,error
+registration_no_well_formed,A_2020-08,True,0,0,warning
+event_dates_parsed,A_2020-08,True,0,0,error
+event_dates_not_after_snapshot,A_2020-08,True,0,0,warning
+single_date_format,A_2020-08,True,"{""DD.MM.YYYY"": 2925}",one layout,warning
+registration_no_unique,A_2020-08,True,0,0,error
+eik_valid,A_2020-08,False,12,0,warning
+no_wrong_width_records,A_2020-09,True,0,0,error
+no_blank_records,A_2020-09,True,0,0,warning
+no_unknown_columns,A_2020-09,True,,,error
+rows_in_equals_rows_out,A_2020-09,True,3052->3052,equal,error
+registration_no_well_formed,A_2020-09,True,0,0,warning
+event_dates_parsed,A_2020-09,True,0,0,error
+event_dates_not_after_snapshot,A_2020-09,False,16,0,warning
+single_date_format,A_2020-09,True,"{""DD.MM.YYYY"": 3052}",one layout,warning
+registration_no_unique,A_2020-09,True,0,0,error
+eik_valid,A_2020-09,False,12,0,warning
+no_wrong_width_records,A_2020-10,True,0,0,error
+no_blank_records,A_2020-10,True,0,0,warning
+no_unknown_columns,A_2020-10,True,,,error
+rows_in_equals_rows_out,A_2020-10,True,3203->3203,equal,error
+registration_no_well_formed,A_2020-10,True,0,0,warning
+event_dates_parsed,A_2020-10,True,0,0,error
+event_dates_not_after_snapshot,A_2020-10,True,0,0,warning
+single_date_format,A_2020-10,True,"{""DD.MM.YYYY"": 3203}",one layout,warning
+registration_no_unique,A_2020-10,True,0,0,error
+eik_valid,A_2020-10,False,13,0,warning
+no_wrong_width_records,A_2020-12,True,0,0,error
+no_blank_records,A_2020-12,True,0,0,warning
+no_unknown_columns,A_2020-12,True,,,error
+rows_in_equals_rows_out,A_2020-12,True,3368->3368,equal,error
+registration_no_well_formed,A_2020-12,True,0,0,warning
+event_dates_parsed,A_2020-12,True,0,0,error
+event_dates_not_after_snapshot,A_2020-12,True,0,0,warning
+single_date_format,A_2020-12,True,"{""DD.MM.YYYY"": 3368}",one layout,warning
+registration_no_unique,A_2020-12,True,0,0,error
+eik_valid,A_2020-12,False,14,0,warning
+no_wrong_width_records,A_2021-01,True,0,0,error
+no_blank_records,A_2021-01,True,0,0,warning
+no_unknown_columns,A_2021-01,True,,,error
+rows_in_equals_rows_out,A_2021-01,True,3388->3388,equal,error
+registration_no_well_formed,A_2021-01,True,0,0,warning
+event_dates_parsed,A_2021-01,True,0,0,error
+event_dates_not_after_snapshot,A_2021-01,True,0,0,warning
+single_date_format,A_2021-01,True,"{""DD.MM.YYYY"": 3388}",one layout,warning
+registration_no_unique,A_2021-01,True,0,0,error
+eik_valid,A_2021-01,False,14,0,warning
+no_wrong_width_records,A_2021-02,True,0,0,error
+no_blank_records,A_2021-02,True,0,0,warning
+no_unknown_columns,A_2021-02,True,,,error
+rows_in_equals_rows_out,A_2021-02,True,3441->3441,equal,error
+registration_no_well_formed,A_2021-02,True,0,0,warning
+event_dates_parsed,A_2021-02,True,0,0,error
+event_dates_not_after_snapshot,A_2021-02,True,0,0,warning
+single_date_format,A_2021-02,True,"{""DD.MM.YYYY"": 3441}",one layout,warning
+registration_no_unique,A_2021-02,True,0,0,error
+eik_valid,A_2021-02,False,13,0,warning
+no_wrong_width_records,A_2021-03,True,0,0,error
+no_blank_records,A_2021-03,True,0,0,warning
+no_unknown_columns,A_2021-03,True,,,error
+rows_in_equals_rows_out,A_2021-03,True,3483->3483,equal,error
+registration_no_well_formed,A_2021-03,True,0,0,warning
+event_dates_parsed,A_2021-03,True,0,0,error
+event_dates_not_after_snapshot,A_2021-03,True,0,0,warning
+single_date_format,A_2021-03,True,"{""DD.MM.YYYY"": 3483}",one layout,warning
+registration_no_unique,A_2021-03,True,0,0,error
+eik_valid,A_2021-03,False,13,0,warning
+no_wrong_width_records,A_2021-04,True,0,0,error
+no_blank_records,A_2021-04,True,0,0,warning
+no_unknown_columns,A_2021-04,True,,,error
+rows_in_equals_rows_out,A_2021-04,True,3546->3546,equal,error
+registration_no_well_formed,A_2021-04,True,0,0,warning
+event_dates_parsed,A_2021-04,True,0,0,error
+event_dates_not_after_snapshot,A_2021-04,True,0,0,warning
+single_date_format,A_2021-04,True,"{""DD.MM.YYYY"": 3546}",one layout,warning
+registration_no_unique,A_2021-04,True,0,0,error
+eik_valid,A_2021-04,False,14,0,warning
+no_wrong_width_records,A_2021-05,True,0,0,error
+no_blank_records,A_2021-05,True,0,0,warning
+no_unknown_columns,A_2021-05,True,,,error
+rows_in_equals_rows_out,A_2021-05,True,3571->3571,equal,error
+registration_no_well_formed,A_2021-05,True,0,0,warning
+event_dates_parsed,A_2021-05,True,0,0,error
+event_dates_not_after_snapshot,A_2021-05,True,0,0,warning
+single_date_format,A_2021-05,True,"{""DD.MM.YYYY"": 3571}",one layout,warning
+registration_no_unique,A_2021-05,True,0,0,error
+eik_valid,A_2021-05,False,14,0,warning
+no_wrong_width_records,A_2021-06,True,0,0,error
+no_blank_records,A_2021-06,True,0,0,warning
+no_unknown_columns,A_2021-06,True,,,error
+rows_in_equals_rows_out,A_2021-06,True,3609->3609,equal,error
+registration_no_well_formed,A_2021-06,True,0,0,warning
+event_dates_parsed,A_2021-06,True,0,0,error
+event_dates_not_after_snapshot,A_2021-06,True,0,0,warning
+single_date_format,A_2021-06,True,"{""DD.MM.YYYY"": 3609}",one layout,warning
+registration_no_unique,A_2021-06,True,0,0,error
+eik_valid,A_2021-06,False,15,0,warning
+no_wrong_width_records,A_2021-07,True,0,0,error
+no_blank_records,A_2021-07,True,0,0,warning
+no_unknown_columns,A_2021-07,True,,,error
+rows_in_equals_rows_out,A_2021-07,True,3619->3619,equal,error
+registration_no_well_formed,A_2021-07,True,0,0,warning
+event_dates_parsed,A_2021-07,True,0,0,error
+event_dates_not_after_snapshot,A_2021-07,True,0,0,warning
+single_date_format,A_2021-07,True,"{""DD.MM.YYYY"": 3619}",one layout,warning
+registration_no_unique,A_2021-07,True,0,0,error
+eik_valid,A_2021-07,False,15,0,warning
+no_wrong_width_records,A_2021-08,True,0,0,error
+no_blank_records,A_2021-08,True,0,0,warning
+no_unknown_columns,A_2021-08,True,,,error
+rows_in_equals_rows_out,A_2021-08,True,3635->3635,equal,error
+registration_no_well_formed,A_2021-08,True,0,0,warning
+event_dates_parsed,A_2021-08,True,0,0,error
+event_dates_not_after_snapshot,A_2021-08,True,0,0,warning
+single_date_format,A_2021-08,True,"{""DD.MM.YYYY"": 3635}",one layout,warning
+registration_no_unique,A_2021-08,True,0,0,error
+eik_valid,A_2021-08,False,15,0,warning
+no_wrong_width_records,A_2021-09,True,0,0,error
+no_blank_records,A_2021-09,True,0,0,warning
+no_unknown_columns,A_2021-09,True,,,error
+rows_in_equals_rows_out,A_2021-09,True,3669->3669,equal,error
+registration_no_well_formed,A_2021-09,True,0,0,warning
+event_dates_parsed,A_2021-09,True,0,0,error
+event_dates_not_after_snapshot,A_2021-09,True,0,0,warning
+single_date_format,A_2021-09,True,"{""DD.MM.YYYY"": 3669}",one layout,warning
+registration_no_unique,A_2021-09,True,0,0,error
+eik_valid,A_2021-09,False,15,0,warning
+no_wrong_width_records,A_2021-10,True,0,0,error
+no_blank_records,A_2021-10,True,0,0,warning
+no_unknown_columns,A_2021-10,True,,,error
+rows_in_equals_rows_out,A_2021-10,True,3686->3686,equal,error
+registration_no_well_formed,A_2021-10,False,1,0,warning
+event_dates_parsed,A_2021-10,True,0,0,error
+event_dates_not_after_snapshot,A_2021-10,True,0,0,warning
+single_date_format,A_2021-10,True,"{""DD.MM.YYYY"": 3686}",one layout,warning
+registration_no_unique,A_2021-10,True,0,0,error
+eik_valid,A_2021-10,False,15,0,warning
+no_wrong_width_records,A_2021-11,True,0,0,error
+no_blank_records,A_2021-11,True,0,0,warning
+no_unknown_columns,A_2021-11,True,,,error
+rows_in_equals_rows_out,A_2021-11,True,3730->3730,equal,error
+registration_no_well_formed,A_2021-11,True,0,0,warning
+event_dates_parsed,A_2021-11,True,0,0,error
+event_dates_not_after_snapshot,A_2021-11,True,0,0,warning
+single_date_format,A_2021-11,True,"{""DD.MM.YYYY"": 3730}",one layout,warning
+registration_no_unique,A_2021-11,True,0,0,error
+eik_valid,A_2021-11,False,15,0,warning
+no_wrong_width_records,A_2021-12,True,0,0,error
+no_blank_records,A_2021-12,True,0,0,warning
+no_unknown_columns,A_2021-12,True,,,error
+rows_in_equals_rows_out,A_2021-12,True,3743->3743,equal,error
+registration_no_well_formed,A_2021-12,True,0,0,warning
+event_dates_parsed,A_2021-12,True,0,0,error
+event_dates_not_after_snapshot,A_2021-12,True,0,0,warning
+single_date_format,A_2021-12,True,"{""DD.MM.YYYY"": 3743}",one layout,warning
+registration_no_unique,A_2021-12,True,0,0,error
+eik_valid,A_2021-12,False,15,0,warning
+no_wrong_width_records,A_2022-01,True,0,0,error
+no_blank_records,A_2022-01,True,0,0,warning
+no_unknown_columns,A_2022-01,True,,,error
+rows_in_equals_rows_out,A_2022-01,True,3761->3761,equal,error
+registration_no_well_formed,A_2022-01,True,0,0,warning
+event_dates_parsed,A_2022-01,True,0,0,error
+event_dates_not_after_snapshot,A_2022-01,True,0,0,warning
+single_date_format,A_2022-01,True,"{""DD.MM.YYYY"": 3761}",one layout,warning
+registration_no_unique,A_2022-01,True,0,0,error
+eik_valid,A_2022-01,False,15,0,warning
+no_wrong_width_records,A_2022-02,True,0,0,error
+no_blank_records,A_2022-02,True,0,0,warning
+no_unknown_columns,A_2022-02,True,,,error
+rows_in_equals_rows_out,A_2022-02,True,3768->3768,equal,error
+registration_no_well_formed,A_2022-02,True,0,0,warning
+event_dates_parsed,A_2022-02,True,0,0,error
+event_dates_not_after_snapshot,A_2022-02,True,0,0,warning
+single_date_format,A_2022-02,True,"{""DD.MM.YYYY"": 3768}",one layout,warning
+registration_no_unique,A_2022-02,True,0,0,error
+eik_valid,A_2022-02,False,15,0,warning
+no_wrong_width_records,A_2022-03,True,0,0,error
+no_blank_records,A_2022-03,True,0,0,warning
+no_unknown_columns,A_2022-03,True,,,error
+rows_in_equals_rows_out,A_2022-03,True,3788->3788,equal,error
+registration_no_well_formed,A_2022-03,True,0,0,warning
+event_dates_parsed,A_2022-03,True,0,0,error
+event_dates_not_after_snapshot,A_2022-03,True,0,0,warning
+single_date_format,A_2022-03,True,"{""DD.MM.YYYY"": 3788}",one layout,warning
+registration_no_unique,A_2022-03,True,0,0,error
+eik_valid,A_2022-03,False,14,0,warning
+no_wrong_width_records,A_2022-04,True,0,0,error
+no_blank_records,A_2022-04,True,0,0,warning
+no_unknown_columns,A_2022-04,True,,,error
+rows_in_equals_rows_out,A_2022-04,True,3830->3830,equal,error
+registration_no_well_formed,A_2022-04,False,1,0,warning
+event_dates_parsed,A_2022-04,True,0,0,error
+event_dates_not_after_snapshot,A_2022-04,True,0,0,warning
+single_date_format,A_2022-04,True,"{""DD.MM.YYYY"": 3830}",one layout,warning
+registration_no_unique,A_2022-04,True,0,0,error
+eik_valid,A_2022-04,False,14,0,warning
+no_wrong_width_records,A_2025-01,True,0,0,error
+no_blank_records,A_2025-01,True,0,0,warning
+no_unknown_columns,A_2025-01,True,,,error
+rows_in_equals_rows_out,A_2025-01,True,4221->4221,equal,error
+registration_no_well_formed,A_2025-01,True,0,0,warning
+event_dates_parsed,A_2025-01,True,0,0,error
+event_dates_not_after_snapshot,A_2025-01,True,0,0,warning
+single_date_format,A_2025-01,True,"{""DD-MM-YY"": 4221}",one layout,warning
+registration_no_unique,A_2025-01,True,0,0,error
+eik_valid,A_2025-01,False,1,0,warning
+no_wrong_width_records,A_2025-02,True,0,0,error
+no_blank_records,A_2025-02,True,0,0,warning
+no_unknown_columns,A_2025-02,True,,,error
+rows_in_equals_rows_out,A_2025-02,True,4238->4238,equal,error
+registration_no_well_formed,A_2025-02,True,0,0,warning
+event_dates_parsed,A_2025-02,True,0,0,error
+event_dates_not_after_snapshot,A_2025-02,True,0,0,warning
+single_date_format,A_2025-02,True,"{""YYYY/MM/DD"": 4238}",one layout,warning
+registration_no_unique,A_2025-02,True,0,0,error
+eik_valid,A_2025-02,False,1,0,warning
+no_wrong_width_records,A_2025-04-23,True,0,0,error
+no_blank_records,A_2025-04-23,True,0,0,warning
+no_unknown_columns,A_2025-04-23,True,,,error
+rows_in_equals_rows_out,A_2025-04-23,True,4257->4257,equal,error
+registration_no_well_formed,A_2025-04-23,True,0,0,warning
+event_dates_parsed,A_2025-04-23,True,0,0,error
+event_dates_not_after_snapshot,A_2025-04-23,True,0,0,warning
+single_date_format,A_2025-04-23,True,"{""YYYY/MM/DD"": 4257}",one layout,warning
+registration_no_unique,A_2025-04-23,True,0,0,error
+eik_valid,A_2025-04-23,False,1,0,warning
+no_wrong_width_records,A_2025-06-10,True,0,0,error
+no_blank_records,A_2025-06-10,True,0,0,warning
+no_unknown_columns,A_2025-06-10,True,,,error
+rows_in_equals_rows_out,A_2025-06-10,True,4285->4285,equal,error
+registration_no_well_formed,A_2025-06-10,True,0,0,warning
+event_dates_parsed,A_2025-06-10,True,0,0,error
+event_dates_not_after_snapshot,A_2025-06-10,True,0,0,warning
+single_date_format,A_2025-06-10,True,"{""YYYY/MM/DD"": 4285}",one layout,warning
+registration_no_unique,A_2025-06-10,True,0,0,error
+eik_valid,A_2025-06-10,False,1,0,warning
+no_wrong_width_records,A_2025-08-21,True,0,0,error
+no_blank_records,A_2025-08-21,True,0,0,warning
+no_unknown_columns,A_2025-08-21,True,,,error
+rows_in_equals_rows_out,A_2025-08-21,True,4343->4343,equal,error
+registration_no_well_formed,A_2025-08-21,True,0,0,warning
+event_dates_parsed,A_2025-08-21,True,0,0,error
+event_dates_not_after_snapshot,A_2025-08-21,True,0,0,warning
+single_date_format,A_2025-08-21,True,"{""YYYY/MM/DD"": 4343}",one layout,warning
+registration_no_unique,A_2025-08-21,True,0,0,error
+eik_valid,A_2025-08-21,False,1,0,warning
+no_wrong_width_records,A_2025-11-20,True,0,0,error
+no_blank_records,A_2025-11-20,True,0,0,warning
+no_unknown_columns,A_2025-11-20,True,,,error
+rows_in_equals_rows_out,A_2025-11-20,True,4399->4399,equal,error
+registration_no_well_formed,A_2025-11-20,True,0,0,warning
+event_dates_parsed,A_2025-11-20,True,0,0,error
+event_dates_not_after_snapshot,A_2025-11-20,True,0,0,warning
+single_date_format,A_2025-11-20,True,"{""YYYY/MM/DD"": 4399}",one layout,warning
+registration_no_unique,A_2025-11-20,True,0,0,error
+eik_valid,A_2025-11-20,False,1,0,warning
+no_wrong_width_records,A_2026-02-10,True,0,0,error
+no_blank_records,A_2026-02-10,True,0,0,warning
+no_unknown_columns,A_2026-02-10,True,,,error
+rows_in_equals_rows_out,A_2026-02-10,True,4410->4410,equal,error
+registration_no_well_formed,A_2026-02-10,True,0,0,warning
+event_dates_parsed,A_2026-02-10,True,0,0,error
+event_dates_not_after_snapshot,A_2026-02-10,True,0,0,warning
+single_date_format,A_2026-02-10,True,"{""YYYY/MM/DD"": 4410}",one layout,warning
+registration_no_unique,A_2026-02-10,True,0,0,error
+eik_valid,A_2026-02-10,False,1,0,warning
+no_wrong_width_records,A_2026-05-04,True,0,0,error
+no_blank_records,A_2026-05-04,True,0,0,warning
+no_unknown_columns,A_2026-05-04,True,,,error
+rows_in_equals_rows_out,A_2026-05-04,True,4473->4473,equal,error
+registration_no_well_formed,A_2026-05-04,True,0,0,warning
+event_dates_parsed,A_2026-05-04,True,0,0,error
+event_dates_not_after_snapshot,A_2026-05-04,True,0,0,warning
+single_date_format,A_2026-05-04,True,"{""YYYY/MM/DD"": 4473}",one layout,warning
+registration_no_unique,A_2026-05-04,True,0,0,error
+eik_valid,A_2026-05-04,True,0,0,warning
+no_wrong_width_records,A_2026-06-18,True,0,0,error
+no_blank_records,A_2026-06-18,True,0,0,warning
+no_unknown_columns,A_2026-06-18,True,,,error
+rows_in_equals_rows_out,A_2026-06-18,True,4483->4483,equal,error
+registration_no_well_formed,A_2026-06-18,True,0,0,warning
+event_dates_parsed,A_2026-06-18,True,0,0,error
+event_dates_not_after_snapshot,A_2026-06-18,True,0,0,warning
+single_date_format,A_2026-06-18,True,"{""YYYY/MM/DD"": 4483}",one layout,warning
+registration_no_unique,A_2026-06-18,True,0,0,error
+eik_valid,A_2026-06-18,True,0,0,warning
+no_wrong_width_records,A_2026-09-25,True,0,0,error
+no_blank_records,A_2026-09-25,True,0,0,warning
+no_unknown_columns,A_2026-09-25,True,,,error
+rows_in_equals_rows_out,A_2026-09-25,True,4487->4487,equal,error
+registration_no_well_formed,A_2026-09-25,True,0,0,warning
+event_dates_parsed,A_2026-09-25,True,0,0,error
+event_dates_not_after_snapshot,A_2026-09-25,True,0,0,warning
+single_date_format,A_2026-09-25,True,"{""YYYY/MM/DD"": 4487}",one layout,warning
+registration_no_unique,A_2026-09-25,True,0,0,error
+eik_valid,A_2026-09-25,True,0,0,warning
+no_wrong_width_records,D_2021-10,True,0,0,error
+no_blank_records,D_2021-10,True,0,0,warning
+no_unknown_columns,D_2021-10,True,,,error
+rows_in_equals_rows_out,D_2021-10,True,24->24,equal,error
+registration_no_well_formed,D_2021-10,True,0,0,warning
+event_dates_parsed,D_2021-10,True,0,0,error
+event_dates_not_after_snapshot,D_2021-10,True,0,0,warning
+single_date_format,D_2021-10,True,"{""DD.MM.YYYY"": 24}",one layout,warning
+no_wrong_width_records,D_2021-11,True,0,0,error
+no_blank_records,D_2021-11,True,0,0,warning
+no_unknown_columns,D_2021-11,True,,,error
+rows_in_equals_rows_out,D_2021-11,True,27->27,equal,error
+registration_no_well_formed,D_2021-11,True,0,0,warning
+event_dates_parsed,D_2021-11,True,0,0,error
+event_dates_not_after_snapshot,D_2021-11,True,0,0,warning
+single_date_format,D_2021-11,True,"{""DD.MM.YYYY"": 27}",one layout,warning
+no_wrong_width_records,D_2021-12,True,0,0,error
+no_blank_records,D_2021-12,True,0,0,warning
+no_unknown_columns,D_2021-12,True,,,error
+rows_in_equals_rows_out,D_2021-12,True,29->29,equal,error
+registration_no_well_formed,D_2021-12,True,0,0,warning
+event_dates_parsed,D_2021-12,True,0,0,error
+event_dates_not_after_snapshot,D_2021-12,True,0,0,warning
+single_date_format,D_2021-12,True,"{""DD.MM.YYYY"": 29}",one layout,warning
+no_wrong_width_records,D_2022-01,True,0,0,error
+no_blank_records,D_2022-01,True,0,0,warning
+no_unknown_columns,D_2022-01,True,,,error
+rows_in_equals_rows_out,D_2022-01,True,30->30,equal,error
+registration_no_well_formed,D_2022-01,True,0,0,warning
+event_dates_parsed,D_2022-01,True,0,0,error
+event_dates_not_after_snapshot,D_2022-01,True,0,0,warning
+single_date_format,D_2022-01,True,"{""DD.MM.YYYY"": 30}",one layout,warning
+no_wrong_width_records,D_2022-02,True,0,0,error
+no_blank_records,D_2022-02,True,0,0,warning
+no_unknown_columns,D_2022-02,True,,,error
+rows_in_equals_rows_out,D_2022-02,True,46->46,equal,error
+registration_no_well_formed,D_2022-02,True,0,0,warning
+event_dates_parsed,D_2022-02,True,0,0,error
+event_dates_not_after_snapshot,D_2022-02,True,0,0,warning
+single_date_format,D_2022-02,True,"{""DD.MM.YYYY"": 46}",one layout,warning
+no_wrong_width_records,D_2022-03,True,0,0,error
+no_blank_records,D_2022-03,True,0,0,warning
+no_unknown_columns,D_2022-03,True,,,error
+rows_in_equals_rows_out,D_2022-03,True,58->58,equal,error
+registration_no_well_formed,D_2022-03,True,0,0,warning
+event_dates_parsed,D_2022-03,True,0,0,error
+event_dates_not_after_snapshot,D_2022-03,True,0,0,warning
+single_date_format,D_2022-03,True,"{""DD.MM.YYYY"": 58}",one layout,warning
+no_wrong_width_records,D_2022-04,True,0,0,error
+no_blank_records,D_2022-04,True,0,0,warning
+no_unknown_columns,D_2022-04,True,,,error
+rows_in_equals_rows_out,D_2022-04,True,63->63,equal,error
+registration_no_well_formed,D_2022-04,True,0,0,warning
+event_dates_parsed,D_2022-04,True,0,0,error
+event_dates_not_after_snapshot,D_2022-04,True,0,0,warning
+single_date_format,D_2022-04,True,"{""DD.MM.YYYY"": 63}",one layout,warning
+no_wrong_width_records,D_2025-01,True,0,0,error
+no_blank_records,D_2025-01,True,0,0,warning
+no_unknown_columns,D_2025-01,True,,,error
+rows_in_equals_rows_out,D_2025-01,True,338->338,equal,error
+registration_no_well_formed,D_2025-01,True,0,0,warning
+event_dates_parsed,D_2025-01,True,0,0,error
+event_dates_not_after_snapshot,D_2025-01,True,0,0,warning
+single_date_format,D_2025-01,True,"{""DD-MM-YY"": 338}",one layout,warning
+no_wrong_width_records,D_2025-02,True,0,0,error
+no_blank_records,D_2025-02,True,0,0,warning
+no_unknown_columns,D_2025-02,True,,,error
+rows_in_equals_rows_out,D_2025-02,True,347->347,equal,error
+registration_no_well_formed,D_2025-02,True,0,0,warning
+event_dates_parsed,D_2025-02,True,0,0,error
+event_dates_not_after_snapshot,D_2025-02,True,0,0,warning
+single_date_format,D_2025-02,True,"{""YYYY/MM/DD"": 347}",one layout,warning
+no_wrong_width_records,D_2025-06-10,True,0,0,error
+no_blank_records,D_2025-06-10,True,0,0,warning
+no_unknown_columns,D_2025-06-10,True,,,error
+rows_in_equals_rows_out,D_2025-06-10,True,539->539,equal,error
+registration_no_well_formed,D_2025-06-10,True,0,0,warning
+event_dates_parsed,D_2025-06-10,True,0,0,error
+event_dates_not_after_snapshot,D_2025-06-10,True,0,0,warning
+single_date_format,D_2025-06-10,True,"{""YYYY/MM/DD"": 539}",one layout,warning
+no_wrong_width_records,D_2025-08-21,True,0,0,error
+no_blank_records,D_2025-08-21,True,0,0,warning
+no_unknown_columns,D_2025-08-21,True,,,error
+rows_in_equals_rows_out,D_2025-08-21,True,551->551,equal,error
+registration_no_well_formed,D_2025-08-21,True,0,0,warning
+event_dates_parsed,D_2025-08-21,True,0,0,error
+event_dates_not_after_snapshot,D_2025-08-21,True,0,0,warning
+single_date_format,D_2025-08-21,True,"{""YYYY/MM/DD"": 551}",one layout,warning
+no_wrong_width_records,D_2025-11-20,True,0,0,error
+no_blank_records,D_2025-11-20,True,0,0,warning
+no_unknown_columns,D_2025-11-20,True,,,error
+rows_in_equals_rows_out,D_2025-11-20,True,633->633,equal,error
+registration_no_well_formed,D_2025-11-20,True,0,0,warning
+event_dates_parsed,D_2025-11-20,True,0,0,error
+event_dates_not_after_snapshot,D_2025-11-20,True,0,0,warning
+single_date_format,D_2025-11-20,True,"{""YYYY/MM/DD"": 633}",one layout,warning
+no_wrong_width_records,D_2026-02-10,True,0,0,error
+no_blank_records,D_2026-02-10,True,0,0,warning
+no_unknown_columns,D_2026-02-10,True,,,error
+rows_in_equals_rows_out,D_2026-02-10,True,649->649,equal,error
+registration_no_well_formed,D_2026-02-10,True,0,0,warning
+event_dates_parsed,D_2026-02-10,True,0,0,error
+event_dates_not_after_snapshot,D_2026-02-10,True,0,0,warning
+single_date_format,D_2026-02-10,True,"{""YYYY/MM/DD"": 649}",one layout,warning
+no_wrong_width_records,D_2026-05-04,True,0,0,error
+no_blank_records,D_2026-05-04,True,0,0,warning
+no_unknown_columns,D_2026-05-04,True,,,error
+rows_in_equals_rows_out,D_2026-05-04,True,664->664,equal,error
+registration_no_well_formed,D_2026-05-04,True,0,0,warning
+event_dates_parsed,D_2026-05-04,True,0,0,error
+event_dates_not_after_snapshot,D_2026-05-04,True,0,0,warning
+single_date_format,D_2026-05-04,True,"{""YYYY/MM/DD"": 664}",one layout,warning
+no_wrong_width_records,D_2026-06-18,True,0,0,error
+no_blank_records,D_2026-06-18,True,0,0,warning
+no_unknown_columns,D_2026-06-18,True,,,error
+rows_in_equals_rows_out,D_2026-06-18,True,676->676,equal,error
+registration_no_well_formed,D_2026-06-18,True,0,0,warning
+event_dates_parsed,D_2026-06-18,True,0,0,error
+event_dates_not_after_snapshot,D_2026-06-18,True,0,0,warning
+single_date_format,D_2026-06-18,True,"{""YYYY/MM/DD"": 676}",one layout,warning
+no_wrong_width_records,D_2026-09-25,True,0,0,error
+no_blank_records,D_2026-09-25,True,0,0,warning
+no_unknown_columns,D_2026-09-25,True,,,error
+rows_in_equals_rows_out,D_2026-09-25,True,725->725,equal,error
+registration_no_well_formed,D_2026-09-25,True,0,0,warning
+event_dates_parsed,D_2026-09-25,True,0,0,error
+event_dates_not_after_snapshot,D_2026-09-25,True,0,0,warning
+single_date_format,D_2026-09-25,True,"{""YYYY/MM/DD"": 725}",one layout,warning
+api_rows_equal_csv_rows_all,portal,True,59,all compared resources match,error

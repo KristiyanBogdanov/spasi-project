@@ -1,0 +1,9 @@
+statistic,days_between_registration_date_and_first_snapshot_period_end
+count,3947.0
+mean,20.1
+std,58.6
+min,-106.0
+50%,15.0
+90%,29.0
+99%,47.0
+max,1030.0

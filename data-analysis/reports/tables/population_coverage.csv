@@ -1,0 +1,17 @@
+year,reference_date,national_total,districts,sum_districts,municipalities,municipalities_with_code,duplicate_codes,sum_municipalities,sums_match_national,unmatched,basis
+2010,2010-12-31,7504868,28,7504868,264,264,0,7504868,True,,pre_census_estimate_unrevised
+2011,2011-12-31,7327224,28,7327224,264,264,0,7327224,True,,pre_census_estimate_unrevised
+2012,2012-12-31,7284552,28,7284552,264,264,0,7284552,True,,pre_census_estimate_unrevised
+2013,2013-12-31,7245677,28,7245677,264,264,0,7245677,True,,pre_census_estimate_unrevised
+2014,2014-12-31,7202198,28,7202198,264,264,0,7202198,True,,pre_census_estimate_unrevised
+2015,2015-12-31,7153784,28,7153784,265,265,0,7153784,True,,pre_census_estimate_unrevised
+2016,2016-12-31,7101859,28,7101859,265,265,0,7101859,True,,pre_census_estimate_unrevised
+2017,2017-12-31,7050034,28,7050034,265,265,0,7050034,True,,pre_census_estimate_unrevised
+2018,2018-12-31,7000039,28,7000039,265,265,0,7000039,True,,pre_census_estimate_unrevised
+2019,2019-12-31,6951482,28,6951482,265,265,0,6951482,True,,pre_census_estimate_unrevised
+2020,2020-12-31,6916548,28,6916548,265,265,0,6916548,True,,pre_census_estimate_unrevised
+2021,2021-12-31,6838937,28,6838937,265,265,0,6838937,True,,pre_census_estimate_unrevised
+2022,2022-12-31,6447710,28,6447710,265,265,0,6447710,True,,census_2021_based
+2023,2023-12-31,6445481,28,6445481,265,265,0,6445481,True,,census_2021_based
+2024,2024-12-31,6437360,28,6437360,265,265,0,6437360,True,,census_2021_based
+2025,2025-12-31,6423207,28,6423207,265,265,0,6423207,True,,census_2021_based
