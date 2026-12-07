@@ -483,3 +483,15 @@ def test_withheld_name_and_disabling_the_catalog(env_factory):
     assert sync_catalog(off, engine) == "disabled"
     env.api_engine.dispose()
     env_off.api_engine.dispose()
+
+
+def test_api_reference_page_is_self_contained(api):
+    """The API reference is plain HTML: no script and nothing loaded from another origin."""
+    r = api.client.get("/api/docs")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+    html = r.text
+    assert "<script" not in html.lower() and "cdn." not in html and "src=" not in html
+    assert "/api/v1/regions" in html and "/api/openapi.json" in html and "RegionsOut" in html
+    spec = api.client.get("/api/openapi.json").json()
+    assert all("/api/v1/" in p for p in spec["paths"]) and "/api/docs" not in spec["paths"]
+    assert all(set(item) == {"get"} for item in spec["paths"].values())  # read-only: GET everywhere

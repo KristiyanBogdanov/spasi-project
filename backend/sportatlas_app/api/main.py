@@ -11,7 +11,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from sqlalchemy import Engine
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -19,6 +19,7 @@ from .. import __version__
 from ..config import Settings, load_settings
 from ..db.engine import api_engine
 from .cache import ResponseCache
+from .docs_page import render_docs
 from .errors import ApiError
 from .ratelimit import RateLimiter, TrustedProxies
 from .routers import analytics, catalog, export, meta
@@ -53,7 +54,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
         title="SportAtlas BG API",
         version=__version__,
         description=DESCRIPTION,
-        docs_url="/api/docs",
+        docs_url=None,
         redoc_url=None,
         openapi_url="/api/openapi.json",
         lifespan=lifespan,
@@ -140,6 +141,12 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
         from fastapi.middleware.cors import CORSMiddleware
 
         app.add_middleware(CORSMiddleware, allow_origins=[settings.cors_dev_origin], allow_methods=["GET"], allow_headers=["*"])
+
+    @app.get("/api/docs", include_in_schema=False)
+    def docs() -> HTMLResponse:
+        """Plain HTML reference without scripts or third-party assets."""
+        return HTMLResponse(render_docs(app.openapi()), headers={"Cache-Control": "no-cache"})
+
     for router in (meta.router, analytics.router, catalog.router, export.router):
         app.include_router(router, prefix=PREFIX)
     return app
