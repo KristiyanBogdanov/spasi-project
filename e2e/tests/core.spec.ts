@@ -91,7 +91,10 @@ test("atlas: map, table and totals agree; zero and unknown are separate (AC-08)"
       await expect(page.getByTestId("map-legend")).toContainText(expected);
     }
     await expect(page.getByTestId("map-legend").locator("[data-legend-class]").first()).toBeVisible();
-    await expect(page.getByTestId("atlas-frame")).toContainText("Граници: НСИ, версия 2024.1 (към 31.12.2024). Историческите данни са показани върху тези граници.");
+    // real geography carries the NSI attribution and the projection note; fixture geography is never presented as a real map
+    await expect(page.getByTestId("atlas-frame")).toContainText(
+      w.fixture ? "Синтетична география за демонстрация – не е реална карта." : "Граници: НСИ, версия 2024.1 (към 31.12.2024). Историческите данни са показани върху тези граници.",
+    );
     await expect(page.getByTestId("atlas-frame").getByTestId("chart-unit")).toContainText("брой вписвания");
     // the CSV of the same request carries the same numbers
     const csv = await request.get(`/api/v1/export/regions.csv?level=${level}`);

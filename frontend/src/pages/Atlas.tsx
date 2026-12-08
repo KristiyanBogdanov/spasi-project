@@ -357,7 +357,7 @@ export function AtlasPage() {
               title={title}
               unit={unit}
               scope={`${change ? t.figure.versions : t.figure.version}: ${versionLine} · ${t.figure.filters}: ${filtersLine}`}
-              note={`${t.atlas.boundariesNote} ${t.figure.seatNote}${fixture ? ` ${t.atlas.fixtureGeo}` : ""}`}
+              note={`${fixture ? t.atlas.fixtureGeo : t.atlas.boundariesNote} ${t.figure.seatNote}`}
               anchor="geography"
               warnings={d.warnings}
               stale={stale}
@@ -400,7 +400,7 @@ export function AtlasPage() {
                   ],
                   source: d.source,
                   revision: d.dataset_revision,
-                  boundaries: true,
+                  boundaries: !fixture,
                 }),
               }}
             >

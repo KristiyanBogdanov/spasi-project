@@ -15,7 +15,7 @@ from ..config import Settings
 from .inventory import reconcile_reviewed, select_inputs
 from .progress import RunRecorder
 from .publish import current_revision, get_state, publish_bundle, set_state
-from .runtime import EtlError, read_json, say, utc_now, write_json_atomic
+from .runtime import EtlError, check_data_mode, read_json, say, utc_now, write_json_atomic
 
 STEP_NAMES = ["reference", "discover", "registry", "pipeline", "bundle", "publish", "catalog", "finalize"]
 TOTAL = len(STEP_NAMES) + 1  # + preflight
@@ -121,6 +121,7 @@ def run_bootstrap(
         f"catalog={'on' if settings.catalog_enabled else 'off'}",
     )
     _preflight(settings, engine)
+    check_data_mode(settings)
     with advisory_lock(engine) as got:
         if not got:
             say(TAG, "another bootstrap or sync run holds the lock; nothing was done")

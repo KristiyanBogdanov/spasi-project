@@ -215,3 +215,21 @@ def test_invalid_configuration_stops_at_start(monkeypatch):
     monkeypatch.setenv("CATALOG_ENABLED", "maybe")
     with pytest.raises(ConfigError, match="CATALOG_ENABLED"):
         load_settings()
+
+
+def test_fixture_and_portal_data_never_share_a_directory(fx_env, monkeypatch):
+    """A synthetic run refuses a directory with real data, and the reverse - nothing is mixed or overwritten."""
+    from tests.conftest import reload_settings
+
+    settings, engine = fx_env()
+    assert bootstrap(settings, engine)[0] == 0
+    portal = reload_settings(monkeypatch, BOOTSTRAP_SOURCE="portal", BOOTSTRAP_OFFLINE="true")
+    with pytest.raises(EtlError) as err:
+        run_bootstrap(portal, engine=engine, offline=True, force=True)
+    assert err.value.code == "data_dir_mode_mismatch" and "separate directory" in err.value.hint
+    assert state(engine)[0]["data_mode"] == "fixture"
+    # a directory that already holds a real cache (no marker yet) is recognised as portal data
+    (settings.state_dir / "data_mode").unlink()
+    with pytest.raises(EtlError) as err:
+        run_bootstrap(portal, engine=engine, offline=True, force=True)
+    assert err.value.code != "data_dir_mode_mismatch"  # now it IS treated as portal data (and fails later, offline)

@@ -1,21 +1,274 @@
 # SportAtlas BG — отчет за реализацията
 
-Работен документ. Попълва се етап по етап; всеки етап завършва с тестове, проверка за лични данни и един локален commit в `master` (без push).
+Дата: 08.12.2026 · клон `master` · седем локални commit-а за етапи 0–7 (етапи 4 и 5 са в един commit), **без push**.
 
-## 1. План по етапи
+## 1. Обобщение
 
-| Етап | Съдържание | Изход |
+**Направено.** Всички задължителни (MUST) модули от обхвата на версия 1: Общ преглед, Атлас (карта и таблица, режим на промяна, drill-down), История (серии, промени между версии, регистърни събития), Сравнения, Спортове и федерации с профили, Данни и методология; състояние в адреса и „Копирай линк“; CSV, SVG и PNG експорт; публичен API само за четене с OpenAPI; автоматичен, идемпотентен bootstrap; CLI за синхронизация; scheduler (реализиран, изключен по подразбиране); каталог на клубовете зад `CATALOG_ENABLED`.
+
+**Как се стартира.** `docker compose up --build`, после <http://localhost:8080>. При чист clone първият старт изтегля и зарежда данните за около 2 минути; следващите го пропускат. Подробности в `README.md`.
+
+**Проверено с реалните данни (локалният кеш от анализа, 43 версии, 132 036 реда):**
+
+| Проверка | Резултат |
+|---|---|
+| `make test` | анализ 72/72 · backend 165/165 (вкл. базовата линия върху реалните данни) · frontend 32/32 |
+| `make e2e` (fixture стек, вдигнат от нулата) | 41/41 |
+| `make e2e-real` (локалният стек с реални данни) | 38/38 |
+| `make lint` | ruff, mypy, ESLint, Prettier, tsc — чисто |
+| `make privacy-check` (реални данни, каталогът изключен за обхождането) | 0 находки: 127 артефакта на анализа, 240 файла, видими за Git, + 12 файла на изградения клиент, 46 проверки на bundle-а, 50 заявки към API-то |
+| `make verify-baseline` (в контейнера) | 30/30 контролни проверки |
+| `make bench` (през nginx, 10 едновременни четци) | p95 69 ms без кеш, 22 ms със загрят кеш (цел ≤ 1 s) |
+| Чисто реално зареждане (временна директория и база) | 109 s, 70 заявки, ревизия `r-faf7672ba90e` — същата като от локалния кеш |
+
+**Не е направено.**
+
+| Какво | Защо |
+|---|---|
+| Анимация на картата по версиите | COULD; оставена извън версия 1 |
+| Ръчна проверка с клавиатура от човек и проверка с екранен четец | Направена е скриптирана проверка в истински браузър (Playwright) и автоматична с axe; проверка от човек и с екранен четец не е правена — вж. раздел 6 |
+| Преглед на наименованията за каталога | Правно решение на екипа (L-02); списъкът с изключения е празен |
+| Автоматично изтриване на суровите данни след срок | Срокът не е определен (L-01); има само ръчна команда `purge-raw` |
+| Публичен хостинг, HTTPS, production конфигурация | Извън обхвата по решение D-02 |
+| Проверка на Linux хост и в браузър, различен от Chromium | Тествано е само на macOS (Docker Desktop) и в Chromium |
+| Снимки на екраните с реални данни в Git | Съзнателно: вж. раздел 5, точка 9 |
+
+Освен основните spec документи (`IMPLEMENTATION_SPEC`, `SOFTWARE_REQUIREMENTS_SPEC`, `LEGAL_ANALYSIS`, `PROJECT_DEFINITION`), от `DATA_ANALYSIS_SPEC.md` е прегледана само структурата: той описва завършения анализ и е с най-нисък приоритет; методологията е взета от отчетите и от реалния код.
+
+## 2. Какво е fixture и какво е реално
+
+| Демонстрация | Данни |
+|---|---|
+| Локалният стек на `http://localhost:8080`, `verify-baseline`, `make bench`, `make e2e-real`, обхождането за лични данни, трите проверки на bootstrap (а) и (в), едната реална `sync` проверка | **реални** данни от портала и НСИ |
+| `make e2e`, `backend` тестовете (освен маркера `baseline`), сценариите с грешки на bootstrap (б), сценарий 4 от SRS §13 (нова ревизия, повреден ресурс), тестовете за каталога, снимките в `docs/screenshots/` | **синтетични** данни (`etl/fixture_source.py`): измислен „портал“, измислени 3 области и 7 общини, генерирани имена и идентификатори |
+
+Синтетичната география не е карта на България и интерфейсът го казва (лента „Демонстрационни синтетични данни“ и бележка до картата). Нито един fixture модул не е представен като работещ с реални данни.
+
+## 3. Отворени въпроси за екипа
+
+| № | Въпрос | Къде е записан |
 |---|---|---|
-| 0 | Прочит на спецификациите, отчетите и кода; 72-та теста на анализа; скелет на хранилището | скелетът е комитнат |
-| 1 | Пакетиране на `sportatlas`; `reasons.py`; `category_notes.json`; `reviewed_exclusions.json`; закрепени хешове на справочниците; сурогатни ключове; `geo_build`; `bundle build/verify/publish`; миграции и роли; `verify-baseline`; корекциите в аналитичните отчети | реалната ревизия е публикувана локално; базовата линия минава |
-| 2 | Образи, `compose.yaml`, услуги `db`/`migrate`/`bootstrap`; стъпки, състояние и диагностика на bootstrap; fixture източник; `compose.test.yaml` | шестте изисквания към bootstrap са демонстрирани |
-| 3 | Домейн заявки, всички маршрути на API, CSV, грешки, кеш, ограничение на честотата, OpenAPI | тестове за семантика и API; обхождане за лични данни; `make bench` |
-| 4 | Скелет на интерфейса, тема, `urlState`, Общ преглед, Атлас, История (серии), Сравнения, Методология; услуга `web` | основният E2E път |
-| 5 | Профили, промени между версии, регистърни събития, експорт CSV/PNG/SVG, режим на промяна, каталог | AC-05, 06, 07, 09, 11, 12 |
-| 6 | `sync` с всички режими, `--dry-run`, scheduler, лента за по-нова ревизия, състояние | AC-10, AC-13 |
-| 7 | Достъпност, сигурност, производителност, E2E на три ширини, чиста среда, снимки, документация | критериите за завършеност |
+| 1 | **Срок на съхранение на суровите данни** и основание за обработването им (администратор, чл. 6 GDPR). Кодът не прилага срок; има `purge-raw`. В карантината от анализа има и стари копия на 40 файла с лични данни. | `docs/decisions/L-01.md` |
+| 2 | **Преглед на наименованията за каталога** (име на ЮЛ може да съдържа име на човек) и основание за показване на записи на ниво клуб. Каталогът е изключен по подразбиране; локално е включен за проверка. | `docs/decisions/L-02.md` |
+| 3 | **Лицензионен режим на ЕКАТТЕ и границите на НСИ** преди публично публикуване (потвърден лиценз, уточнение от НСИ или обоснована преценка по Регламент (ЕС) 2023/138). | `docs/decisions/L-03.md`, `DATA_SOURCES.md` |
+| 4 | **Условия за автоматизиран достъп до портала** (`robots.txt: Disallow: /` срещу публичен API) — преди да се включи scheduler-ът. | `docs/decisions/L-04.md` |
+| 5 | **Оператор и контакт** (`OPERATOR_CONTACT` е празно; методологията показва „предстои да бъде определен“). | `docs/decisions/L-05.md` |
+| 6 | **Хостинг** — извън обхвата на версия 1; изисква решенията по точки 1–5 и HTTPS. | — |
+| 7 | Потвърждение на класификацията в `data-analysis/config/category_notes.json` (преименуване срещу промяна на обхвата) — преценка на агента по данните. | раздел 5, точка 6 |
+| 8 | Дали в Git да влязат снимки на екраните с реални агрегати (сега са само локално). | раздел 5, точка 9 |
 
-## 2. Дневник на етапите
+## 4. Решения D-01 – D-12
+
+| № | Решение | Как е изпълнено |
+|---|---|---|
+| D-01 | Няма feature flag за географията | Няма `GEO_PUBLIC_ENABLED` и резервен режим; картата и кодовете са винаги налични; L-03 е документиран, не кодиран |
+| D-02 | Изцяло локално, Docker Compose | `compose.yaml`; портът е само на `127.0.0.1`; няма production профил, HTTPS и deployment скриптове |
+| D-03 | Няма seed с реални данни в Git | Данните идват от bootstrap; тестовете са със синтетични fixtures; `baseline` тестовете се пропускат без кеша |
+| D-04 | Локално: каталогът включен, ръчна синхронизация | Локален некомитнат `.env` с `CATALOG_ENABLED=true`; `.env.example` държи `false` и `false` |
+| D-05 | Mantine | Mantine 9.9 |
+| D-06 | Spec документите извън репото | Не са копирани, комитвани или променяни; документацията в репото не препраща към тях |
+| D-07 | MIT, „SportAtlas BG team“, 2026 | `LICENSE` |
+| D-08 | Commit на етап в `master`, без push | 7 локални commit-а (етапи 4 и 5 са обединени в един — отклонение от „един commit на етап“); push не е правен |
+| D-09 | В PostgreSQL няма ЕИК и номера | Сурогатни ключове `reg_key`/`entity_key`, изчислявани при всяко изграждане; тестове `test_surrogate_keys_and_no_identifier_leak`, `test_openapi_schema_and_database_have_no_demographic_or_identifying_fields` |
+| D-10 | Ревизията е пълно, неизменно копие | Всички таблици с данни са по `revision_id`; `test_revision_handling_current_old_withdrawn_unknown` |
+| D-11 | Федерация = префикс; категория = канонично наименование | `federation_id` = префикс; `sport_id` = `s` + най-малкия префикс; `test_federations_with_the_same_name_are_never_merged` |
+| D-12 | Архивният демографски код не се използва | Не се импортира, не влиза в образите (`.dockerignore`); `backend/tests/test_scope.py` |
+
+## 5. Допълнителни решения и отклонения
+
+1. **Прегледаните изключения се разпознават и от карантината**; HTML/HTTP грешка/празен отговор са временни (`pending`), а не карантина. Причина: на тази машина последният запис за ресурс 83954 беше HTML страница, а прегледаният файл — по-ранно изтегляне. Така прегледът не изисква ново изтегляне и прегледаният ресурс не се тегли при всяка синхронизация.
+2. **Малки разширения на аналитичния пакет** (обратно съвместими; 72-та теста и `verify_reproducibility.py` минават): работни директории и закрепен набор версии през променливи на средата, `run_sync(..., reviewed=…)`, запис на състоянието след всеки ресурс (продължаване след прекъсване), `Retry-After`, `reasons.py`, `reference.py`.
+3. **Проверката за лични данни третира имената от ЕКАТТЕ по произход**, не по текст: селища, кръстени на хора, съвпадат с имена на представляващи.
+4. **Една директория с данни съдържа или реални, или синтетични данни**; опит за смесване се отказва (`data_dir_mode_mismatch`). Не е в спецификацията; добавено, защото fixture режим върху реалния кеш би го замърсил.
+5. **`/api/docs` е HTML страница без скриптове**, генерирана от OpenAPI: стандартният Swagger UI зарежда код от CDN, което противоречи на „нищо от външен origin“.
+6. **Класификация в `category_notes.json`** („гимнастика → спортна гимнастика“ и двете смени на наименование на федерация — преименуване; „тенис → тенис, падел, пикълбол“ — промяна на обхвата) е преценка по данните и чака потвърждение.
+7. **Leaflet директно, без `react-leaflet`**: версия 5 на `react-leaflet` е с лиценз Hippocratic 2.1, който не е стандартен отворен лиценз. Спецификацията допуска собствена обвивка.
+8. **TypeScript 5.9 вместо 7.0**: `typescript-eslint` и `openapi-typescript` още не поддържат версия 7.
+9. **Снимките в `docs/screenshots/` са от синтетичния стек.** Правилото „никакви реални регистърни данни в Git под никаква форма“ е приложено строго и към изображенията. Същите екрани с реалните данни са в `docs/screenshots/real/` — локално, игнорирани от Git (без страницата на каталога в документация за споделяне: тя показва реални наименования).
+10. **Параметър `district` в адреса на атласа** за drill-down (липсва в таблицата на параметрите в спецификацията).
+11. **nginx разрешава името на API-то при всяка заявка** (DNS на Docker): иначе след пресъздаване на контейнера `api` proxy-то сочи към стария адрес. Открито при финалната проверка.
+12. **`make e2e-real` и `make bench` временно вдигат ограничението на заявките**: един E2E прогон прави около 500 заявки за половин минута от един адрес и надхвърля 300 в минута.
+13. **`mypy` проверява `api`, `domain` и `db`; модулите в `etl/` са изключени** (pandas/geopandas без типове); за тях важат ruff и тестовете.
+14. **`conflict` при съпоставяне на заличаване** се записва като `unmatched` с предупреждение (в базовия архив няма такива).
+15. Каталогът работи **само за текущата ревизия** (сурогатните ключове не са сравними между ревизии).
+
+Предложения за spec документите (не са променяни): да се добави параметърът `district`; да се запише правилото за временните грешки и за разпознаване на прегледани изключения от карантината; да се отбележи лицензът на `react-leaflet`; да се уточни дали изображения с агрегати са „данни“ за целите на правилото за Git.
+
+## 6. Достъпност (NF-02)
+
+Цел WCAG 2.2 AA, без претенция за сертификат.
+
+- **Автоматично (axe, правила wcag2a/aa, 21a/aa, 22aa):** 13 изгледа — общ преглед, атлас (общини; режим на промяна; с отворен панел на регион), трите раздела на историята, сравнения (празно и с данни), спортове, федерации, профил, методология — **0 сериозни и критични находки** и на двата стека. Поправени по пътя: връзки в текст без подчертаване, вложени интерактивни елементи в картата, контраст на помощния текст.
+- **Клавиатура (скриптиран сценарий в Chromium, `e2e/tests/a11y.spec.ts`):** първият Tab стига до „Към съдържанието“, което става видимо и мести фокуса към заглавието; фокусът е с видим контур; регион се избира от таблицата с Enter; сортирането на таблицата работи с Enter и обявява `aria-sort`; контейнерът на таблицата е означен и фокусируем; разделите се сменят със стрелки. **Проверка от човек не е правена.**
+- **Съзнателни изключения:** (1) фигурите на картата не са в реда на табулацията — регион се избира от полето „Регион на фокус“ или от таблицата, която показва същите стойности; (2) графиките на ECharts не се обхождат точка по точка с клавиатура — всяка има таблица със същите стойности и `aria-label`; (3) подсказките при посочване в картата и графиките не са достъпни от клавиатура — стойностите са в таблицата; (4) бутоните за мащаб на Leaflet са с английски етикети по подразбиране.
+- **Не е проверено:** екранен четец; увеличение 200–400%; режим на висок контраст.
+- Значение никога само чрез цвят: нулата е със щриховка и текст, неизвестното — отделен ред с текст, ръст и спад — със знак, символ и дума; `prefers-reduced-motion` изключва анимациите.
+
+## 7. Сигурност (NF-04, AC-14)
+
+| Проверка | Резултат |
+|---|---|
+| Параметризирани заявки; имена на колони само от фиксирани речници | `domain/*`; `test_sql_injection_attempts_are_plain_invalid_parameters` (4 входа × 8 маршрута) |
+| Ограничения на входа (изброими стойности, дължини, до 50 филтъра, 2–5 обекта, страница ≤ 100) | `test_invalid_parameters_are_rejected_before_any_query` (19 случая), `test_limits_on_targets_and_filters` |
+| Роля само за четене | `test_api_role_cannot_write` (9 оператора, вкл. със сменен `default_transaction_read_only`) |
+| CSV инжекция | `test_formula_injection_is_neutralised`, `test_csv_quotes_text_and_guards_cells` |
+| SVG инжекция | `frontend/src/lib/lib.test.ts` („escapes every piece of text“) |
+| Без stack trace и стойности в грешките; логове без низ на заявката и IP | `test_errors_never_leak_internals`, `test_catalog_names_are_never_cached_and_never_logged` |
+| Ограничение на честотата | `test_rate_limit_answers_429_with_retry_after`, `test_rate_limiter_and_trusted_proxy` |
+| Външни заявки само към адресите в `sources.json`; безопасно разархивиране | `etl/reference.py` (проверка на пътищата и размера) |
+| Заглавия | CSP `default-src 'self'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`; базата без публикуван порт; интерфейсът само на `127.0.0.1` |
+| `npm audit` (frontend, e2e) | 0 уязвимости (08.12.2026) |
+| `pip-audit` (backend среда) | няма известни уязвимости |
+| Тайни в Git | няма; `.env` е игнориран; паролите в `.env.example` са заместители за локална база без публикуван порт |
+
+## 8. Производителност (NF-03)
+
+Машина: Apple M3 Pro (11 ядра, 36 GB), macOS, Docker Desktop 29.1.3. Стек: `docker compose up` (nginx → uvicorn с 2 процеса → PostgreSQL 19.0), реалните данни (43 версии, 132 036 реда), 10 едновременни четци, смесени заявки към `overview`, `regions`, `history`, `compare`; „COLD“ са комбинации от параметри, които сървърът не е виждал.
+
+```text
+machine: arm64 Darwin 25.3.0, python 3.13.3
+target: http://127.0.0.1:8080  revision r-faf7672ba90e  data mode portal  readers 10
+
+COLD (first time each of 72 distinct requests is seen)
+route         n    p50 ms    p95 ms    max ms
+overview     12      68.5      75.7      83.0
+regions      24      22.0      44.2      51.6
+history      24      18.8      28.9      38.6
+compare      12      25.9      29.3      29.5
+all          72      23.7      69.4      83.0
+
+WARM (3 repetitions of the same requests)
+route         n    p50 ms    p95 ms    max ms
+overview     36       9.9      40.8      43.7
+regions      72       9.8      17.6      22.0
+history      72       8.6      17.7      22.0
+compare      36       7.8      19.1      21.1
+all         216       9.3      22.0      43.7
+
+target p95 <= 1000 ms: cold PASS (69.4 ms), warm PASS (22.0 ms)
+```
+
+Първо полезно изобразяване (KPI картите на началната страница видими, празен кеш на браузъра, 5 опита, локално): 181–207 ms (цел ≤ 3 s). Нищо не е оптимизирано: няма измерено тясно място.
+
+## 9. Версии
+
+Образи: `postgres:19.0`; `python:3.13-slim` (3.13.18); `node:22-alpine` (22.23.5, само за изграждане); `nginxinc/nginx-unprivileged:stable-alpine` (nginx 1.30.6). Библиотеките с точните версии и лицензи са в `THIRD_PARTY_NOTICES.md`; lockfile-ове: `frontend/package-lock.json`, `e2e/package-lock.json`; фиксирани версии в `backend/pyproject.toml` и `data-analysis/pyproject.toml`.
+
+## 10. Изисквания: статус, място в кода, доказателство
+
+Статус: **tested** — реализирано и покрито с автоматичен тест; **implemented** — реализирано, проверено ръчно или частично; **blocked** / **omitted** — с причина. Тестовете са в `backend/tests/` (`domain/test_semantics.py` = S, `api/test_api.py` = A, `etl/test_*.py` = E, `privacy/` = P, `baseline/` = B) и в `e2e/tests/` (= e2e).
+
+### Функционални
+
+| ID | Статус | Къде | Доказателство |
+|---|---|---|---|
+| FR-D01 | tested | `pages/Overview.tsx`, `api/reports.py::overview` | S `test_kpis_match_truth_for_every_version`; B; e2e „main path“ |
+| FR-D02 | tested | `Overview.tsx` (топ 10, връзка към профил и списък) | e2e „main path“ |
+| FR-D03 | tested | `Overview.tsx` (топ 10 области, „Към атласа“) | e2e „main path“ |
+| FR-D04 | tested | `HistoryLineChart` (запълване, пропуски, избрана точка) | e2e „selecting another version…“; S `test_history_has_no_interpolation…` |
+| FR-A01 | tested | `components/map/ChoroplethMap.tsx`, `/geometry/{level}` | e2e „atlas: map, table and totals agree“ (брой фигури = брой обекти) |
+| FR-A02 | tested | `pages/Atlas.tsx`, `components/filters` | e2e „atlas filters, metric, region panel…“ |
+| FR-A03 | tested | `domain/metrics.py`, `regions.py` | S `test_combined_category_is_one_category` (разнообразие спрямо филтрите) |
+| FR-A04 | tested | режим на промяна в `Atlas.tsx`, `regions_table(..., b)` | e2e „atlas change mode“; S `test_zero_to_n…` |
+| FR-A05 | tested | `lib/classBreaks.ts`, `MapLegend` | `lib.test.ts` (класове, общи граници, симетрия) |
+| FR-A06 | tested | `components/map/RegionPanel.tsx` | e2e „atlas filters, metric, region panel, drill-down…“ |
+| FR-A07 | tested | таблицата на атласа, ред „Неизвестна география“, CSV | S `test_regions_keep_zero_and_unknown_apart`; e2e (сбор + неизвестни = общо) |
+| FR-A08 | tested | връзка към `/clubs` или към официалния набор | e2e „catalogue…“; `RegionPanel.tsx` |
+| FR-H01 | tested | `pages/History.tsx` (серии), `/history` | S `test_history_series_by_dimension`; e2e „history: up to five series“ |
+| FR-H02 | tested | до 5 серии, таблица, CSV, без двойни оси | A `test_limits_on_targets_and_filters`; e2e |
+| FR-H03 | tested | `domain/history.py` (`gap_intervals`, `missing_months`) | S `test_history_has_no_interpolation…` |
+| FR-H04 | tested | `domain/transitions.py`, раздел „Промени между версии“ | S `test_transitions_between_any_two_versions…`, `…region_filter_separates_moves…`; B (42 двойки) |
+| FR-H05 | tested | `domain/events.py`, раздел „Регистърни събития“ | S `test_registration_events…`, `test_deletion_events…`; e2e |
+| FR-H06 | tested | трите числа с определенията им | B (739 / 725 / 675); e2e „history: transitions … and registry events“ |
+| FR-C01 | tested | `pages/Compare.tsx`, `domain/compare.py` | e2e „compare: 2–5 objects…“ |
+| FR-C02 | tested | контекстни редове, които не се сумират | S `test_compare_context_rows_are_separate_and_not_summed` |
+| FR-C03 | tested | A, B, разлика, относителна промяна | S `test_zero_to_n…`; e2e |
+| FR-C04 | tested | всички показатели и дял от обхвата; CSV и линк | A `test_every_export_report_is_served[compare]`; e2e |
+| FR-S01 | tested | `pages/CategoryList.tsx`, `domain/sports.py::listing` | S `test_share_uses_the_selection_as_denominator…`; e2e |
+| FR-S02 | tested | `pages/CategoryProfile.tsx` | e2e „main path“ (профил на категория) |
+| FR-S03 | tested | префикс, федерации със същото име, промяна на обхвата | S `test_federations_with_the_same_name…`, `test_scope_change_is_flagged…` |
+| FR-S04 | tested | връзки към история; бележка „не удостоверяват…“ | e2e „main path“ (текстът е видим) |
+| FR-K01 | tested (синтетични) | `domain/clubs.py`, `pages/Clubs.tsx` | A `test_catalog_on_exposes_only_the_allowed_fields`; локално работи с реалните наименования |
+| FR-K02 | tested | само позволените полета | A (същият тест: без ЕИК, номер, контакти, ключове) |
+| FR-K03 | tested | флаг, 403, липса на имена при изключен | A `test_catalog_off_returns_no_record_anywhere`, `test_withheld_name_and_disabling_the_catalog`; P |
+| FR-M01 | tested | `pages/Methodology.tsx`, `/metadata` | A `test_health_capabilities_status_metadata`; e2e |
+| FR-M02 | implemented | календар, пропуски, дубликати, ретроспективни, изключени ресурси | e2e (календарът е видим; изключеният ресурс — във `revision.spec.ts`) |
+| FR-M03 | implemented | речник и ограничения (`i18n/methodology.ts`), бележки до графиките | преглед на текста от екипа е препоръчителен |
+| FR-M04 | tested | „Състояние на обновяването“, `/status` | e2e „main path“, `revision.spec.ts` |
+| FR-X01 | tested | `state/urlState.ts`, „Копирай линк“ | `urlState.test.ts`; e2e „copied link…“, „unknown revision…“, `revision.spec.ts` |
+| FR-X02 | tested | `api/csv_export.py` (15 отчета) | A `test_csv_*`; e2e `exports.spec.ts` |
+| FR-X03 | tested | `lib/svgExport.ts`, `ExportMenu` | `lib.test.ts`; e2e `exports.spec.ts` (PNG сигнатура, SVG съдържание) |
+
+### Бизнес правила
+
+| ID | Статус | Къде | Доказателство |
+|---|---|---|---|
+| BR-01 | tested | `metrics.py` (`count(*)`); ред без номер остава с `reg_key = NULL` | S `test_kpis…`; E `test_row_without_valid_number_is_kept_as_unknown` |
+| BR-02 | tested | `count(DISTINCT entity_key)` върху обединението | S `test_double_registration…`, `test_invalid_identifier_never_becomes_an_entity`; E `test_entity_rules…` |
+| BR-03 | tested | `diversity`; етикет към версията | S `test_combined_category…`, `test_scope_change…` |
+| BR-04 | tested | `regions.py` (всички единици, нула срещу неизвестно) | S `test_regions_keep_zero_and_unknown_apart` |
+| BR-05 | tested | `metrics.share` | S `test_share_uses_the_selection_as_denominator_and_null_for_zero` |
+| BR-06 | tested | `transitions.py`, баланс | S; B; проверка `balance_consecutive_versions` в `bundle verify` |
+| BR-07 | tested | `metrics.delta_pct` | S `test_zero_to_n_has_a_difference_but_no_relative_change` |
+| BR-08 | tested | етикет и точност от заглавието; годишна стойност; `null` за липса | S `test_history_has_no_interpolation_and_years_without_versions_are_null` |
+| BR-09 | tested | `registration_event` (по един ред на номер) | S `test_registration_events_are_deduplicated_by_number`; B |
+| BR-10 | tested | `deletion_event`, `deletion_observation`; 120-те не се показват | S `test_deletion_events…`; E `test_deletion_events`; корекция 2 в раздел 11 |
+| BR-11 | tested | `sportatlas.geo` (без приблизително съпоставяне); бележка за референтните граници | тестовете на анализа; предупреждение `historical_on_reference_boundaries` |
+| BR-12 | tested | няма демографски код и показатели | A `test_unknown_snapshot_route_and_population_requests`; P; `test_scope.py` |
+| BR-13 | tested | версии на правилата в manifest-а; непознатото остава непознато | E `test_categories_federations_and_scope_change`, сценарий `schema_change_resource` |
+| BR-14 | tested | няма процент на заличаване, „закрити клубове“, прогнози | S (забранени думи); e2e (текстът на страницата) |
+
+### Синхронизация
+
+| ID | Статус | Къде | Доказателство |
+|---|---|---|---|
+| SY-01 | tested | `sync_runner.discover`, `PoliteSession` | E `test_incomplete_pagination…`, `test_source_down…`; реалните изпълнения |
+| SY-02 | tested | `run_sync`, `validation.py` | E сценарии `html_resource`, `wrong_type_resource`, `changed_hash`; `test_recheck_detects_a_silent_edit…` |
+| SY-03 | tested | трите поколения схема; спад над 50% | fixture версиите A1/A2/A3; E `row_drop_resource`, `schema_change_resource` |
+| SY-04 | tested | pipeline + `bundle verify` (качество и лични данни) | E `test_verify_*`; B |
+| SY-05 | tested | `publish.py` (една транзакция), три отделни момента | E `test_failed_publish_rolls_back…`, `test_no_new_data_is_checked_but_not_published` |
+| SY-06 | tested | ревизии, дубликати, `missing` | E `test_same_id_changed_hash…`, `test_same_content_under_new_id…`, `test_vanished_resource…` |
+| SY-07 | tested | `reviewed_exclusions.json`, `inventory.reconcile_reviewed` | E `test_unreviewed_wrong_file_degrades_and_review_restores`; реално: ресурс 83954 |
+| SY-08 | tested | `advisory_lock`, `ops.sync_run` | E `test_parallel_run_is_rejected`, `test_concurrent_sync_is_rejected` |
+| SY-09 | tested (частично) | `etl/reference.py`, закрепени хешове | приемането при съвпадащ хеш е проверено реално; отказът при различно съдържание е в кода (`reference_changed`), без отделен автоматичен тест |
+
+### Нефункционални
+
+| ID | Статус | Бележка и доказателство |
+|---|---|---|
+| NF-01 | tested | e2e `layout.spec.ts` на 360 и 768 px; основният проект на 1280 px |
+| NF-02 | implemented | axe без сериозни находки; скриптирана клавиатура; ръчна проверка от човек липсва (раздел 6) |
+| NF-03 | tested | раздел 8 |
+| NF-04 | tested | раздел 7; HTTPS не е приложим за локалната версия |
+| NF-05 | tested | P; `make privacy-check` върху реалните данни |
+| NF-06 | tested | една команда; детерминистичен bundle (`test_two_builds_are_byte_identical`); еднаква ревизия при чисто зареждане |
+| NF-07 | tested | rollback при неуспех, заключване, `/healthz`, `/readyz`; резервно копие — описано в README |
+| NF-08 | implemented | източник, версия и ревизия под всяка справка и във всеки експорт; „неофициално“ на всяка страница |
+| NF-09 | tested | типове от OpenAPI; формулите са само в `domain/`; `make lint` |
+| NF-10 | implemented | локално, по решение на екипа (D-02); публично внедряване не е правено и не се твърди |
+
+### Приемни тестове
+
+| ID | Статус | Доказателство |
+|---|---|---|
+| AC-01 | tested | B: 43 / 16 / 1; `2026-09-25`: 4487, 4481, 109, 111 |
+| AC-02 | tested | B: 28 / 265 / 241 / 24 / 54 / 0; Столична 1070 (1073 в суровия текст — обяснено в раздел 11); S за неизвестното |
+| AC-03 | tested | B: 3830 → 4487, +657, +17,15%; 245 → 241; 2023 и 2024 са `null`; за 2022 — версията от април |
+| AC-04 | tested | S `test_double_registration…`, `test_invalid_identifier…` |
+| AC-05 | tested | S `test_combined_category…`, `test_scope_change…`, `test_federations_with_the_same_name…` |
+| AC-06 | tested | B: 5399 → 739, 725, 675; S `test_deletion_events…` |
+| AC-07 | tested | S `test_transitions_between_any_two_versions…`, `test_zero_to_n…`; A (ред на A и B) |
+| AC-08 | tested | e2e „atlas…“ (карта, таблица, CSV, нула и неизвестно, drill-down и назад, връзки с филтри); проверки на геометрията в `bundle verify` |
+| AC-09 | tested | e2e „compare…“, „history: up to five series…“ |
+| AC-10 | tested | e2e „copied link…“, „unknown revision…“, `revision.spec.ts`; A `test_revision_handling…` (вкл. изтрита ревизия → 410) |
+| AC-11 | tested | A `test_csv_*`; e2e `exports.spec.ts` |
+| AC-12 | tested | A, P, `test_scope.py`; e2e „catalogue…“ |
+| AC-13 | tested | E `test_sync.py`, `test_bootstrap.py`; e2e `revision.spec.ts` |
+| AC-14 | tested | раздел 7 |
+| AC-15 | tested | e2e „main path“, `layout.spec.ts`, `a11y.spec.ts`, `states.spec.ts` |
+| AC-16 | tested | раздел 11, етап 2 (три проверки на bootstrap); `make e2e` вдига стека от нулата; снимки в `docs/screenshots/` |
+
+## 11. Дневник по етапи (доказателства с реалните изходи)
 
 ### Етап 0 — Подготовка
 
@@ -304,3 +557,40 @@ $ docker compose run --rm etl sportatlas-etl sync --mode backfill
 **Сценарий 4 от SRS §13 — само във fixture режим** (`e2e/tests/revision.spec.ts`, синтетични данни): (1) нов валиден ресурс → публикувана е нова ревизия, обикновеното разглеждане показва новата версия, а старият споделен линк в нов контекст на браузъра връща същите числа и показва лентата „Налична е по-нова“; (2) повторна синхронизация → `no_change`, датата на последното публикуване не се променя; (3) нов повреден ресурс (отрязан CSV) → кодът на изход е 2, данните и числата остават същите, състоянието е `degraded` с код на причината `unparseable_csv`, без стойности от редове.
 
 AC-13 по подточки: нова валидна версия публикува (`test_new_valid_version_publishes_a_new_revision_and_repeat_is_a_noop`); повторение без дубликат (същият тест); същият идентификатор с нов хеш (`test_same_id_changed_hash_…`); грешен тип, сменена схема, отрязан CSV (`test_malformed_new_resource_never_replaces_valid_data`); HTML (`test_html_instead_of_csv_is_pending_not_published`, `test_pending_resource_blocks_publication_…`); непълна пагинация и недостъпен източник с възстановяване (`test_source_down_and_incomplete_listing_keep_the_current_revision`); паралелно изпълнение (`test_concurrent_sync_is_rejected`).
+
+### Етап 7 — Качество и предаване
+
+Финални проверки на 08.12.2026 (реални изходи):
+
+```text
+$ make test
+72 passed in 1.12s                         (data-analysis)
+165 passed in 97.29s                       (backend; вкл. tests/baseline върху реалния кеш)
+Tests  32 passed (32)                      (frontend)
+
+$ make lint                                -> exit 0   (ruff, ruff format, mypy: "no issues found in 34 source files", eslint, tsc, prettier)
+
+$ make e2e                                 (fixture стек: down -v, празна директория, build, bootstrap, тестове)
+41 passed (29.8s)
+
+$ make e2e-real                            (локалният стек с реалните данни)
+38 passed (21.8s)
+
+$ make verify-baseline                     (в контейнера etl)
+[baseline] bundle r-faf7672ba90e: 46 structural checks, 0 failed
+[baseline] 30/30 control checks passed
+
+$ make privacy-check                       (API-то с изключен каталог за обхождането)
+[privacy-check] 1/5 analysis artefacts: check_public: scanned=127 findings=0 git_problems=0 exported=29/29
+[privacy-check] 2/5 git-visible files: scanned 240 (+12 built frontend files), findings 0, private paths visible 0
+[privacy-check] 3/5 bundle verify (r-faf7672ba90e): 46 checks, 0 failed
+[privacy-check] 4/5 API crawl: 50 requests, findings 0
+[privacy-check] 5/5 demographic fields: 31 files checked, findings 0
+[privacy-check] RESULT: no findings
+```
+
+Проверка на чиста среда: `make e2e` изтрива тома и директорията на тестовия проект и вдига стека наново във fixture режим при всяко пускане; реалният чист път е доказан в етап 2 (в).
+
+Намерени и поправени при финалната проверка: nginx пазеше стария адрес на `api` след пресъздаване на контейнера; ограничението на заявките прекъсваше E2E върху реалния стек; `react-leaflet` с нестандартен лиценз; fixture режим можеше да пише в директория с реален кеш.
+
+Документация: `README.md`, `LICENSE`, `DATA_SOURCES.md`, `THIRD_PARTY_NOTICES.md`, `docs/architecture.md`, `docs/decisions/L-01…L-05.md`, `docs/screenshots/` (13 екрана от синтетичния стек), `backend/openapi.json`.

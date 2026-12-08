@@ -231,7 +231,7 @@ export function CategoryProfilePage({ kind }: { kind: "sport" | "federation" }) 
         title={mapTitle}
         unit={t.unit.registrations}
         scope={`${t.figure.version}: ${version}`}
-        note={`${t.atlas.boundariesNote} ${t.figure.seatNote}${fixture ? ` ${t.atlas.fixtureGeo}` : ""}`}
+        note={`${fixture ? t.atlas.fixtureGeo : t.atlas.boundariesNote} ${t.figure.seatNote}`}
         anchor="geography"
         testId="profile-map-frame"
         chartLabel={t.common.map}

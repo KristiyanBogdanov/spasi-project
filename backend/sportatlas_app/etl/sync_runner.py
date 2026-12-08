@@ -12,7 +12,7 @@ from ..config import Settings
 from .inventory import load_reviewed, reconcile_reviewed, select_inputs
 from .progress import RunRecorder
 from .publish import current_revision, publish_bundle, set_state
-from .runtime import EtlError, read_json, say, source_config, utc_now, write_json_atomic
+from .runtime import EtlError, check_data_mode, read_json, say, source_config, utc_now, write_json_atomic
 
 
 class AccessDenied(Exception):
@@ -205,6 +205,7 @@ def run_sync_command(
             return 3
         rec = RunRecorder(engine, "sync", mode + ("+dry-run" if dry_run else "") + ("+replay" if replay_quarantine else ""))
         try:
+            check_data_mode(settings)
             transport = transport or make_transport(settings)
             reviewed = reviewed_for(settings, transport)
             if replay_quarantine:

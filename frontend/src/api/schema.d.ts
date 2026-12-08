@@ -4,3108 +4,3108 @@
  */
 
 export interface paths {
-  "/api/v1/capabilities": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What is enabled in this installation (the UI learns it only from here) */
+        get: operations["capabilities_api_v1_capabilities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** What is enabled in this installation (the UI learns it only from here) */
-    get: operations["capabilities_api_v1_capabilities_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/clubs": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/clubs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Registrations of a version with the allowed fields only (conditional; 403 when disabled) */
+        get: operations["clubs_api_v1_clubs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Registrations of a version with the allowed fields only (conditional; 403 when disabled) */
-    get: operations["clubs_api_v1_clubs_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/compare": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 2 to 5 objects of one kind in a stated common context; optional context rows are never summed */
+        get: operations["compare_api_v1_compare_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** 2 to 5 objects of one kind in a stated common context; optional context rows are never summed */
-    get: operations["compare_api_v1_compare_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/dimensions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/dimensions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Districts, municipalities, sport categories and federations with their names in a version */
+        get: operations["dimensions_api_v1_dimensions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Districts, municipalities, sport categories and federations with their names in a version */
-    get: operations["dimensions_api_v1_dimensions_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/events": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Registrations by their stated date, or unique deletion records with a reliable date */
+        get: operations["events_api_v1_events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Registrations by their stated date, or unique deletion records with a reliable date */
-    get: operations["events_api_v1_events_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/export/{report}.csv": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/export/{report}.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * CSV of an aggregate report
+         * @description Reports: compare, events, federation_profile, federations, history, overview_districts, overview_history, overview_sports, region_profile, regions, snapshots, sport_profile, sports, transitions, transitions_consecutive. Each takes the parameters of the matching JSON route (`region_profile`: level, code; `sport_profile` / `federation_profile`: id). The file holds the WHOLE report: data columns first (codes and names apart, raw numbers, `status`), then constant metadata columns: snapshot_label, snapshot_precision, snapshot_b_label, unit, filters, dataset_revision, methodology_version, source, geo_reference. Unknown geography is a separate row with status=unknown. UTF-8 with BOM, CRLF, RFC 4180. There is no export of the catalogue.
+         */
+        get: operations["export_api_v1_export__report__csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /**
-     * CSV of an aggregate report
-     * @description Reports: compare, events, federation_profile, federations, history, overview_districts, overview_history, overview_sports, region_profile, regions, snapshots, sport_profile, sports, transitions, transitions_consecutive. Each takes the parameters of the matching JSON route (`region_profile`: level, code; `sport_profile` / `federation_profile`: id). The file holds the WHOLE report: data columns first (codes and names apart, raw numbers, `status`), then constant metadata columns: snapshot_label, snapshot_precision, snapshot_b_label, unit, filters, dataset_revision, methodology_version, source, geo_reference. Unknown geography is a separate row with status=unknown. UTF-8 with BOM, CRLF, RFC 4180. There is no export of the catalogue.
-     */
-    get: operations["export_api_v1_export__report__csv_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/federations": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/federations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Federations in a version */
+        get: operations["federations_api_v1_federations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Federations in a version */
-    get: operations["federations_api_v1_federations_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/federations/{federation_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/federations/{federation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Profile of a federation (identified by its registry prefix) */
+        get: operations["federation_profile_api_v1_federations__federation_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Profile of a federation (identified by its registry prefix) */
-    get: operations["federation_profile_api_v1_federations__federation_id__get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/geometry/{level}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/geometry/{level}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Boundaries (GeoJSON, WGS84) built from the official NSI files; properties: code and name only */
+        get: operations["geometry_api_v1_geometry__level__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Boundaries (GeoJSON, WGS84) built from the official NSI files; properties: code and name only */
-    get: operations["geometry_api_v1_geometry__level__get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/healthz": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/healthz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The process is alive */
+        get: operations["healthz_api_v1_healthz_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** The process is alive */
-    get: operations["healthz_api_v1_healthz_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/history": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Observed series by version or by year (up to 5 series of one dimension); gaps are explicit */
+        get: operations["history_api_v1_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Observed series by version or by year (up to 5 series of one dimension); gaps are explicit */
-    get: operations["history_api_v1_history_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/metadata": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/metadata": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Publisher, licence, rule versions, reference geography and methodology parameters */
+        get: operations["metadata_api_v1_metadata_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Publisher, licence, rule versions, reference geography and methodology parameters */
-    get: operations["metadata_api_v1_metadata_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/overview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Six national indicators, top categories, top districts and the national series */
+        get: operations["overview_api_v1_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Six national indicators, top categories, top districts and the national series */
-    get: operations["overview_api_v1_overview_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/readyz": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/readyz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The database is reachable and a revision is published */
+        get: operations["readyz_api_v1_readyz_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** The database is reachable and a revision is published */
-    get: operations["readyz_api_v1_readyz_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/regions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/regions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every territory of a level with an indicator; zero and unknown are kept apart */
+        get: operations["regions_api_v1_regions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Every territory of a level with an indicator; zero and unknown are kept apart */
-    get: operations["regions_api_v1_regions_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/regions/{level}/{code}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/regions/{level}/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Profile of one district or municipality within the selected filters */
+        get: operations["region_profile_api_v1_regions__level___code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Profile of one district or municipality within the selected filters */
-    get: operations["region_profile_api_v1_regions__level___code__get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/snapshots": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/snapshots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Available versions, coverage calendar, gaps and excluded resources */
+        get: operations["snapshots_api_v1_snapshots_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Available versions, coverage calendar, gaps and excluded resources */
-    get: operations["snapshots_api_v1_snapshots_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/sports": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/sports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sport categories in a version */
+        get: operations["sports_api_v1_sports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Sport categories in a version */
-    get: operations["sports_api_v1_sports_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/sports/{sport_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/sports/{sport_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Profile of a sport category */
+        get: operations["sport_profile_api_v1_sports__sport_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Profile of a sport category */
-    get: operations["sport_profile_api_v1_sports__sport_id__get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/status": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** State of the data and of the synchronisation */
+        get: operations["status_api_v1_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** State of the data and of the synchronisation */
-    get: operations["status_api_v1_status_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/transitions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/transitions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Observed differences between two versions (end states, on the registration key) */
+        get: operations["transitions_api_v1_transitions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Observed differences between two versions (end states, on the registration key) */
-    get: operations["transitions_api_v1_transitions_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/transitions/consecutive": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/transitions/consecutive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The same counters for every pair of consecutive versions in a range */
+        get: operations["transitions_consecutive_api_v1_transitions_consecutive_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** The same counters for every pair of consecutive versions in a range */
-    get: operations["transitions_consecutive_api_v1_transitions_consecutive_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    /** BootstrapState */
-    BootstrapState: {
-      /** Completed At */
-      completed_at?: string | null;
-      /** Duration S */
-      duration_s?: number | null;
-      /** Error Code */
-      error_code?: string | null;
-      /** Message */
-      message?: string | null;
-      /** Progress */
-      progress?: {
-        [key: string]: unknown;
-      } | null;
-      /** State */
-      state?: string | null;
-      /** Step */
-      step?: string | null;
-      /** Step No */
-      step_no?: number | null;
-      /** Steps Total */
-      steps_total?: number | null;
-      /** Updated At */
-      updated_at?: string | null;
+    schemas: {
+        /** BootstrapState */
+        BootstrapState: {
+            /** Completed At */
+            completed_at?: string | null;
+            /** Duration S */
+            duration_s?: number | null;
+            /** Error Code */
+            error_code?: string | null;
+            /** Message */
+            message?: string | null;
+            /** Progress */
+            progress?: {
+                [key: string]: unknown;
+            } | null;
+            /** State */
+            state?: string | null;
+            /** Step */
+            step?: string | null;
+            /** Step No */
+            step_no?: number | null;
+            /** Steps Total */
+            steps_total?: number | null;
+            /** Updated At */
+            updated_at?: string | null;
+        };
+        /** Breakdown */
+        Breakdown: {
+            /** Id */
+            id: string | null;
+            /** Name */
+            name?: string | null;
+            /** Records */
+            records: number;
+            /** Reliable Date */
+            reliable_date: number;
+        };
+        /** CalendarMonth */
+        CalendarMonth: {
+            /** Has Active */
+            has_active: boolean;
+            /** Has Deleted */
+            has_deleted: boolean;
+            /** Month */
+            month: string;
+        };
+        /** Capabilities */
+        Capabilities: {
+            /** Api Version */
+            api_version: string;
+            bootstrap: components["schemas"]["BootstrapState"];
+            /** Catalog */
+            catalog: boolean;
+            /** Current Revision */
+            current_revision: string | null;
+            /** Current Revision Published At */
+            current_revision_published_at?: string | null;
+            /** Data Mode */
+            data_mode: string | null;
+            /** Latest Snapshot Label */
+            latest_snapshot_label?: string | null;
+            /** Methodology Version */
+            methodology_version: string;
+            /**
+             * Scheduler
+             * @enum {string}
+             */
+            scheduler: "enabled" | "disabled";
+        };
+        /** CategoryListOut */
+        CategoryListOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            /** Data */
+            data: components["schemas"]["CategoryRow"][];
+            /** Dataset Revision */
+            dataset_revision: string;
+            /** Denominator */
+            denominator: number;
+            filters: components["schemas"]["FiltersOut"];
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Total Items */
+            total_items: number;
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** CategoryProfileData */
+        CategoryProfileData: {
+            /** Canonical Name */
+            canonical_name: string;
+            /**
+             * Comparability
+             * @enum {string}
+             */
+            comparability: "stable" | "relabelled" | "scope_changed" | "unreviewed";
+            /** Federations */
+            federations?: components["schemas"]["RankRow"][] | null;
+            /** First Snapshot Label */
+            first_snapshot_label: string | null;
+            /** History */
+            history: components["schemas"]["RegionHistoryPoint"][];
+            /** Id */
+            id: string;
+            kpis: components["schemas"]["ProfileKpis"];
+            label_changed_at: components["schemas"]["SnapshotRef"] | null;
+            /** Last Snapshot Label */
+            last_snapshot_label: string | null;
+            /** Level */
+            level: string;
+            /** Name */
+            name: string;
+            /** Name History */
+            name_history: components["schemas"]["NameHistoryRow"][];
+            /** Note */
+            note: string | null;
+            /** Prefix */
+            prefix?: string | null;
+            /** Prefixes */
+            prefixes?: string[] | null;
+            /** Present In Snapshot */
+            present_in_snapshot: boolean;
+            /** Regions */
+            regions: components["schemas"]["RegionRow"][];
+            /** Regions Without */
+            regions_without: components["schemas"]["RegionRow"][];
+            /** Same Name Federations */
+            same_name_federations?: components["schemas"]["RelatedFederation"][] | null;
+            sport?: components["schemas"]["SportRef"] | null;
+            /** Top Districts */
+            top_districts: components["schemas"]["RankRow"][];
+            /** Top Municipalities */
+            top_municipalities: components["schemas"]["RankRow"][];
+            /** Unknown Geography Records */
+            unknown_geography_records: number;
+        };
+        /** CategoryProfileOut */
+        CategoryProfileOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            data: components["schemas"]["CategoryProfileData"];
+            /** Dataset Revision */
+            dataset_revision: string;
+            filters: components["schemas"]["FiltersOut"];
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** CategoryRow */
+        CategoryRow: {
+            /** Canonical Name */
+            canonical_name: string;
+            /**
+             * Comparability
+             * @enum {string}
+             */
+            comparability: "stable" | "relabelled" | "scope_changed" | "unreviewed";
+            /** Districts */
+            districts: number;
+            /** Entities */
+            entities: number;
+            /** Id */
+            id: string;
+            /** Municipalities */
+            municipalities: number;
+            /** Name */
+            name: string;
+            /** Registrations */
+            registrations: number;
+            /** Same Name Federation Ids */
+            same_name_federation_ids?: string[] | null;
+            /** Share */
+            share: number | null;
+            /** Sport Id */
+            sport_id?: string | null;
+            /** Sport Name */
+            sport_name?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "observed" | "zero" | "zero_with_unknown" | "unknown" | "not_applicable" | "no_observation";
+        };
+        /** ChangeOut */
+        ChangeOut: {
+            /** A */
+            a: number | null;
+            /** B */
+            b: number | null;
+            /** Delta */
+            delta: number | null;
+            /** Delta Pct */
+            delta_pct: number | null;
+            /** Delta Pct Status */
+            delta_pct_status: string;
+        };
+        /** ClubRow */
+        ClubRow: {
+            /** District */
+            district: string | null;
+            /** District Code */
+            district_code: string | null;
+            /** Federation */
+            federation: string | null;
+            /** Federation Id */
+            federation_id: string;
+            /** Municipality */
+            municipality: string | null;
+            /** Municipality Code */
+            municipality_code: string | null;
+            /** Name */
+            name: string | null;
+            /** Name Unavailable */
+            name_unavailable: boolean;
+            /** Name Withheld */
+            name_withheld: boolean;
+            /** Registration Date */
+            registration_date: string | null;
+            /** Settlement */
+            settlement: string | null;
+            /** Settlement Code */
+            settlement_code: string | null;
+            /** Settlement Kind */
+            settlement_kind: string | null;
+            /** Sport */
+            sport: string | null;
+            /** Sport Id */
+            sport_id: string;
+        };
+        /** ClubsOut */
+        ClubsOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            /** Data */
+            data: components["schemas"]["ClubRow"][];
+            /** Dataset Revision */
+            dataset_revision: string;
+            filters: components["schemas"]["FiltersOut"];
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+            /** Pages */
+            pages: number;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Total */
+            total: number;
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** CompareOut */
+        CompareOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            /** Context */
+            context: boolean;
+            /** Data */
+            data: components["schemas"]["CompareRow"][];
+            /** Dataset Revision */
+            dataset_revision: string;
+            /** Denominator */
+            denominator: {
+                [key: string]: number | null;
+            };
+            filters: components["schemas"]["FiltersOut"];
+            /** Ids */
+            ids: string[];
+            /** Kind */
+            kind: string;
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** CompareRow */
+        CompareRow: {
+            /** Changes */
+            changes?: {
+                [key: string]: components["schemas"]["ChangeOut"];
+            } | null;
+            /** Id */
+            id: string | null;
+            /** Kind */
+            kind: string;
+            /** Name */
+            name: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "target" | "context";
+            values: components["schemas"]["CompareValues"];
+            values_b?: components["schemas"]["CompareValues"] | null;
+        };
+        /** CompareValues */
+        CompareValues: {
+            /** Diversity */
+            diversity: number;
+            /** Entities */
+            entities: number;
+            /** Entities Unknown */
+            entities_unknown: number;
+            /** Reach Districts */
+            reach_districts: number;
+            /** Reach Municipalities */
+            reach_municipalities: number;
+            /** Registrations */
+            registrations: number;
+            /** Share */
+            share: number | null;
+        };
+        /** DimensionsData */
+        DimensionsData: {
+            /** Districts */
+            districts: components["schemas"]["DistrictOption"][];
+            /** Federations */
+            federations: components["schemas"]["FederationOption"][];
+            /** Municipalities */
+            municipalities: components["schemas"]["MunicipalityOption"][];
+            /** Sports */
+            sports: components["schemas"]["SportOption"][];
+        };
+        /** DimensionsOut */
+        DimensionsOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            data: components["schemas"]["DimensionsData"];
+            /** Dataset Revision */
+            dataset_revision: string;
+            filters: components["schemas"]["FiltersOut"];
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** DistrictOption */
+        DistrictOption: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+        };
+        /** ErrorBody */
+        ErrorBody: {
+            /** Code */
+            code: string;
+            /** Details */
+            details?: {
+                [key: string]: unknown;
+            } | null;
+            /** Message */
+            message: string;
+        };
+        /** EventPoint */
+        EventPoint: {
+            /** Coverage */
+            coverage: string;
+            /** Flags */
+            flags: string[];
+            /** Of Which In Latest Snapshot */
+            of_which_in_latest_snapshot?: number | null;
+            /** Period */
+            period: string;
+            /** Value */
+            value: number;
+        };
+        /** EventsData */
+        EventsData: {
+            /** By Date Quality */
+            by_date_quality?: components["schemas"]["Breakdown"][] | null;
+            /** By Match Status */
+            by_match_status?: components["schemas"]["Breakdown"][] | null;
+            /** By Reason Category */
+            by_reason_category?: components["schemas"]["Breakdown"][] | null;
+            /** By Sport */
+            by_sport?: components["schemas"]["Breakdown"][] | null;
+            /** First Snapshot Label */
+            first_snapshot_label?: string | null;
+            initial_fill?: components["schemas"]["InitialFill"] | null;
+            /** Latest Snapshot Label */
+            latest_snapshot_label?: string | null;
+            /** Lists */
+            lists?: {
+                [key: string]: unknown;
+            } | null;
+            /** Points */
+            points: components["schemas"]["EventPoint"][];
+            /** Totals */
+            totals: {
+                [key: string]: number;
+            };
+        };
+        /** EventsOut */
+        EventsOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            data: components["schemas"]["EventsData"];
+            /** Dataset Revision */
+            dataset_revision: string;
+            filters: components["schemas"]["FiltersOut"];
+            /**
+             * Granularity
+             * @enum {string}
+             */
+            granularity: "month" | "year";
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "registrations" | "deletions";
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** ExcludedResource */
+        ExcludedResource: {
+            /** Kind */
+            kind: string;
+            /** Reason Code */
+            reason_code: string | null;
+            /** Resource Id */
+            resource_id: string;
+            /** Source Created At */
+            source_created_at: string | null;
+            /** Title */
+            title: string;
+            /** Validation Status */
+            validation_status: string;
+        };
+        /** FederationOption */
+        FederationOption: {
+            /** Canonical Name */
+            canonical_name: string;
+            /**
+             * Comparability
+             * @enum {string}
+             */
+            comparability: "stable" | "relabelled" | "scope_changed" | "unreviewed";
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Present */
+            present: boolean;
+            /** Same Name Federation Ids */
+            same_name_federation_ids: string[];
+            /** Sport Id */
+            sport_id: string;
+        };
+        /** FiltersOut */
+        FiltersOut: {
+            /**
+             * Federations
+             * @default []
+             */
+            federations: string[];
+            /** Level */
+            level?: string | null;
+            /** Region */
+            region?: string | null;
+            /**
+             * Sports
+             * @default []
+             */
+            sports: string[];
+        };
+        /** GapInterval */
+        GapInterval: {
+            /** Days */
+            days: number;
+            /** From Label */
+            from_label: string;
+            /** From Sort Date */
+            from_sort_date: string;
+            /** To Label */
+            to_label: string;
+            /** To Sort Date */
+            to_sort_date: string;
+        };
+        /** HistoryData */
+        HistoryData: {
+            /** Gap Intervals */
+            gap_intervals: components["schemas"]["GapInterval"][];
+            initial_fill: components["schemas"]["InitialFill"];
+            /** Missing Months */
+            missing_months: string[];
+            /** Series */
+            series: components["schemas"]["Series"][];
+        };
+        /** HistoryOut */
+        HistoryOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            data: components["schemas"]["HistoryData"];
+            /** Dataset Revision */
+            dataset_revision: string;
+            /** Dim */
+            dim: string;
+            filters: components["schemas"]["FiltersOut"];
+            /** Granularity */
+            granularity: string;
+            /** Level */
+            level: string | null;
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            /** Range */
+            range: {
+                [key: string]: string | null;
+            };
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** InitialFill */
+        InitialFill: {
+            /** Applies */
+            applies?: boolean | null;
+            /** Interpretation */
+            interpretation: boolean;
+            /** Until Label */
+            until_label: string;
+        };
+        /** Kpis */
+        Kpis: {
+            /** Districts Total */
+            districts_total?: number | null;
+            /** Diversity */
+            diversity: number;
+            /** Entities */
+            entities: number;
+            /** Entities Unknown */
+            entities_unknown: number;
+            /** Federations */
+            federations: number;
+            /** Municipalities Total */
+            municipalities_total?: number | null;
+            /** Municipalities Without */
+            municipalities_without?: number | null;
+            /** Reach Districts */
+            reach_districts: number;
+            /** Reach Municipalities */
+            reach_municipalities: number;
+            /** Registrations */
+            registrations: number;
+            /** Unknown District Records */
+            unknown_district_records: number;
+            /** Unknown Municipality Records */
+            unknown_municipality_records: number;
+            /** Unresolved Records */
+            unresolved_records: number;
+        };
+        /** MetadataOut */
+        MetadataOut: {
+            /** App Version */
+            app_version: string;
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+            /** Dataset Revision */
+            dataset_revision: string;
+            /** Methodology */
+            methodology: {
+                [key: string]: unknown;
+            };
+            /** Operator Contact */
+            operator_contact: string | null;
+            /** Reference */
+            reference: {
+                [key: string]: unknown;
+            };
+            /** Revision */
+            revision: {
+                [key: string]: unknown;
+            };
+            /** Rules */
+            rules: {
+                [key: string]: string;
+            };
+            source: components["schemas"]["Source"];
+            /** Unofficial */
+            unofficial: boolean;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** MunicipalityOption */
+        MunicipalityOption: {
+            /** Code */
+            code: string;
+            /** District Code */
+            district_code: string;
+            /** Name */
+            name: string;
+        };
+        /** NameHistoryRow */
+        NameHistoryRow: {
+            first: components["schemas"]["SnapshotRef"];
+            /** Label */
+            label: string;
+            last: components["schemas"]["SnapshotRef"];
+            /** Versions */
+            versions: number;
+        };
+        /** OverviewData */
+        OverviewData: {
+            history: components["schemas"]["HistoryData"];
+            kpis: components["schemas"]["Kpis"];
+            /** Top Districts */
+            top_districts: components["schemas"]["RankRow"][];
+            /** Top Sports */
+            top_sports: components["schemas"]["RankRow"][];
+        };
+        /** OverviewOut */
+        OverviewOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            data: components["schemas"]["OverviewData"];
+            /** Dataset Revision */
+            dataset_revision: string;
+            filters: components["schemas"]["FiltersOut"];
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** Point */
+        Point: {
+            /** Flags */
+            flags: string[];
+            /** Label */
+            label: string | null;
+            /** Period */
+            period: string;
+            /** Precision */
+            precision: ("day" | "month") | null;
+            /** Sort Date */
+            sort_date: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "observed" | "zero" | "zero_with_unknown" | "unknown" | "not_applicable" | "no_observation";
+            /** Value */
+            value: number | null;
+        };
+        /** ProfileKpis */
+        ProfileKpis: {
+            /** Districts Total */
+            districts_total: number;
+            /** Entities */
+            entities: number;
+            /** Entities Unknown */
+            entities_unknown: number;
+            /** Municipalities Total */
+            municipalities_total: number;
+            /** Reach Districts */
+            reach_districts: number;
+            /** Reach Municipalities */
+            reach_municipalities: number;
+            /** Registrations */
+            registrations: number;
+            /** Share */
+            share: number | null;
+        };
+        /** RankRow */
+        RankRow: {
+            /** Entities */
+            entities: number;
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Registrations */
+            registrations: number;
+            /** Share */
+            share: number | null;
+        };
+        /** RegionChild */
+        RegionChild: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "observed" | "zero" | "zero_with_unknown" | "unknown" | "not_applicable" | "no_observation";
+            /** Value */
+            value: number;
+        };
+        /** RegionHistoryPoint */
+        RegionHistoryPoint: {
+            /** Diversity */
+            diversity: number;
+            /** Entities */
+            entities: number;
+            /** Label */
+            label: string;
+            /**
+             * Precision
+             * @enum {string}
+             */
+            precision: "day" | "month";
+            /** Reach Districts */
+            reach_districts: number;
+            /** Reach Municipalities */
+            reach_municipalities: number;
+            /** Registrations */
+            registrations: number;
+            /** Sort Date */
+            sort_date: string;
+        };
+        /** RegionProfileData */
+        RegionProfileData: {
+            /** Code */
+            code: string;
+            /** History */
+            history: components["schemas"]["RegionHistoryPoint"][];
+            kpis: components["schemas"]["Kpis"];
+            /** Level */
+            level: string;
+            /** Municipalities */
+            municipalities: components["schemas"]["RegionChild"][] | null;
+            /** Name */
+            name: string;
+            parent: components["schemas"]["RegionRef"] | null;
+            /** Top Federations */
+            top_federations: components["schemas"]["RankRow"][];
+            /** Top Sports */
+            top_sports: components["schemas"]["RankRow"][];
+            /** Unknown Geography Records */
+            unknown_geography_records: number;
+        };
+        /** RegionProfileOut */
+        RegionProfileOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            data: components["schemas"]["RegionProfileData"];
+            /** Dataset Revision */
+            dataset_revision: string;
+            filters: components["schemas"]["FiltersOut"];
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** RegionRef */
+        RegionRef: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+        };
+        /** RegionRow */
+        RegionRow: {
+            /** A */
+            a?: number | null;
+            /** B */
+            b?: number | null;
+            /** Code */
+            code: string;
+            /** Delta */
+            delta?: number | null;
+            /** Delta Pct */
+            delta_pct?: number | null;
+            /** Delta Pct Status */
+            delta_pct_status?: string | null;
+            /** Name */
+            name: string;
+            /** Parent Code */
+            parent_code: string | null;
+            /** Share */
+            share: number | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "observed" | "zero" | "zero_with_unknown" | "unknown" | "not_applicable" | "no_observation";
+            /** Status B */
+            status_b?: ("observed" | "zero" | "zero_with_unknown" | "unknown" | "not_applicable" | "no_observation") | null;
+            /** Value */
+            value: number;
+        };
+        /** RegionTotals */
+        RegionTotals: {
+            /** A */
+            a?: number | null;
+            /** B */
+            b?: number | null;
+            /** Delta */
+            delta?: number | null;
+            /** Delta Pct */
+            delta_pct?: number | null;
+            /** Delta Pct Status */
+            delta_pct_status?: string | null;
+            /** Registrations */
+            registrations: number;
+            /** Units */
+            units: number;
+            /** Units With Value */
+            units_with_value: number;
+            /** Units With Value B */
+            units_with_value_b?: number | null;
+            /** Value */
+            value: number;
+        };
+        /** RegionsOut */
+        RegionsOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            /** Data */
+            data: components["schemas"]["RegionRow"][];
+            /** Dataset Revision */
+            dataset_revision: string;
+            /** District */
+            district: string | null;
+            filters: components["schemas"]["FiltersOut"];
+            /** Level */
+            level: string;
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            totals: components["schemas"]["RegionTotals"];
+            /** Unit */
+            unit?: string | null;
+            unknown: components["schemas"]["UnknownBucket"];
+            unknown_b?: components["schemas"]["UnknownBucket"] | null;
+            /** Unknown Geography Records */
+            unknown_geography_records: number;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** RelatedFederation */
+        RelatedFederation: {
+            /** First Snapshot Label */
+            first_snapshot_label?: string | null;
+            /** Id */
+            id: string;
+            /** Last Snapshot Label */
+            last_snapshot_label?: string | null;
+            /** Name */
+            name: string;
+        };
+        /** ResourceProblem */
+        ResourceProblem: {
+            /** Kind */
+            kind?: string | null;
+            /** Reason Code */
+            reason_code?: string | null;
+            /** Resource Id */
+            resource_id: string;
+            /** Validation Status */
+            validation_status?: string | null;
+        };
+        /** RunOut */
+        RunOut: {
+            /** Counts */
+            counts: {
+                [key: string]: unknown;
+            };
+            /** Finished At */
+            finished_at: string | null;
+            /** Kind */
+            kind: string;
+            /** Mode */
+            mode: string;
+            /** Reason Codes */
+            reason_codes: string[];
+            /** Revision Id */
+            revision_id: string | null;
+            /** Run Id */
+            run_id: number;
+            /** Started At */
+            started_at: string | null;
+            /** Status */
+            status: string;
+            /** Steps */
+            steps: components["schemas"]["RunStep"][];
+        };
+        /** RunStep */
+        RunStep: {
+            /** At */
+            at?: string | null;
+            /** Counter */
+            counter?: number | null;
+            /** Message */
+            message?: string | null;
+            /** Started At */
+            started_at?: string | null;
+            /** State */
+            state: string;
+            /** Step */
+            step: string;
+        };
+        /** Series */
+        Series: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Points */
+            points: components["schemas"]["Point"][];
+        };
+        /** SnapshotRef */
+        SnapshotRef: {
+            /** Label */
+            label: string;
+            /**
+             * Precision
+             * @enum {string}
+             */
+            precision: "day" | "month";
+            /** Sort Date */
+            sort_date: string;
+        };
+        /** SnapshotRow */
+        SnapshotRow: {
+            /** Duplicate Of Label */
+            duplicate_of_label: string | null;
+            /** Label */
+            label: string;
+            /** Period End */
+            period_end: string;
+            /** Period Start */
+            period_start: string;
+            /**
+             * Precision
+             * @enum {string}
+             */
+            precision: "day" | "month";
+            /** Published Retrospectively */
+            published_retrospectively: boolean | null;
+            /** Resource Id */
+            resource_id: string;
+            /** Row Count */
+            row_count: number;
+            /** Sort Date */
+            sort_date: string;
+            /** Source Published At */
+            source_published_at: string | null;
+        };
+        /** SnapshotsData */
+        SnapshotsData: {
+            /** Active */
+            active: components["schemas"]["SnapshotRow"][];
+            /** Calendar */
+            calendar: components["schemas"]["CalendarMonth"][];
+            /** Deleted */
+            deleted: components["schemas"]["SnapshotRow"][];
+            /** Excluded Resources */
+            excluded_resources: components["schemas"]["ExcludedResource"][];
+            /** Gap Break Days */
+            gap_break_days: number;
+            /** Gap Intervals */
+            gap_intervals: components["schemas"]["GapInterval"][];
+            /** Missing Months */
+            missing_months: string[];
+            /** Resource Counts */
+            resource_counts: {
+                [key: string]: number;
+            };
+        };
+        /** SnapshotsOut */
+        SnapshotsOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            data: components["schemas"]["SnapshotsData"];
+            /** Dataset Revision */
+            dataset_revision: string;
+            filters: components["schemas"]["FiltersOut"];
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** Source */
+        Source: {
+            /** Dataset Id */
+            dataset_id?: string | null;
+            /** Dataset Name */
+            dataset_name?: string | null;
+            /** Dataset Url */
+            dataset_url?: string | null;
+            /** License */
+            license?: string | null;
+            /** License Url */
+            license_url?: string | null;
+            /** Portal */
+            portal?: string | null;
+            /** Publisher */
+            publisher?: string | null;
+        };
+        /** SportOption */
+        SportOption: {
+            /** Canonical Name */
+            canonical_name: string;
+            /**
+             * Comparability
+             * @enum {string}
+             */
+            comparability: "stable" | "relabelled" | "scope_changed" | "unreviewed";
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Present */
+            present: boolean;
+            /** Unknown */
+            unknown: boolean;
+        };
+        /** SportRef */
+        SportRef: {
+            /**
+             * Comparability
+             * @enum {string}
+             */
+            comparability: "stable" | "relabelled" | "scope_changed" | "unreviewed";
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** StatusOut */
+        StatusOut: {
+            bootstrap: components["schemas"]["BootstrapState"];
+            /**
+             * Catalog
+             * @enum {string}
+             */
+            catalog: "enabled" | "disabled";
+            /** Current Revision */
+            current_revision: string | null;
+            /** Data Mode */
+            data_mode: string | null;
+            /** Degraded */
+            degraded: boolean;
+            /** Last Checked At */
+            last_checked_at: string | null;
+            /** Last Successful Publish At */
+            last_successful_publish_at: string | null;
+            /** Latest Snapshot Label */
+            latest_snapshot_label: string | null;
+            /** Missing Resources */
+            missing_resources: components["schemas"]["ResourceProblem"][];
+            /** Problem Resources */
+            problem_resources: components["schemas"]["ResourceProblem"][];
+            /** Resource Counts */
+            resource_counts: {
+                [key: string]: number;
+            };
+            /** Runs */
+            runs: components["schemas"]["RunOut"][];
+            /**
+             * Scheduler
+             * @enum {string}
+             */
+            scheduler: "enabled" | "disabled";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "degraded" | "error" | "disabled" | "bootstrapping";
+            /** Warnings */
+            warnings: {
+                [key: string]: unknown;
+            }[];
+        };
+        /** TransitionData */
+        TransitionData: {
+            a: components["schemas"]["SnapshotRef"];
+            /** Appeared */
+            appeared: number;
+            b: components["schemas"]["SnapshotRef"];
+            /** Balance Ok */
+            balance_ok: boolean;
+            /** Changed */
+            changed: number;
+            /** Changed By Field */
+            changed_by_field: {
+                [key: string]: number;
+            };
+            /** Days Between */
+            days_between: number;
+            /** Disappeared */
+            disappeared: number;
+            /** Gap */
+            gap: boolean;
+            /** Identical Files */
+            identical_files: boolean;
+            /** Moved In */
+            moved_in: number;
+            /** Moved Out */
+            moved_out: number;
+            /** N A */
+            n_a: number;
+            /** N B */
+            n_b: number;
+            /** Net Change */
+            net_change: number;
+            /** Unchanged */
+            unchanged: number;
+            /** Unresolved A */
+            unresolved_a: number;
+            /** Unresolved B */
+            unresolved_b: number;
+        };
+        /** TransitionOut */
+        TransitionOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            data: components["schemas"]["TransitionData"];
+            /** Dataset Revision */
+            dataset_revision: string;
+            filters: components["schemas"]["FiltersOut"];
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** TransitionsConsecutiveOut */
+        TransitionsConsecutiveOut: {
+            a?: components["schemas"]["SnapshotRef"] | null;
+            b?: components["schemas"]["SnapshotRef"] | null;
+            /** Data */
+            data: components["schemas"]["TransitionData"][];
+            /** Dataset Revision */
+            dataset_revision: string;
+            filters: components["schemas"]["FiltersOut"];
+            /** Methodology Version */
+            methodology_version: string;
+            /** Metric */
+            metric?: string | null;
+            /** Range */
+            range: {
+                [key: string]: string | null;
+            };
+            snapshot?: components["schemas"]["SnapshotRef"] | null;
+            source: components["schemas"]["Source"];
+            /** Unit */
+            unit?: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["Warning"][];
+        };
+        /** UnknownBucket */
+        UnknownBucket: {
+            /** Records */
+            records: number;
+            /**
+             * Status
+             * @constant
+             */
+            status: "unknown";
+            /** Value */
+            value: number;
+        };
+        /** Warning */
+        Warning: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
+        };
     };
-    /** Breakdown */
-    Breakdown: {
-      /** Id */
-      id: string | null;
-      /** Name */
-      name?: string | null;
-      /** Records */
-      records: number;
-      /** Reliable Date */
-      reliable_date: number;
-    };
-    /** CalendarMonth */
-    CalendarMonth: {
-      /** Has Active */
-      has_active: boolean;
-      /** Has Deleted */
-      has_deleted: boolean;
-      /** Month */
-      month: string;
-    };
-    /** Capabilities */
-    Capabilities: {
-      /** Api Version */
-      api_version: string;
-      bootstrap: components["schemas"]["BootstrapState"];
-      /** Catalog */
-      catalog: boolean;
-      /** Current Revision */
-      current_revision: string | null;
-      /** Current Revision Published At */
-      current_revision_published_at?: string | null;
-      /** Data Mode */
-      data_mode: string | null;
-      /** Latest Snapshot Label */
-      latest_snapshot_label?: string | null;
-      /** Methodology Version */
-      methodology_version: string;
-      /**
-       * Scheduler
-       * @enum {string}
-       */
-      scheduler: "enabled" | "disabled";
-    };
-    /** CategoryListOut */
-    CategoryListOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      /** Data */
-      data: components["schemas"]["CategoryRow"][];
-      /** Dataset Revision */
-      dataset_revision: string;
-      /** Denominator */
-      denominator: number;
-      filters: components["schemas"]["FiltersOut"];
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Total Items */
-      total_items: number;
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** CategoryProfileData */
-    CategoryProfileData: {
-      /** Canonical Name */
-      canonical_name: string;
-      /**
-       * Comparability
-       * @enum {string}
-       */
-      comparability: "stable" | "relabelled" | "scope_changed" | "unreviewed";
-      /** Federations */
-      federations?: components["schemas"]["RankRow"][] | null;
-      /** First Snapshot Label */
-      first_snapshot_label: string | null;
-      /** History */
-      history: components["schemas"]["RegionHistoryPoint"][];
-      /** Id */
-      id: string;
-      kpis: components["schemas"]["ProfileKpis"];
-      label_changed_at: components["schemas"]["SnapshotRef"] | null;
-      /** Last Snapshot Label */
-      last_snapshot_label: string | null;
-      /** Level */
-      level: string;
-      /** Name */
-      name: string;
-      /** Name History */
-      name_history: components["schemas"]["NameHistoryRow"][];
-      /** Note */
-      note: string | null;
-      /** Prefix */
-      prefix?: string | null;
-      /** Prefixes */
-      prefixes?: string[] | null;
-      /** Present In Snapshot */
-      present_in_snapshot: boolean;
-      /** Regions */
-      regions: components["schemas"]["RegionRow"][];
-      /** Regions Without */
-      regions_without: components["schemas"]["RegionRow"][];
-      /** Same Name Federations */
-      same_name_federations?: components["schemas"]["RelatedFederation"][] | null;
-      sport?: components["schemas"]["SportRef"] | null;
-      /** Top Districts */
-      top_districts: components["schemas"]["RankRow"][];
-      /** Top Municipalities */
-      top_municipalities: components["schemas"]["RankRow"][];
-      /** Unknown Geography Records */
-      unknown_geography_records: number;
-    };
-    /** CategoryProfileOut */
-    CategoryProfileOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      data: components["schemas"]["CategoryProfileData"];
-      /** Dataset Revision */
-      dataset_revision: string;
-      filters: components["schemas"]["FiltersOut"];
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** CategoryRow */
-    CategoryRow: {
-      /** Canonical Name */
-      canonical_name: string;
-      /**
-       * Comparability
-       * @enum {string}
-       */
-      comparability: "stable" | "relabelled" | "scope_changed" | "unreviewed";
-      /** Districts */
-      districts: number;
-      /** Entities */
-      entities: number;
-      /** Id */
-      id: string;
-      /** Municipalities */
-      municipalities: number;
-      /** Name */
-      name: string;
-      /** Registrations */
-      registrations: number;
-      /** Same Name Federation Ids */
-      same_name_federation_ids?: string[] | null;
-      /** Share */
-      share: number | null;
-      /** Sport Id */
-      sport_id?: string | null;
-      /** Sport Name */
-      sport_name?: string | null;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "observed" | "zero" | "zero_with_unknown" | "unknown" | "not_applicable" | "no_observation";
-    };
-    /** ChangeOut */
-    ChangeOut: {
-      /** A */
-      a: number | null;
-      /** B */
-      b: number | null;
-      /** Delta */
-      delta: number | null;
-      /** Delta Pct */
-      delta_pct: number | null;
-      /** Delta Pct Status */
-      delta_pct_status: string;
-    };
-    /** ClubRow */
-    ClubRow: {
-      /** District */
-      district: string | null;
-      /** District Code */
-      district_code: string | null;
-      /** Federation */
-      federation: string | null;
-      /** Federation Id */
-      federation_id: string;
-      /** Municipality */
-      municipality: string | null;
-      /** Municipality Code */
-      municipality_code: string | null;
-      /** Name */
-      name: string | null;
-      /** Name Unavailable */
-      name_unavailable: boolean;
-      /** Name Withheld */
-      name_withheld: boolean;
-      /** Registration Date */
-      registration_date: string | null;
-      /** Settlement */
-      settlement: string | null;
-      /** Settlement Code */
-      settlement_code: string | null;
-      /** Settlement Kind */
-      settlement_kind: string | null;
-      /** Sport */
-      sport: string | null;
-      /** Sport Id */
-      sport_id: string;
-    };
-    /** ClubsOut */
-    ClubsOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      /** Data */
-      data: components["schemas"]["ClubRow"][];
-      /** Dataset Revision */
-      dataset_revision: string;
-      filters: components["schemas"]["FiltersOut"];
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      /** Page */
-      page: number;
-      /** Page Size */
-      page_size: number;
-      /** Pages */
-      pages: number;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Total */
-      total: number;
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** CompareOut */
-    CompareOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      /** Context */
-      context: boolean;
-      /** Data */
-      data: components["schemas"]["CompareRow"][];
-      /** Dataset Revision */
-      dataset_revision: string;
-      /** Denominator */
-      denominator: {
-        [key: string]: number | null;
-      };
-      filters: components["schemas"]["FiltersOut"];
-      /** Ids */
-      ids: string[];
-      /** Kind */
-      kind: string;
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** CompareRow */
-    CompareRow: {
-      /** Changes */
-      changes?: {
-        [key: string]: components["schemas"]["ChangeOut"];
-      } | null;
-      /** Id */
-      id: string | null;
-      /** Kind */
-      kind: string;
-      /** Name */
-      name: string;
-      /**
-       * Role
-       * @enum {string}
-       */
-      role: "target" | "context";
-      values: components["schemas"]["CompareValues"];
-      values_b?: components["schemas"]["CompareValues"] | null;
-    };
-    /** CompareValues */
-    CompareValues: {
-      /** Diversity */
-      diversity: number;
-      /** Entities */
-      entities: number;
-      /** Entities Unknown */
-      entities_unknown: number;
-      /** Reach Districts */
-      reach_districts: number;
-      /** Reach Municipalities */
-      reach_municipalities: number;
-      /** Registrations */
-      registrations: number;
-      /** Share */
-      share: number | null;
-    };
-    /** DimensionsData */
-    DimensionsData: {
-      /** Districts */
-      districts: components["schemas"]["DistrictOption"][];
-      /** Federations */
-      federations: components["schemas"]["FederationOption"][];
-      /** Municipalities */
-      municipalities: components["schemas"]["MunicipalityOption"][];
-      /** Sports */
-      sports: components["schemas"]["SportOption"][];
-    };
-    /** DimensionsOut */
-    DimensionsOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      data: components["schemas"]["DimensionsData"];
-      /** Dataset Revision */
-      dataset_revision: string;
-      filters: components["schemas"]["FiltersOut"];
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** DistrictOption */
-    DistrictOption: {
-      /** Code */
-      code: string;
-      /** Name */
-      name: string;
-    };
-    /** ErrorBody */
-    ErrorBody: {
-      /** Code */
-      code: string;
-      /** Details */
-      details?: {
-        [key: string]: unknown;
-      } | null;
-      /** Message */
-      message: string;
-    };
-    /** EventPoint */
-    EventPoint: {
-      /** Coverage */
-      coverage: string;
-      /** Flags */
-      flags: string[];
-      /** Of Which In Latest Snapshot */
-      of_which_in_latest_snapshot?: number | null;
-      /** Period */
-      period: string;
-      /** Value */
-      value: number;
-    };
-    /** EventsData */
-    EventsData: {
-      /** By Date Quality */
-      by_date_quality?: components["schemas"]["Breakdown"][] | null;
-      /** By Match Status */
-      by_match_status?: components["schemas"]["Breakdown"][] | null;
-      /** By Reason Category */
-      by_reason_category?: components["schemas"]["Breakdown"][] | null;
-      /** By Sport */
-      by_sport?: components["schemas"]["Breakdown"][] | null;
-      /** First Snapshot Label */
-      first_snapshot_label?: string | null;
-      initial_fill?: components["schemas"]["InitialFill"] | null;
-      /** Latest Snapshot Label */
-      latest_snapshot_label?: string | null;
-      /** Lists */
-      lists?: {
-        [key: string]: unknown;
-      } | null;
-      /** Points */
-      points: components["schemas"]["EventPoint"][];
-      /** Totals */
-      totals: {
-        [key: string]: number;
-      };
-    };
-    /** EventsOut */
-    EventsOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      data: components["schemas"]["EventsData"];
-      /** Dataset Revision */
-      dataset_revision: string;
-      filters: components["schemas"]["FiltersOut"];
-      /**
-       * Granularity
-       * @enum {string}
-       */
-      granularity: "month" | "year";
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /**
-       * Type
-       * @enum {string}
-       */
-      type: "registrations" | "deletions";
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** ExcludedResource */
-    ExcludedResource: {
-      /** Kind */
-      kind: string;
-      /** Reason Code */
-      reason_code: string | null;
-      /** Resource Id */
-      resource_id: string;
-      /** Source Created At */
-      source_created_at: string | null;
-      /** Title */
-      title: string;
-      /** Validation Status */
-      validation_status: string;
-    };
-    /** FederationOption */
-    FederationOption: {
-      /** Canonical Name */
-      canonical_name: string;
-      /**
-       * Comparability
-       * @enum {string}
-       */
-      comparability: "stable" | "relabelled" | "scope_changed" | "unreviewed";
-      /** Id */
-      id: string;
-      /** Name */
-      name: string;
-      /** Present */
-      present: boolean;
-      /** Same Name Federation Ids */
-      same_name_federation_ids: string[];
-      /** Sport Id */
-      sport_id: string;
-    };
-    /** FiltersOut */
-    FiltersOut: {
-      /**
-       * Federations
-       * @default []
-       */
-      federations: string[];
-      /** Level */
-      level?: string | null;
-      /** Region */
-      region?: string | null;
-      /**
-       * Sports
-       * @default []
-       */
-      sports: string[];
-    };
-    /** GapInterval */
-    GapInterval: {
-      /** Days */
-      days: number;
-      /** From Label */
-      from_label: string;
-      /** From Sort Date */
-      from_sort_date: string;
-      /** To Label */
-      to_label: string;
-      /** To Sort Date */
-      to_sort_date: string;
-    };
-    /** HistoryData */
-    HistoryData: {
-      /** Gap Intervals */
-      gap_intervals: components["schemas"]["GapInterval"][];
-      initial_fill: components["schemas"]["InitialFill"];
-      /** Missing Months */
-      missing_months: string[];
-      /** Series */
-      series: components["schemas"]["Series"][];
-    };
-    /** HistoryOut */
-    HistoryOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      data: components["schemas"]["HistoryData"];
-      /** Dataset Revision */
-      dataset_revision: string;
-      /** Dim */
-      dim: string;
-      filters: components["schemas"]["FiltersOut"];
-      /** Granularity */
-      granularity: string;
-      /** Level */
-      level: string | null;
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      /** Range */
-      range: {
-        [key: string]: string | null;
-      };
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** InitialFill */
-    InitialFill: {
-      /** Applies */
-      applies?: boolean | null;
-      /** Interpretation */
-      interpretation: boolean;
-      /** Until Label */
-      until_label: string;
-    };
-    /** Kpis */
-    Kpis: {
-      /** Districts Total */
-      districts_total?: number | null;
-      /** Diversity */
-      diversity: number;
-      /** Entities */
-      entities: number;
-      /** Entities Unknown */
-      entities_unknown: number;
-      /** Federations */
-      federations: number;
-      /** Municipalities Total */
-      municipalities_total?: number | null;
-      /** Municipalities Without */
-      municipalities_without?: number | null;
-      /** Reach Districts */
-      reach_districts: number;
-      /** Reach Municipalities */
-      reach_municipalities: number;
-      /** Registrations */
-      registrations: number;
-      /** Unknown District Records */
-      unknown_district_records: number;
-      /** Unknown Municipality Records */
-      unknown_municipality_records: number;
-      /** Unresolved Records */
-      unresolved_records: number;
-    };
-    /** MetadataOut */
-    MetadataOut: {
-      /** App Version */
-      app_version: string;
-      /** Counts */
-      counts: {
-        [key: string]: number;
-      };
-      /** Dataset Revision */
-      dataset_revision: string;
-      /** Methodology */
-      methodology: {
-        [key: string]: unknown;
-      };
-      /** Operator Contact */
-      operator_contact: string | null;
-      /** Reference */
-      reference: {
-        [key: string]: unknown;
-      };
-      /** Revision */
-      revision: {
-        [key: string]: unknown;
-      };
-      /** Rules */
-      rules: {
-        [key: string]: string;
-      };
-      source: components["schemas"]["Source"];
-      /** Unofficial */
-      unofficial: boolean;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** MunicipalityOption */
-    MunicipalityOption: {
-      /** Code */
-      code: string;
-      /** District Code */
-      district_code: string;
-      /** Name */
-      name: string;
-    };
-    /** NameHistoryRow */
-    NameHistoryRow: {
-      first: components["schemas"]["SnapshotRef"];
-      /** Label */
-      label: string;
-      last: components["schemas"]["SnapshotRef"];
-      /** Versions */
-      versions: number;
-    };
-    /** OverviewData */
-    OverviewData: {
-      history: components["schemas"]["HistoryData"];
-      kpis: components["schemas"]["Kpis"];
-      /** Top Districts */
-      top_districts: components["schemas"]["RankRow"][];
-      /** Top Sports */
-      top_sports: components["schemas"]["RankRow"][];
-    };
-    /** OverviewOut */
-    OverviewOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      data: components["schemas"]["OverviewData"];
-      /** Dataset Revision */
-      dataset_revision: string;
-      filters: components["schemas"]["FiltersOut"];
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** Point */
-    Point: {
-      /** Flags */
-      flags: string[];
-      /** Label */
-      label: string | null;
-      /** Period */
-      period: string;
-      /** Precision */
-      precision: ("day" | "month") | null;
-      /** Sort Date */
-      sort_date: string | null;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "observed" | "zero" | "zero_with_unknown" | "unknown" | "not_applicable" | "no_observation";
-      /** Value */
-      value: number | null;
-    };
-    /** ProfileKpis */
-    ProfileKpis: {
-      /** Districts Total */
-      districts_total: number;
-      /** Entities */
-      entities: number;
-      /** Entities Unknown */
-      entities_unknown: number;
-      /** Municipalities Total */
-      municipalities_total: number;
-      /** Reach Districts */
-      reach_districts: number;
-      /** Reach Municipalities */
-      reach_municipalities: number;
-      /** Registrations */
-      registrations: number;
-      /** Share */
-      share: number | null;
-    };
-    /** RankRow */
-    RankRow: {
-      /** Entities */
-      entities: number;
-      /** Id */
-      id: string;
-      /** Name */
-      name: string;
-      /** Registrations */
-      registrations: number;
-      /** Share */
-      share: number | null;
-    };
-    /** RegionChild */
-    RegionChild: {
-      /** Code */
-      code: string;
-      /** Name */
-      name: string;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "observed" | "zero" | "zero_with_unknown" | "unknown" | "not_applicable" | "no_observation";
-      /** Value */
-      value: number;
-    };
-    /** RegionHistoryPoint */
-    RegionHistoryPoint: {
-      /** Diversity */
-      diversity: number;
-      /** Entities */
-      entities: number;
-      /** Label */
-      label: string;
-      /**
-       * Precision
-       * @enum {string}
-       */
-      precision: "day" | "month";
-      /** Reach Districts */
-      reach_districts: number;
-      /** Reach Municipalities */
-      reach_municipalities: number;
-      /** Registrations */
-      registrations: number;
-      /** Sort Date */
-      sort_date: string;
-    };
-    /** RegionProfileData */
-    RegionProfileData: {
-      /** Code */
-      code: string;
-      /** History */
-      history: components["schemas"]["RegionHistoryPoint"][];
-      kpis: components["schemas"]["Kpis"];
-      /** Level */
-      level: string;
-      /** Municipalities */
-      municipalities: components["schemas"]["RegionChild"][] | null;
-      /** Name */
-      name: string;
-      parent: components["schemas"]["RegionRef"] | null;
-      /** Top Federations */
-      top_federations: components["schemas"]["RankRow"][];
-      /** Top Sports */
-      top_sports: components["schemas"]["RankRow"][];
-      /** Unknown Geography Records */
-      unknown_geography_records: number;
-    };
-    /** RegionProfileOut */
-    RegionProfileOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      data: components["schemas"]["RegionProfileData"];
-      /** Dataset Revision */
-      dataset_revision: string;
-      filters: components["schemas"]["FiltersOut"];
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** RegionRef */
-    RegionRef: {
-      /** Code */
-      code: string;
-      /** Name */
-      name: string;
-    };
-    /** RegionRow */
-    RegionRow: {
-      /** A */
-      a?: number | null;
-      /** B */
-      b?: number | null;
-      /** Code */
-      code: string;
-      /** Delta */
-      delta?: number | null;
-      /** Delta Pct */
-      delta_pct?: number | null;
-      /** Delta Pct Status */
-      delta_pct_status?: string | null;
-      /** Name */
-      name: string;
-      /** Parent Code */
-      parent_code: string | null;
-      /** Share */
-      share: number | null;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "observed" | "zero" | "zero_with_unknown" | "unknown" | "not_applicable" | "no_observation";
-      /** Status B */
-      status_b?: ("observed" | "zero" | "zero_with_unknown" | "unknown" | "not_applicable" | "no_observation") | null;
-      /** Value */
-      value: number;
-    };
-    /** RegionTotals */
-    RegionTotals: {
-      /** A */
-      a?: number | null;
-      /** B */
-      b?: number | null;
-      /** Delta */
-      delta?: number | null;
-      /** Delta Pct */
-      delta_pct?: number | null;
-      /** Delta Pct Status */
-      delta_pct_status?: string | null;
-      /** Registrations */
-      registrations: number;
-      /** Units */
-      units: number;
-      /** Units With Value */
-      units_with_value: number;
-      /** Units With Value B */
-      units_with_value_b?: number | null;
-      /** Value */
-      value: number;
-    };
-    /** RegionsOut */
-    RegionsOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      /** Data */
-      data: components["schemas"]["RegionRow"][];
-      /** Dataset Revision */
-      dataset_revision: string;
-      /** District */
-      district: string | null;
-      filters: components["schemas"]["FiltersOut"];
-      /** Level */
-      level: string;
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      totals: components["schemas"]["RegionTotals"];
-      /** Unit */
-      unit?: string | null;
-      unknown: components["schemas"]["UnknownBucket"];
-      unknown_b?: components["schemas"]["UnknownBucket"] | null;
-      /** Unknown Geography Records */
-      unknown_geography_records: number;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** RelatedFederation */
-    RelatedFederation: {
-      /** First Snapshot Label */
-      first_snapshot_label?: string | null;
-      /** Id */
-      id: string;
-      /** Last Snapshot Label */
-      last_snapshot_label?: string | null;
-      /** Name */
-      name: string;
-    };
-    /** ResourceProblem */
-    ResourceProblem: {
-      /** Kind */
-      kind?: string | null;
-      /** Reason Code */
-      reason_code?: string | null;
-      /** Resource Id */
-      resource_id: string;
-      /** Validation Status */
-      validation_status?: string | null;
-    };
-    /** RunOut */
-    RunOut: {
-      /** Counts */
-      counts: {
-        [key: string]: unknown;
-      };
-      /** Finished At */
-      finished_at: string | null;
-      /** Kind */
-      kind: string;
-      /** Mode */
-      mode: string;
-      /** Reason Codes */
-      reason_codes: string[];
-      /** Revision Id */
-      revision_id: string | null;
-      /** Run Id */
-      run_id: number;
-      /** Started At */
-      started_at: string | null;
-      /** Status */
-      status: string;
-      /** Steps */
-      steps: components["schemas"]["RunStep"][];
-    };
-    /** RunStep */
-    RunStep: {
-      /** At */
-      at?: string | null;
-      /** Counter */
-      counter?: number | null;
-      /** Message */
-      message?: string | null;
-      /** Started At */
-      started_at?: string | null;
-      /** State */
-      state: string;
-      /** Step */
-      step: string;
-    };
-    /** Series */
-    Series: {
-      /** Id */
-      id: string;
-      /** Name */
-      name: string;
-      /** Points */
-      points: components["schemas"]["Point"][];
-    };
-    /** SnapshotRef */
-    SnapshotRef: {
-      /** Label */
-      label: string;
-      /**
-       * Precision
-       * @enum {string}
-       */
-      precision: "day" | "month";
-      /** Sort Date */
-      sort_date: string;
-    };
-    /** SnapshotRow */
-    SnapshotRow: {
-      /** Duplicate Of Label */
-      duplicate_of_label: string | null;
-      /** Label */
-      label: string;
-      /** Period End */
-      period_end: string;
-      /** Period Start */
-      period_start: string;
-      /**
-       * Precision
-       * @enum {string}
-       */
-      precision: "day" | "month";
-      /** Published Retrospectively */
-      published_retrospectively: boolean | null;
-      /** Resource Id */
-      resource_id: string;
-      /** Row Count */
-      row_count: number;
-      /** Sort Date */
-      sort_date: string;
-      /** Source Published At */
-      source_published_at: string | null;
-    };
-    /** SnapshotsData */
-    SnapshotsData: {
-      /** Active */
-      active: components["schemas"]["SnapshotRow"][];
-      /** Calendar */
-      calendar: components["schemas"]["CalendarMonth"][];
-      /** Deleted */
-      deleted: components["schemas"]["SnapshotRow"][];
-      /** Excluded Resources */
-      excluded_resources: components["schemas"]["ExcludedResource"][];
-      /** Gap Break Days */
-      gap_break_days: number;
-      /** Gap Intervals */
-      gap_intervals: components["schemas"]["GapInterval"][];
-      /** Missing Months */
-      missing_months: string[];
-      /** Resource Counts */
-      resource_counts: {
-        [key: string]: number;
-      };
-    };
-    /** SnapshotsOut */
-    SnapshotsOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      data: components["schemas"]["SnapshotsData"];
-      /** Dataset Revision */
-      dataset_revision: string;
-      filters: components["schemas"]["FiltersOut"];
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** Source */
-    Source: {
-      /** Dataset Id */
-      dataset_id?: string | null;
-      /** Dataset Name */
-      dataset_name?: string | null;
-      /** Dataset Url */
-      dataset_url?: string | null;
-      /** License */
-      license?: string | null;
-      /** License Url */
-      license_url?: string | null;
-      /** Portal */
-      portal?: string | null;
-      /** Publisher */
-      publisher?: string | null;
-    };
-    /** SportOption */
-    SportOption: {
-      /** Canonical Name */
-      canonical_name: string;
-      /**
-       * Comparability
-       * @enum {string}
-       */
-      comparability: "stable" | "relabelled" | "scope_changed" | "unreviewed";
-      /** Id */
-      id: string;
-      /** Name */
-      name: string;
-      /** Present */
-      present: boolean;
-      /** Unknown */
-      unknown: boolean;
-    };
-    /** SportRef */
-    SportRef: {
-      /**
-       * Comparability
-       * @enum {string}
-       */
-      comparability: "stable" | "relabelled" | "scope_changed" | "unreviewed";
-      /** Id */
-      id: string;
-      /** Name */
-      name: string;
-    };
-    /** StatusOut */
-    StatusOut: {
-      bootstrap: components["schemas"]["BootstrapState"];
-      /**
-       * Catalog
-       * @enum {string}
-       */
-      catalog: "enabled" | "disabled";
-      /** Current Revision */
-      current_revision: string | null;
-      /** Data Mode */
-      data_mode: string | null;
-      /** Degraded */
-      degraded: boolean;
-      /** Last Checked At */
-      last_checked_at: string | null;
-      /** Last Successful Publish At */
-      last_successful_publish_at: string | null;
-      /** Latest Snapshot Label */
-      latest_snapshot_label: string | null;
-      /** Missing Resources */
-      missing_resources: components["schemas"]["ResourceProblem"][];
-      /** Problem Resources */
-      problem_resources: components["schemas"]["ResourceProblem"][];
-      /** Resource Counts */
-      resource_counts: {
-        [key: string]: number;
-      };
-      /** Runs */
-      runs: components["schemas"]["RunOut"][];
-      /**
-       * Scheduler
-       * @enum {string}
-       */
-      scheduler: "enabled" | "disabled";
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "ok" | "degraded" | "error" | "disabled" | "bootstrapping";
-      /** Warnings */
-      warnings: {
-        [key: string]: unknown;
-      }[];
-    };
-    /** TransitionData */
-    TransitionData: {
-      a: components["schemas"]["SnapshotRef"];
-      /** Appeared */
-      appeared: number;
-      b: components["schemas"]["SnapshotRef"];
-      /** Balance Ok */
-      balance_ok: boolean;
-      /** Changed */
-      changed: number;
-      /** Changed By Field */
-      changed_by_field: {
-        [key: string]: number;
-      };
-      /** Days Between */
-      days_between: number;
-      /** Disappeared */
-      disappeared: number;
-      /** Gap */
-      gap: boolean;
-      /** Identical Files */
-      identical_files: boolean;
-      /** Moved In */
-      moved_in: number;
-      /** Moved Out */
-      moved_out: number;
-      /** N A */
-      n_a: number;
-      /** N B */
-      n_b: number;
-      /** Net Change */
-      net_change: number;
-      /** Unchanged */
-      unchanged: number;
-      /** Unresolved A */
-      unresolved_a: number;
-      /** Unresolved B */
-      unresolved_b: number;
-    };
-    /** TransitionOut */
-    TransitionOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      data: components["schemas"]["TransitionData"];
-      /** Dataset Revision */
-      dataset_revision: string;
-      filters: components["schemas"]["FiltersOut"];
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** TransitionsConsecutiveOut */
-    TransitionsConsecutiveOut: {
-      a?: components["schemas"]["SnapshotRef"] | null;
-      b?: components["schemas"]["SnapshotRef"] | null;
-      /** Data */
-      data: components["schemas"]["TransitionData"][];
-      /** Dataset Revision */
-      dataset_revision: string;
-      filters: components["schemas"]["FiltersOut"];
-      /** Methodology Version */
-      methodology_version: string;
-      /** Metric */
-      metric?: string | null;
-      /** Range */
-      range: {
-        [key: string]: string | null;
-      };
-      snapshot?: components["schemas"]["SnapshotRef"] | null;
-      source: components["schemas"]["Source"];
-      /** Unit */
-      unit?: string | null;
-      /** Warnings */
-      warnings: components["schemas"]["Warning"][];
-    };
-    /** UnknownBucket */
-    UnknownBucket: {
-      /** Records */
-      records: number;
-      /**
-       * Status
-       * @constant
-       */
-      status: "unknown";
-      /** Value */
-      value: number;
-    };
-    /** Warning */
-    Warning: {
-      /** Code */
-      code: string;
-      /** Message */
-      message: string;
-    };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  capabilities_api_v1_capabilities_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    capabilities_api_v1_capabilities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Capabilities"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    clubs_api_v1_clubs_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description Label of a main-register version; omitted = the newest */
+                snapshot?: string | null;
+                /** @description Organisation name, 2 to 80 characters */
+                q?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                sport?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                federation?: string | null;
+                district?: string | null;
+                municipality?: string | null;
+                settlement?: string | null;
+                /** @description name, registration_date, municipality or sport; prefix - for descending */
+                sort?: string | null;
+                page?: string | null;
+                /** @description 25 by default, at most 100 */
+                page_size?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["Capabilities"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClubsOut"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
         };
-      };
     };
-  };
-  clubs_api_v1_clubs_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description Label of a main-register version; omitted = the newest */
-        snapshot?: string | null;
-        /** @description Organisation name, 2 to 80 characters */
-        q?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        sport?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        federation?: string | null;
-        district?: string | null;
-        municipality?: string | null;
-        settlement?: string | null;
-        /** @description name, registration_date, municipality or sport; prefix - for descending */
-        sort?: string | null;
-        page?: string | null;
-        /** @description 25 by default, at most 100 */
-        page_size?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
+    compare_api_v1_compare_get: {
+        parameters: {
+            query: {
+                /** @description district, municipality, sport or federation */
+                kind: string;
+                /** @description 2 to 5 identifiers separated by commas */
+                ids: string;
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description registrations, entities, diversity, reach_municipalities, reach_districts */
+                metric?: string | null;
+                /** @description Label of a main-register version; omitted = the newest */
+                snapshot?: string | null;
+                /** @description Earlier version (with b) */
+                a?: string | null;
+                /** @description Later version (with a) */
+                b?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                sport?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                federation?: string | null;
+                /** @description district or municipality */
+                level?: string | null;
+                /** @description District or municipality code (with `level`) */
+                region?: string | null;
+                /** @description true adds separately marked context rows */
+                context?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompareOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    dimensions_api_v1_dimensions_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description Label of a main-register version; omitted = the newest */
+                snapshot?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["ClubsOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DimensionsOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
         };
-      };
-      /** @description Forbidden */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
     };
-  };
-  compare_api_v1_compare_get: {
-    parameters: {
-      query: {
-        /** @description district, municipality, sport or federation */
-        kind: string;
-        /** @description 2 to 5 identifiers separated by commas */
-        ids: string;
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description registrations, entities, diversity, reach_municipalities, reach_districts */
-        metric?: string | null;
-        /** @description Label of a main-register version; omitted = the newest */
-        snapshot?: string | null;
-        /** @description Earlier version (with b) */
-        a?: string | null;
-        /** @description Later version (with a) */
-        b?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        sport?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        federation?: string | null;
-        /** @description district or municipality */
-        level?: string | null;
-        /** @description District or municipality code (with `level`) */
-        region?: string | null;
-        /** @description true adds separately marked context rows */
-        context?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
+    events_api_v1_events_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description registrations (default) or deletions */
+                type?: string | null;
+                /** @description year (default) or month */
+                granularity?: string | null;
+                /** @description YYYY or YYYY-MM */
+                from?: string | null;
+                /** @description YYYY or YYYY-MM */
+                to?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                sport?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                federation?: string | null;
+                /** @description district or municipality */
+                level?: string | null;
+                /** @description District or municipality code (with `level`) */
+                region?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventsOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    export_api_v1_export__report__csv_get: {
+        parameters: {
+            query?: {
+                revision?: string | null;
+            };
+            header?: never;
+            path: {
+                report: string;
+            };
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["CompareOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": unknown;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
         };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
     };
-  };
-  dimensions_api_v1_dimensions_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description Label of a main-register version; omitted = the newest */
-        snapshot?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
+    federations_api_v1_federations_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description Label of a main-register version; omitted = the newest */
+                snapshot?: string | null;
+                /** @description district or municipality */
+                level?: string | null;
+                /** @description District or municipality code (with `level`) */
+                region?: string | null;
+                q?: string | null;
+                sort?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryListOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    federation_profile_api_v1_federations__federation_id__get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description Label of a main-register version; omitted = the newest */
+                snapshot?: string | null;
+                /** @description district or municipality */
+                level?: string | null;
+            };
+            header?: never;
+            path: {
+                federation_id: string;
+            };
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["DimensionsOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryProfileOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
         };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
     };
-  };
-  events_api_v1_events_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description registrations (default) or deletions */
-        type?: string | null;
-        /** @description year (default) or month */
-        granularity?: string | null;
-        /** @description YYYY or YYYY-MM */
-        from?: string | null;
-        /** @description YYYY or YYYY-MM */
-        to?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        sport?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        federation?: string | null;
-        /** @description district or municipality */
-        level?: string | null;
-        /** @description District or municipality code (with `level`) */
-        region?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
+    geometry_api_v1_geometry__level__get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+            };
+            header?: never;
+            path: {
+                level: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/geo+json": unknown;
+                    "application/json": unknown;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    healthz_api_v1_healthz_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["EventsOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
         };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
     };
-  };
-  export_api_v1_export__report__csv_get: {
-    parameters: {
-      query?: {
-        revision?: string | null;
-      };
-      header?: never;
-      path: {
-        report: string;
-      };
-      cookie?: never;
+    history_api_v1_history_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description registrations, entities, diversity, reach_municipalities, reach_districts */
+                metric?: string | null;
+                /** @description First version label of the range */
+                from?: string | null;
+                /** @description Last version label of the range */
+                to?: string | null;
+                /** @description none, region, sport or federation */
+                dim?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                series?: string | null;
+                /** @description district or municipality */
+                level?: string | null;
+                /** @description District or municipality code (with `level`) */
+                region?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                sport?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                federation?: string | null;
+                /** @description snapshot (default) or year */
+                granularity?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoryOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    metadata_api_v1_metadata_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "text/csv": unknown;
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetadataOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
         };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
     };
-  };
-  federations_api_v1_federations_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description Label of a main-register version; omitted = the newest */
-        snapshot?: string | null;
-        /** @description district or municipality */
-        level?: string | null;
-        /** @description District or municipality code (with `level`) */
-        region?: string | null;
-        q?: string | null;
-        sort?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
+    overview_api_v1_overview_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description Label of a main-register version; omitted = the newest */
+                snapshot?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverviewOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    readyz_api_v1_readyz_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["CategoryListOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
         };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
     };
-  };
-  federation_profile_api_v1_federations__federation_id__get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description Label of a main-register version; omitted = the newest */
-        snapshot?: string | null;
-        /** @description district or municipality */
-        level?: string | null;
-      };
-      header?: never;
-      path: {
-        federation_id: string;
-      };
-      cookie?: never;
+    regions_api_v1_regions_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description Label of a main-register version; omitted = the newest */
+                snapshot?: string | null;
+                /** @description district or municipality */
+                level?: string | null;
+                /** @description registrations (default), entities or diversity */
+                metric?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                sport?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                federation?: string | null;
+                /** @description Only the municipalities of this district */
+                district?: string | null;
+                /** @description Second (later) version: change mode */
+                b?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegionsOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    region_profile_api_v1_regions__level___code__get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description Label of a main-register version; omitted = the newest */
+                snapshot?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                sport?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                federation?: string | null;
+            };
+            header?: never;
+            path: {
+                level: string;
+                code: string;
+            };
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["CategoryProfileOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegionProfileOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
         };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
     };
-  };
-  geometry_api_v1_geometry__level__get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-      };
-      header?: never;
-      path: {
-        level: string;
-      };
-      cookie?: never;
+    snapshots_api_v1_snapshots_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SnapshotsOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    sports_api_v1_sports_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description Label of a main-register version; omitted = the newest */
+                snapshot?: string | null;
+                /** @description district or municipality */
+                level?: string | null;
+                /** @description District or municipality code (with `level`) */
+                region?: string | null;
+                q?: string | null;
+                sort?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/geo+json": unknown;
-          "application/json": unknown;
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryListOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
         };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
     };
-  };
-  healthz_api_v1_healthz_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    sport_profile_api_v1_sports__sport_id__get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description Label of a main-register version; omitted = the newest */
+                snapshot?: string | null;
+                /** @description district or municipality */
+                level?: string | null;
+            };
+            header?: never;
+            path: {
+                sport_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryProfileOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    status_api_v1_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/json": {
-            [key: string]: string;
-          };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusOut"];
+                };
+            };
         };
-      };
     };
-  };
-  history_api_v1_history_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description registrations, entities, diversity, reach_municipalities, reach_districts */
-        metric?: string | null;
-        /** @description First version label of the range */
-        from?: string | null;
-        /** @description Last version label of the range */
-        to?: string | null;
-        /** @description none, region, sport or federation */
-        dim?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        series?: string | null;
-        /** @description district or municipality */
-        level?: string | null;
-        /** @description District or municipality code (with `level`) */
-        region?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        sport?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        federation?: string | null;
-        /** @description snapshot (default) or year */
-        granularity?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
+    transitions_api_v1_transitions_get: {
+        parameters: {
+            query: {
+                /** @description Earlier version label */
+                a: string;
+                /** @description Later version label */
+                b: string;
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                sport?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                federation?: string | null;
+                /** @description district or municipality */
+                level?: string | null;
+                /** @description District or municipality code (with `level`) */
+                region?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransitionOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    transitions_consecutive_api_v1_transitions_consecutive_get: {
+        parameters: {
+            query?: {
+                /** @description Revision identifier (r-…); omitted = the current revision */
+                revision?: string | null;
+                from?: string | null;
+                to?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                sport?: string | null;
+                /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
+                federation?: string | null;
+                /** @description district or municipality */
+                level?: string | null;
+                /** @description District or municipality code (with `level`) */
+                region?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["HistoryOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransitionsConsecutiveOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
         };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
     };
-  };
-  metadata_api_v1_metadata_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MetadataOut"];
-        };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-    };
-  };
-  overview_api_v1_overview_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description Label of a main-register version; omitted = the newest */
-        snapshot?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["OverviewOut"];
-        };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-    };
-  };
-  readyz_api_v1_readyz_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            [key: string]: string;
-          };
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-    };
-  };
-  regions_api_v1_regions_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description Label of a main-register version; omitted = the newest */
-        snapshot?: string | null;
-        /** @description district or municipality */
-        level?: string | null;
-        /** @description registrations (default), entities or diversity */
-        metric?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        sport?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        federation?: string | null;
-        /** @description Only the municipalities of this district */
-        district?: string | null;
-        /** @description Second (later) version: change mode */
-        b?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RegionsOut"];
-        };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-    };
-  };
-  region_profile_api_v1_regions__level___code__get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description Label of a main-register version; omitted = the newest */
-        snapshot?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        sport?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        federation?: string | null;
-      };
-      header?: never;
-      path: {
-        level: string;
-        code: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RegionProfileOut"];
-        };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-    };
-  };
-  snapshots_api_v1_snapshots_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SnapshotsOut"];
-        };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-    };
-  };
-  sports_api_v1_sports_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description Label of a main-register version; omitted = the newest */
-        snapshot?: string | null;
-        /** @description district or municipality */
-        level?: string | null;
-        /** @description District or municipality code (with `level`) */
-        region?: string | null;
-        q?: string | null;
-        sort?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CategoryListOut"];
-        };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-    };
-  };
-  sport_profile_api_v1_sports__sport_id__get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description Label of a main-register version; omitted = the newest */
-        snapshot?: string | null;
-        /** @description district or municipality */
-        level?: string | null;
-      };
-      header?: never;
-      path: {
-        sport_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CategoryProfileOut"];
-        };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-    };
-  };
-  status_api_v1_status_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StatusOut"];
-        };
-      };
-    };
-  };
-  transitions_api_v1_transitions_get: {
-    parameters: {
-      query: {
-        /** @description Earlier version label */
-        a: string;
-        /** @description Later version label */
-        b: string;
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        sport?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        federation?: string | null;
-        /** @description district or municipality */
-        level?: string | null;
-        /** @description District or municipality code (with `level`) */
-        region?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TransitionOut"];
-        };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-    };
-  };
-  transitions_consecutive_api_v1_transitions_consecutive_get: {
-    parameters: {
-      query?: {
-        /** @description Revision identifier (r-…); omitted = the current revision */
-        revision?: string | null;
-        from?: string | null;
-        to?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        sport?: string | null;
-        /** @description Identifiers separated by commas (sorted and de-duplicated by the server) */
-        federation?: string | null;
-        /** @description district or municipality */
-        level?: string | null;
-        /** @description District or municipality code (with `level`) */
-        region?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TransitionsConsecutiveOut"];
-        };
-      };
-      /** @description Not Found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Gone */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Unprocessable Content */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Too Many Requests */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ErrorBody"];
-        };
-      };
-    };
-  };
 }

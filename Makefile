@@ -5,7 +5,7 @@ APY := data-analysis/.venv/bin/python
 COMPOSE := docker compose
 TEST_COMPOSE := docker compose -p sportatlas-test -f compose.test.yaml
 
-.PHONY: help venv up down logs test test-analysis test-backend test-frontend e2e lint privacy-check openapi bench verify-baseline
+.PHONY: help venv up down logs test test-analysis test-backend test-frontend e2e e2e-real lint privacy-check openapi bench verify-baseline
 
 help:
 	@grep -E '^[a-z0-9-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | sort
@@ -50,8 +50,13 @@ openapi: ## regenerate backend/openapi.json and the typed frontend client
 	cd backend && .venv/bin/python -m sportatlas_app.api.export_openapi openapi.json
 	cd frontend && npm run openapi
 
-bench: ## p50/p95 of the main API routes with 10 concurrent readers
-	$(PY) backend/scripts/bench.py
+bench: ## p50/p95 of the main API routes with 10 concurrent readers (raises the API rate limit for the run)
+	RATE_LIMIT_PER_MINUTE=100000 $(COMPOSE) up -d --wait api
+	$(PY) backend/scripts/bench.py --base http://127.0.0.1:$${WEB_PORT:-8080}; status=$$?; $(COMPOSE) up -d --wait api; exit $$status
+
+e2e-real: ## Playwright against the running local stack with real data (raises the API rate limit for the run)
+	RATE_LIMIT_PER_MINUTE=100000 RATE_LIMIT_EXPORT_PER_MINUTE=100000 $(COMPOSE) up -d --wait api
+	cd e2e && E2E_BASE_URL=http://127.0.0.1:$${WEB_PORT:-8080} npx playwright test --project=main --project=mobile --project=tablet; status=$$?; cd .. && $(COMPOSE) up -d --wait api; exit $$status
 
 verify-baseline: ## control values of the analysis on the pinned baseline resources
 	$(COMPOSE) run --rm etl sportatlas-etl verify-baseline

@@ -33,3 +33,6 @@ coverage/
 *.7z
 *.parquet
 *.geojson
+
+# Screenshots with real data stay local (see IMPLEMENTATION_REPORT.md)
+docs/screenshots/real/

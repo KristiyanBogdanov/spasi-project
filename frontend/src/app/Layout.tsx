@@ -136,7 +136,7 @@ function RevisionGate() {
 }
 
 function Footer() {
-  const { caps, revision } = useApp();
+  const { caps, revision, fixture } = useApp();
   const [sp] = useSearchParams();
   const meta = useMetadata(caps?.current_revision ? revision : null);
   const source = meta.data?.source;
@@ -163,9 +163,11 @@ function Footer() {
               )}
             </Text>
           )}
-          <Text size="sm" className="sa-secondary">
-            {t.footer.boundaries}
-          </Text>
+          {!fixture && (
+            <Text size="sm" className="sa-secondary">
+              {t.footer.boundaries}
+            </Text>
+          )}
           <Text size="sm" className="sa-secondary" data-testid="footer-version">
             {t.footer.version}: {fmtLabel(label)} · {t.footer.revision}: {revision ?? caps?.current_revision ?? "–"} ·{" "}
             <Anchor component={Link} to="/methodology" size="sm">

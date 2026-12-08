@@ -4,10 +4,13 @@ import { readFile } from "node:fs/promises";
 import { api, ready, world } from "./helpers";
 
 async function download(page: import("@playwright/test").Page, frame: string, item: string) {
-  const scope = page.getByTestId(frame);
-  await scope.getByTestId("export-menu").click();
-  const [file] = await Promise.all([page.waitForEvent("download"), page.locator(`[data-testid="${item}"]:visible`).last().click()]);
+  const button = page.getByTestId(frame).getByTestId("export-menu");
+  await button.click();
+  // the dropdown that belongs to THIS button (several charts on a page have their own menu)
+  const menu = page.locator(`[id="${await button.getAttribute("aria-controls")}"]`);
+  const [file] = await Promise.all([page.waitForEvent("download"), menu.getByTestId(item).click()]);
   await page.keyboard.press("Escape");
+  await menu.waitFor({ state: "hidden" }).catch(() => {});
   return { name: file.suggestedFilename(), body: await readFile((await file.path())!) };
 }
 
@@ -55,7 +58,7 @@ test("map export: SVG built from the same geometry, with legend, filters and NSI
   const text = svg.body.toString("utf-8");
   expect(text.startsWith("<?xml")).toBe(true);
   expect((text.match(/<path /g) ?? []).length).toBe(geo.features.length);
-  expect(text).toContain("Граници: НСИ, версия 2024.1 (към 31.12.2024)");
+  if (!w.fixture) expect(text).toContain("Граници: НСИ, версия 2024.1 (към 31.12.2024)");
   expect(text).toContain(sport.name); // applied filter
   expect(text).toContain("Единица: брой вписвания");
   expect(text).toContain("exp-hatch"); // zero class keeps its hatch

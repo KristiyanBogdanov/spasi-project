@@ -76,3 +76,26 @@ class EtlError(Exception):
         self.code = code
         self.hint = hint
         self.exit_code = exit_code
+
+
+def check_data_mode(settings: Settings) -> None:
+    """One data directory holds either portal data or fixture data - never both.
+
+    A synthetic run must not write its files into a cache of real registry data (or the reverse).
+    """
+    marker = settings.state_dir / "data_mode"
+    if marker.exists():
+        existing: str | None = marker.read_text(encoding="utf-8").strip()
+    elif (settings.egov_raw / "state" / "sync_state.json").exists() or any(settings.nsi_raw.glob("*.zip")):
+        existing = "portal"  # a cache created before the marker existed can only be real data
+    else:
+        existing = None
+    if existing and existing != settings.bootstrap_source:
+        raise EtlError(
+            "data_dir_mode_mismatch",
+            f"the data directory holds {existing} data but BOOTSTRAP_SOURCE is {settings.bootstrap_source}",
+            "use a separate directory (SPORTATLAS_DATA_HOST_DIR) or the fixture stack: "
+            "docker compose -p sportatlas-test -f compose.test.yaml up",
+        )
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.write_text(settings.bootstrap_source + "\n", encoding="utf-8")
