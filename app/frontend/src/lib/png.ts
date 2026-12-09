@@ -183,13 +183,15 @@ export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w
 }
 
 /** Render an ECharts option off-screen at export size and return the canvas. */
-export async function echartsBody(option: EChartsOption, height: number, width = PNG_INNER): Promise<HTMLCanvasElement> {
+export async function echartsBody(option: EChartsOption, height: number, width = PNG_INNER,
+  after?: (chart: ReturnType<typeof echarts.init>) => EChartsOption): Promise<HTMLCanvasElement> {
   const div = document.createElement('div');
   div.style.cssText = `position:fixed;left:-10000px;top:0;width:${width}px;height:${height}px`;
   document.body.appendChild(div);
   const chart = echarts.init(div, null, { renderer: 'canvas', devicePixelRatio: S, width, height });
   try {
     chart.setOption({ ...option, animation: false });
+    if (after) chart.setOption(after(chart));
     const url = chart.getDataURL({ type: 'png', pixelRatio: S, backgroundColor: '#ffffff' });
     const img = new Image();
     await new Promise<void>((res, rej) => {
