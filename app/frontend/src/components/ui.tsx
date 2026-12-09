@@ -199,9 +199,9 @@ export function Combo({ label, value, options, onChange, searchPlaceholder }: {
   return (
     <div className="select" ref={box}>
       <span id={listId + '-l'}>{label}</span>
-      <button type="button" className="combo-btn" aria-haspopup="listbox" aria-expanded={open} aria-labelledby={listId + '-l'}
+      <button type="button" className="combo-btn" aria-haspopup="listbox" aria-expanded={open} aria-labelledby={listId + '-l ' + listId + '-v'}
         onClick={() => setOpen(!open)}>
-        <span className="val">{current?.label}</span>
+        <span className="val" id={listId + '-v'}>{current?.label}</span>
         {CHEV}
       </button>
       {open && (

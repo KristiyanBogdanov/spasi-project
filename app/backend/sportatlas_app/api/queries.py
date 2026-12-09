@@ -187,8 +187,13 @@ def place(conn, code: str, v, b) -> dict:
     cur = {r[0]: r[1] for r in conn.execute(f"SELECT sport_id, clubs FROM {agg_s} WHERE version_id = ? AND {key} = ?", (idv, code))}
     old = {r[0]: r[1] for r in conn.execute(f"SELECT sport_id, clubs FROM {agg_s} WHERE version_id = ? AND {key} = ?", (idb, code))}
     sports = {r["id"]: r for r in conn.execute("SELECT id, slug FROM sports")}
-    by_sport = sorted(({"slug": sports[s]["slug"], "clubs": cur.get(s, 0), "clubs_b": old.get(s, 0)} for s in set(cur) | set(old)),
-                      key=lambda x: (-x["clubs"], x["slug"]))
+    # ties: the sport with more clubs nationally first (the order of the design), then by slug
+    nat_size = {r[0]: r[1] for r in conn.execute("SELECT sport_id, clubs FROM agg_national_sport WHERE version_id = ?", (idv,))}
+    by_sport = [{"slug": sports[s]["slug"], "clubs": cur.get(s, 0), "clubs_b": old.get(s, 0), "_n": nat_size.get(s, 0)}
+                for s in set(cur) | set(old)]
+    by_sport.sort(key=lambda x: (-x["clubs"], -x["_n"], x["slug"]))
+    for x in by_sport:
+        del x["_n"]
     out = {
         "v": vs[iv].label, "b": vs[ib].label, "code": code, "name": row["name"], "kind": kind,
         "clubs": clubs, "clubs_b": one(idb), "sports": one(idv, "sports"), "sports_b": one(idb, "sports"),

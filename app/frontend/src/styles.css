@@ -150,7 +150,8 @@ h1.h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700; letter-s
 table.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
 table.tbl th { padding: 8px 10px; font-weight: 500; font-size: 13px; color: var(--muted); text-align: left; }
 table.tbl th.r, table.tbl td.r { text-align: right; }
-table.tbl td { padding: 8px 10px; border-top: 1px solid var(--divider); }
+table.tbl td { padding: 8px 10px; border-top: 1px solid var(--divider); vertical-align: middle; }
+.nm { vertical-align: middle; }
 table.tbl.clubs td { padding: 9px 10px; }
 .sortbtn { border: 0; background: transparent; padding: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
 .sortbtn.on { color: var(--ink); }
@@ -162,7 +163,7 @@ table.tbl.clubs td { padding: 9px 10px; }
 /* ---------- map ---------- */
 .maprow { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
 .mapcard { flex: 999 1 620px; }
-.panel { flex: 1 1 290px; align-self: flex-start; }
+.panel { flex: 1 1 336px; align-self: flex-start; } /* the rendered design: ≈ 334 px next to a ≈ 794 px map */
 .mapbox { position: relative; width: 100%; aspect-ratio: 640 / 415; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 13px; color: var(--legend); }
 .legend .lt { color: var(--ink); font-weight: 600; }

@@ -30,3 +30,4 @@ docs/screenshots/real/
 .env
 .env.*
 /data-dev/
+/data-e2e/
