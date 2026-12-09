@@ -8,7 +8,7 @@ import { useV } from '../app/Layout';
 import { useLinkTo, useParam } from '../app/state';
 import { breakGraphic, buildTrendOption, TrendChart, useIsPhone, type TrendSpec } from '../charts/TrendLine';
 import {
-  Card, CardError, Crumbs, DivergingList, Empty, ExportButtons, NativeSelect, RankList, SearchInput, Skeleton, SkeletonCard, splitChanges,
+  CollapseButton,  Card, CardError, Crumbs, DivergingList, Empty, ExportButtons, NativeSelect, RankList, SearchInput, Skeleton, SkeletonCard, splitChanges,
   type DivRow,
 } from '../components/ui';
 import { downloadCsv, downloadUrl } from '../lib/csv';
@@ -214,7 +214,7 @@ function TimeCard({ places, versions, iv, ib, v, b }: { places: Place[]; version
     if (places.length === 1) {
       await exportPng({ title: 'Клубове във времето', subtitle: names[0] + ' · данни към ' + vlab(v) + ' · спрямо ' + vlab(b), versionDisplay: vlab(v),
         filename: fileName(['klubove-vav-vremeto', filePart(places[0].name)], v, 'png'),
-        body: () => echartsBody(buildTrendOption({ ...single, compact: false, leftAxis: 56 }, 1120), Math.round(1120 * 260 / 1152), undefined,
+        body: () => echartsBody(buildTrendOption({ ...single, compact: false, leftAxis: 56 }, 1120, Math.round(1120 * 260 / 1152)), Math.round(1120 * 260 / 1152), undefined,
           (c) => ({ graphic: breakGraphic(c, versions, from) })) });
     } else {
       // small multiples: one chart per place, stacked, with the coloured header drawn in the chart area
@@ -222,7 +222,7 @@ function TimeCard({ places, versions, iv, ib, v, b }: { places: Place[]; version
         filename: fileName(['klubove-vav-vremeto', ...places.map((p) => filePart(p.name))], v, 'png'),
         legend: { items: places.map((p, k) => ({ label: p.name, color: CMP_COLORS[k] })) },
         body: async () => {
-          const parts = await Promise.all(multiples.map((m) => echartsBody(buildTrendOption({ ...m, compact: false }, 1120), 230, undefined,
+          const parts = await Promise.all(multiples.map((m) => echartsBody(buildTrendOption({ ...m, compact: false }, 1120, 230), 230, undefined,
             (c) => ({ graphic: breakGraphic(c, versions, from) }))));
           const c = document.createElement('canvas');
           c.width = parts[0].width;
@@ -262,6 +262,7 @@ function TimeCard({ places, versions, iv, ib, v, b }: { places: Place[]; version
 function SportsCards({ place, comparing, title, v, b }: { place: Place; comparing: boolean; title: string; v: string; b: string }) {
   const { meta } = useV();
   const [all, setAll] = useState(false);
+  const [allChg, setAllChg] = useState(false);
   const bySlug = Object.fromEntries(meta.sports.map((s) => [s.slug, s]));
   const present = place.by_sport.filter((x) => x.clubs > 0);
   const rows = present.map((x) => ({ key: x.slug, name: bySlug[x.slug]?.short ?? x.slug, value: x.clubs, tip: (bySlug[x.slug]?.name ?? x.slug) + ': ' + x.clubs }));
@@ -269,7 +270,9 @@ function SportsCards({ place, comparing, title, v, b }: { place: Place; comparin
   const nat = Object.fromEntries(meta.sports.map((s, k) => [s.slug, meta.sports.length - k])); // meta.sports is ordered by national size
   const changes: DivRow[] = place.by_sport.map((x) => ({ key: x.slug, name: bySlug[x.slug]?.short ?? x.slug, d: x.clubs - x.clubs_b, w: nat[x.slug] ?? 0,
     tip: (bySlug[x.slug]?.name ?? x.slug) + ': ' + x.clubs_b + ' → ' + x.clubs }));
-  const { up, down } = splitChanges(changes);
+  const { up, down } = splitChanges(changes); // all changed sports: CSV and PNG
+  const capped = splitChanges(changes, 8, 8); // FIX_SPEC_1 A4: 8 increases + 8 decreases on screen
+  const moreChg = up.length > 8 || down.length > 8;
   const sub = comparing ? title : undefined;
   const placePart = filePart(place.name);
   const rankPng = () => exportPng({ title: 'Клубове по спорт', subtitle: title + ' · данни към ' + vlab(v), versionDisplay: vlab(v),
@@ -288,13 +291,16 @@ function SportsCards({ place, comparing, title, v, b }: { place: Place; comparin
       <Card title="Клубове по спорт" sub={sub} right={<ExportButtons onPng={rows.length ? rankPng : undefined} onCsv={rankCsv} />}>
         {rows.length ? <RankList rows={shown} labelW={170} /> : <Empty>Няма вписани клубове.</Empty>}
         {rows.length > 10 && (
-          <button type="button" className="btn-ghost" onClick={() => setAll(!all)}>
-            {all ? 'Покажи по-малко' : `Всички ${rows.length} спорта`}
-          </button>
+          <CollapseButton expanded={all} onToggle={() => setAll(!all)} more={`Всички ${rows.length} спорта`} less="Покажи по-малко" />
         )}
       </Card>
       <Card title="Изменение по спорт" sub={sub} right={<ExportButtons onPng={up.length + down.length ? divPng : undefined} onCsv={divCsv} />}>
-        {up.length + down.length ? <DivergingList up={up} down={down} labelW={170} /> : <Empty>Няма изменение в броя клубове по спортове.</Empty>}
+        {up.length + down.length ? (
+          <DivergingList up={allChg ? up : capped.up} down={allChg ? down : capped.down} labelW={170} />
+        ) : <Empty>Няма изменение в броя клубове по спортове.</Empty>}
+        {moreChg && (
+          <CollapseButton expanded={allChg} onToggle={() => setAllChg(!allChg)} more="Покажи всички" less="Покажи по-малко" />
+        )}
       </Card>
     </div>
   );
@@ -367,9 +373,7 @@ function ClubsTable({ code, isM, title, v, place }: { code: string; isM: boolean
             </table>
           </div>
           {data.total > 50 && (
-            <button type="button" className="btn-ghost" onClick={() => setAll(!all)}>
-              {all ? 'Покажи по-малко' : 'Покажи всички'}
-            </button>
+            <CollapseButton expanded={all} onToggle={() => setAll(!all)} more="Покажи всички" less="Покажи по-малко" />
           )}
         </>
       )}

@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { Link, Outlet, useLocation } from 'react-router';
+import { Link, Outlet, useLocation, useNavigationType } from 'react-router';
 import { ApiFailure, getJson, type Meta, type Status } from '../api/client';
 import { chipLabel, sofiaDate, vlab } from '../lib/format';
 import { defaultBaseIndex } from '../lib/versions';
@@ -252,6 +252,73 @@ function Preparing({ status }: { status?: Status }) {
   );
 }
 
+const SCROLL_KEY = 'sportatlas-scroll';
+
+function readScroll(): Record<string, number> {
+  try {
+    return JSON.parse(sessionStorage.getItem(SCROLL_KEY) ?? '{}');
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Scroll handling (FIX_SPEC_1 A6): a new page (path change by link) starts at the top; back/forward restores the
+ * position saved for that history entry once the page is tall enough (≤ 1 s); query-only changes keep the position.
+ */
+function ScrollManager() {
+  const location = useLocation();
+  const navType = useNavigationType();
+  const keyRef = useRef(location.key);
+  const pathRef = useRef(location.pathname);
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    let t = 0;
+    const onScroll = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(() => {
+        const all = readScroll();
+        all[keyRef.current] = window.scrollY;
+        try {
+          sessionStorage.setItem(SCROLL_KEY, JSON.stringify(all));
+        } catch {
+          /* storage full or disabled */
+        }
+      }, 80);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  useEffect(() => {
+    const pathChanged = location.pathname !== pathRef.current;
+    keyRef.current = location.key;
+    pathRef.current = location.pathname;
+    if (!pathChanged) return;
+    if (navType !== 'POP') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+    const target = readScroll()[location.key];
+    if (target === undefined) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+    const start = performance.now();
+    let raf = 0;
+    const tryRestore = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max >= target || performance.now() - start > 1000) {
+        window.scrollTo({ top: Math.min(target, Math.max(0, max)), behavior: 'instant' as ScrollBehavior });
+        return;
+      }
+      raf = requestAnimationFrame(tryRestore);
+    };
+    raf = requestAnimationFrame(tryRestore);
+    return () => cancelAnimationFrame(raf);
+  }, [location.key, location.pathname, navType]);
+  return null;
+}
+
 export function Layout() {
   const metaQ = useMeta();
   const qc = useQueryClient();
@@ -288,6 +355,7 @@ export function Layout() {
     );
   return (
     <div className="page">
+      <ScrollManager />
       <Header vs={vs} />
       {body}
       <Footer meta={metaQ.data} />

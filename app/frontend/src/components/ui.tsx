@@ -1,5 +1,5 @@
 // Shared components (spec §11.4). Hand-built, no component library.
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { dcol, fmt, lowerBg, sgn } from '../lib/format';
 
@@ -232,19 +232,40 @@ const INFO_I = (
 );
 
 export function InfoTip({ head, text, ariaLabel }: { head: string; text: string; ariaLabel: string }) {
+  // shown on hover (mouse) and focus; a click / tap pins it open, a second click / tap or an outside tap closes it.
+  // A tap fires focus and click together: pinning (instead of toggling) keeps it open on the first tap (FIX_SPEC_1 A5).
   const [open, setOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
   const id = useId();
+  const box = useRef<HTMLSpanElement>(null);
+  const close = () => {
+    setOpen(false);
+    setPinned(false);
+  };
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    const onDown = (e: PointerEvent) => box.current && !box.current.contains(e.target as Node) && close();
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown);
+    };
   }, [open]);
   return (
-    <>
+    <span ref={box} style={{ display: 'contents' }}>
       <button type="button" className="info-btn" aria-label={ariaLabel} aria-expanded={open} aria-describedby={open ? id : undefined}
-        onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}
-        onClick={() => setOpen(!open)}>
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
+        onPointerLeave={(e) => e.pointerType === 'mouse' && !pinned && setOpen(false)}
+        onFocus={() => setOpen(true)} onBlur={close}
+        onClick={() => {
+          if (pinned) close();
+          else {
+            setOpen(true);
+            setPinned(true);
+          }
+        }}>
         {INFO_I}
       </button>
       {open && (
@@ -253,7 +274,7 @@ export function InfoTip({ head, text, ariaLabel }: { head: string; text: string;
           <div className="tip-text">{text}</div>
         </div>
       )}
-    </>
+    </span>
   );
 }
 
@@ -380,7 +401,9 @@ export function Crumbs({ items }: { items: { label: string; to?: string }[] }) {
 /** Visually hidden table with the data of a chart, for screen readers (spec §13). */
 export function SrTable({ caption, header, rows }: { caption: string; header: string[]; rows: (string | number)[][] }) {
   return (
-    <table className="sr-only">
+    // the class sits on a wrapper: width/height/overflow do not apply to an element with display: table
+    <div className="sr-only">
+      <table>
       <caption>{caption}</caption>
       <thead>
         <tr>{header.map((h) => <th key={h}>{h}</th>)}</tr>
@@ -390,6 +413,36 @@ export function SrTable({ caption, header, rows }: { caption: string; header: st
           <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>
         ))}
       </tbody>
-    </table>
+      </table>
+    </div>
+  );
+}
+
+/**
+ * Expand / collapse toggle (FIX_SPEC_1 A6): expanding keeps the scroll position; collapsing brings the card's
+ * top back into view (16 px below the viewport top) when it is above the viewport. Focus stays on the button.
+ */
+export function CollapseButton({ expanded, onToggle, more, less, className = '' }: {
+  expanded: boolean; onToggle: () => void; more: string; less: string; className?: string;
+}) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const pending = useRef(false);
+  useLayoutEffect(() => {
+    if (!pending.current) return;
+    pending.current = false;
+    const btn = ref.current;
+    if (!btn) return;
+    if (!expanded) {
+      const card = btn.closest('.card') as HTMLElement | null;
+      const top = card?.getBoundingClientRect().top ?? 0;
+      if (card && top < 0) window.scrollTo({ top: window.scrollY + top - 16, behavior: 'instant' as ScrollBehavior });
+    }
+    btn.focus({ preventScroll: true });
+  }, [expanded]);
+  return (
+    <button ref={ref} type="button" className={'btn-ghost ' + className} aria-expanded={expanded}
+      onClick={() => { pending.current = true; onToggle(); }}>
+      {expanded ? less : more}
+    </button>
   );
 }

@@ -5,6 +5,7 @@ import { clubsWord, fmt, sgn, vlab } from '../lib/format';
 import { asOfMs, axisBreaks, fillEndIndex } from '../lib/versions';
 import { echarts, FONT, type EChartsOption } from './echarts';
 import { TOOLTIP_BASE } from './EChart';
+import { MARK_GAP, MARK_OVERHANG, markLabelWidth, placeLabel, type Box } from './markPlacement';
 import { SrTable } from '../components/ui';
 
 export interface TrendSeries { name: string; color: string; values: number[] } // one value per version (all versions)
@@ -112,12 +113,21 @@ function plotData(spec: TrendSpec, s: TrendSeries): (number | string)[][] {
   return out;
 }
 
-export function buildTrendOption(spec: TrendSpec, width: number): EChartsOption {
+export function buildTrendOption(spec: TrendSpec, width: number, height: number): EChartsOption {
   const { versions, iv, ib, from } = spec;
   const ts = versions.map(asOfMs);
   const breaks = axisBreaks(versions).filter(([a]) => a >= from);
   const shown = spec.series.flatMap((s) => s.values.slice(from));
-  const { y0, y1, step } = yRange(shown, spec.zoom);
+  const range = yRange(shown, spec.zoom);
+  const { y0, step } = range;
+  let { y1 } = range;
+  const grid = { left: spec.leftAxis, right: width - 18, top: 10, bottom: height - 34 };
+  const LABEL_H = 18;
+  // headroom: a label above the maximum point must fit inside the plot (at most one extra tick step)
+  if (spec.marks && spec.series.length === 1 && shown.length) {
+    const yPx = (val: number, top: number) => grid.top + (1 - (val - y0) / (top - y0)) * (grid.bottom - grid.top);
+    if (yPx(Math.max(...shown), y1) - grid.top < LABEL_H + MARK_GAP) y1 += step;
+  }
   const r = spec.compact ? 2.6 : 3.2;
   const ticks: number[] = [];
   for (let t = y0; t <= y1 + 1e-9; t += step) ticks.push(t);
@@ -155,17 +165,33 @@ export function buildTrendOption(spec: TrendSpec, width: number): EChartsOption 
   const markData: object[] = [];
   if (spec.marks && single) {
     const idx = [ib, iv].filter((i, k, a) => a.indexOf(i) === k && i >= from);
-    for (const i of idx) {
+    const px = (i: number): [number, number] => [grid.left + xf(ts[i]) * (grid.right - grid.left),
+      grid.top + (1 - (single.values[i] - y0) / (y1 - y0)) * (grid.bottom - grid.top)];
+    // the line as pixel polylines (split at breaks) for the overlap test
+    const lines: [number, number][][] = [[]];
+    for (let i = from; i < ts.length; i += 1) {
+      lines[lines.length - 1].push(px(i));
+      if (breaks.some(([a]) => a === i)) lines.push([]);
+    }
+    const placed: Box[] = [];
+    // v first (preferred above), then b (preferred below, as in the prototype) avoiding v's label
+    for (const i of [...idx].sort((p, q) => (p === iv ? -1 : q === iv ? 1 : 0))) {
       const isV = i === iv;
-      const rightSide = xf(ts[i]) > 0.7;
+      const num = fmt(single.values[i]);
+      const rest = '· ' + vlab(versions[i].label);
+      const [x, y] = px(i);
+      const pl = placeLabel({ x, y }, { w: markLabelWidth(num, rest, FONT), h: LABEL_H }, grid, isV ? 'above' : 'below', lines, placed);
+      placed.push(pl.box);
       markData.push({
         coord: [ts[i], single.values[i]],
         symbol: 'circle', symbolSize: 12, itemStyle: { color: '#ffffff', borderColor: INK, borderWidth: 2 },
         label: {
-          show: true, formatter: `{n|${fmt(single.values[i])}} {m|· ${vlab(versions[i].label)}}`,
-          position: isV ? 'top' : 'bottom', align: isV || rightSide ? 'right' : 'center',
-          offset: isV ? [6, -2] : rightSide ? [6, 2] : [0, 2], distance: isV ? 6 : 8,
-          rich: { n: { fontWeight: 700, color: INK, fontSize: 13, fontFamily: FONT }, m: { color: '#5b6270', fontSize: 13, fontFamily: FONT } },
+          show: true, formatter: `{n|${num}} {m|${rest}}`,
+          position: pl.side === 'above' ? 'top' : 'bottom', align: pl.align, distance: MARK_GAP - 6,
+          // extra vertical shift when the box had to move away from the line / the other label
+          offset: [pl.align === 'right' ? MARK_OVERHANG : pl.align === 'left' ? -MARK_OVERHANG : 0,
+            pl.side === 'above' ? pl.box.y1 - (y - MARK_GAP) : pl.box.y0 - (y + MARK_GAP)],
+          rich: { n: { fontWeight: 700, color: INK, fontSize: 13, fontFamily: FONT, lineHeight: LABEL_H }, m: { color: '#5b6270', fontSize: 13, fontFamily: FONT, lineHeight: LABEL_H } },
         },
       });
     }
@@ -247,7 +273,7 @@ export function TrendChart({ spec, aspect, group, onHover }: { spec: TrendSpec; 
   const chart = useRef<Chart | null>(null);
   const [width, setWidth] = useState(0);
   const [breakTip, setBreakTip] = useState<{ x: number; y: number; text: string } | null>(null);
-  const option = useMemo(() => (width ? buildTrendOption(spec, width) : null), [spec, width]);
+  const option = useMemo(() => (width ? buildTrendOption(spec, width, (width * aspect[1]) / aspect[0]) : null), [spec, width, aspect]);
   const kb = useRef(-1);
   const hoverCb = useRef(onHover);
   hoverCb.current = onHover;

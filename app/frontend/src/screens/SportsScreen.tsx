@@ -3,7 +3,8 @@ import { useHeatmap, useSports, type SportRow } from '../api/hooks';
 import { useV } from '../app/Layout';
 import { useLinkTo, useParam } from '../app/state';
 import { HeatLegend, heatmapBody, HeatTable } from '../charts/Heatmap';
-import { Card, CardError, DivergingList, Empty, ExportButtons, RankList, SearchInput, Segmented, SkeletonCard, splitChanges, type DivRow } from '../components/ui';
+import {
+  CollapseButton, Card, CardError, DivergingList, Empty, ExportButtons, RankList, SearchInput, Segmented, SkeletonCard, splitChanges, type DivRow } from '../components/ui';
 import { downloadCsv } from '../lib/csv';
 import { lowerBg, vlab } from '../lib/format';
 import { exportPng } from '../lib/png';
@@ -71,9 +72,7 @@ export function SportsScreen() {
             <RankList rows={rankRows} labelW={labelW} max={hits[0]?.clubs} />
           )}
           {!term && hits.length > 15 && (
-            <button type="button" className="btn-ghost" onClick={() => setAll(all === '1' ? '' : '1')}>
-              {all === '1' ? 'Покажи първите 15' : 'Покажи всички ' + hits.length}
-            </button>
+            <CollapseButton expanded={all === '1'} onToggle={() => setAll(all === '1' ? '' : '1')} more={'Покажи всички ' + hits.length} less="Покажи първите 15" />
           )}
         </Card>
         <Card title={chgTitle} right={<ExportButtons onPng={up.length + down.length ? onChgPng : undefined} onCsv={items ? onChgCsv : undefined} />}>

@@ -44,7 +44,7 @@ export function buildDeletionsOption(data: DeletionsData): EChartsOption {
     yAxis: { type: 'value', show: false, max: (e: { max: number }) => e.max * 1.08 },
     tooltip: { ...TOOLTIP_BASE, trigger: 'item', formatter: (p: { name: string; seriesName: string; value: number }) => `${p.name}, ${p.seriesName}: ${fmt(p.value)}` },
     series: data.keys.map((k, j) => ({
-      type: 'bar', name: k.key === 'other' ? 'други' : k.label, stack: 'all', barMaxWidth: 36, barCategoryGap: '20%',
+      type: 'bar', name: k.key === 'other' ? 'други' : k.label, stack: 'all', barMaxWidth: 56, barCategoryGap: '20%',
       itemStyle: { color: keyColor(data, j), borderColor: '#ffffff', borderWidth: 1 },
       emphasis: { disabled: true },
       data: data.years.map((y, i) => ({
@@ -61,7 +61,7 @@ export function DeletionsChart({ data }: { data: DeletionsData }) {
   const label = data.by === 'reason' ? 'Заличени клубове по година и основание' : 'Заличени клубове по година и спорт';
   return (
     <>
-      <EChart option={option} label={label} style={{ width: '100%', height: 230 }} />
+      <EChart option={option} label={label} style={{ width: '100%', height: 280 }} />
       <SrTable caption={label} header={['Година', ...data.keys.map((k) => (k.key === 'other' ? 'други' : k.label)), 'Общо']}
         rows={data.years.map((y) => [y.year, ...y.values, y.total])} />
     </>

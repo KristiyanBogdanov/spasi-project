@@ -6,7 +6,7 @@ import { useV } from '../app/Layout';
 import { useLinkTo, useParam } from '../app/state';
 import { BgMap, buildMapOption, mapLegend, MapLegend, useMapGeo, type MapSpec } from '../charts/BgMap';
 import {
-  Card, CardError, Combo, Empty, ExportButtons, H1, RankList, SearchInput, Segmented, Skeleton, SkeletonCard, Tiles, type TileItem,
+  CollapseButton,  Card, CardError, Combo, Empty, ExportButtons, H1, RankList, SearchInput, Segmented, Skeleton, SkeletonCard, Tiles, type TileItem,
 } from '../components/ui';
 import { downloadCsv } from '../lib/csv';
 import { capitalize, clubsWord, dcol, fmt, lowerBg, sgn, vlab } from '../lib/format';
@@ -84,7 +84,7 @@ export function MapScreen() {
       scale = metric === 'clubs' ? (hasSport ? 'sport' : 'count') : metric === 'sports' ? 'sports' : hasSport ? 'sportchange' : 'change';
       useZero = metric === 'change';
     } else {
-      scale = metric === 'clubs' ? (hasSport ? 'dsport' : 'dcount') : metric === 'sports' ? 'sports' : hasSport ? 'dsportchange' : 'dchange';
+      scale = metric === 'clubs' ? (hasSport ? 'dsport' : 'dcount') : metric === 'sports' ? 'dsports' : hasSport ? 'dsportchange' : 'dchange';
       useZero = metric === 'change' && hasSport;
     }
     const legendTitle = metric === 'clubs' ? 'Клубове' : metric === 'sports' ? 'Спортове' : 'Изменение';
@@ -318,9 +318,7 @@ function UnitsTable({ units, level, hasSport, sportName, q, setQ, sort, setSort,
         </div>
       )}
       {!term && hits.length > 10 && (
-        <button type="button" className="btn-ghost" onClick={() => setAll(!all)}>
-          {all ? 'Покажи първите 10' : 'Покажи всички ' + hits.length}
-        </button>
+        <CollapseButton expanded={all} onToggle={() => setAll(!all)} more={'Покажи всички ' + hits.length} less="Покажи първите 10" />
       )}
     </Card>
   );

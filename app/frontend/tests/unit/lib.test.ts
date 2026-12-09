@@ -82,6 +82,7 @@ describe('map scales', () => {
     expect(classOf('dchange', 50)).toBe(5);
     expect(classOf('dsportchange', 3)).toBe(4);
     expect(classOf('change', 5, true)).toBe(-1);
+    expect([29, 30, 39, 40, 49, 50, 69, 70].map((v) => classOf('dsports', v))).toEqual([0, 1, 1, 2, 2, 3, 3, 4]);
   });
   it('legend counts and the hatched "без клубове" item last', () => {
     const l = legendOf('change', [0, 1, -5, 0], [true, false, false, false]);

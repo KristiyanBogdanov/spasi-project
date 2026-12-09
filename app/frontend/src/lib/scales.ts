@@ -1,5 +1,5 @@
 // Map classes (spec §11.5, design BgMap.dc.html). Copy and colours exactly as designed.
-export type ScaleName = 'count' | 'sports' | 'sport' | 'dcount' | 'dsport' | 'change' | 'sportchange' | 'dchange' | 'dsportchange';
+export type ScaleName = 'count' | 'sports' | 'dsports' | 'sport' | 'dcount' | 'dsport' | 'change' | 'sportchange' | 'dchange' | 'dsportchange';
 
 export const HATCH = 'hatch';
 const B = ['#dbe6fd', '#a8c3f7', '#6b97ee', '#2f62d6', '#143b9e'];
@@ -17,6 +17,8 @@ export interface Scale {
 export const SCALES: Record<ScaleName, Scale> = {
   count: { cuts: [[0, 0], [1, 2], [3, 9], [10, 24], [25, 99], [100, INF]], labels: ['0', '1–2', '3–9', '10–24', '25–99', '100+'], colors: [HATCH, ...B], signed: false },
   sports: { cuts: [[0, 0], [1, 1], [2, 4], [5, 9], [10, 19], [20, INF]], labels: ['0', '1', '2–4', '5–9', '10–19', '20+'], colors: [HATCH, ...B], signed: false },
+  // districts have 19–107 sports: own classes (FIX_SPEC_1 A2); no hatch, no district has 0
+  dsports: { cuts: [[0, 29], [30, 39], [40, 49], [50, 69], [70, INF]], labels: ['до 29', '30–39', '40–49', '50–69', '70+'], colors: B, signed: false },
   sport: { cuts: [[0, 0], [1, 1], [2, 4], [5, 9], [10, INF]], labels: ['0', '1', '2–4', '5–9', '10+'], colors: ['#eef0f3', B[0], B[1], B[3], B[4]], signed: false },
   dsport: { cuts: [[0, 0], [1, 4], [5, 9], [10, 24], [25, INF]], labels: ['0', '1–4', '5–9', '10–24', '25+'], colors: ['#eef0f3', B[0], B[1], B[3], B[4]], signed: false },
   dcount: { cuts: [[0, 49], [50, 99], [100, 199], [200, 499], [500, INF]], labels: ['до 49', '50–99', '100–199', '200–499', '500+'], colors: B, signed: false },

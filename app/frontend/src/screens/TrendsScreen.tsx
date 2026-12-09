@@ -40,7 +40,7 @@ export function TrendsScreen() {
     if (!line || !flows || !t) return;
     const lineH = Math.round((PNG_INNER * 300) / 1152);
     const flowH = Math.round((PNG_INNER * 150) / 1152);
-    const lc = await echartsBody(buildTrendOption({ ...line, compact: false, leftAxis: 64 }, PNG_INNER), lineH, undefined,
+    const lc = await echartsBody(buildTrendOption({ ...line, compact: false, leftAxis: 64 }, PNG_INNER, lineH), lineH, undefined,
       (c) => ({ graphic: breakGraphic(c, versions, 0) }));
     const fc = await echartsBody(buildFlowOption({ ...flows, compact: false, leftAxis: 64, hi: null }, PNG_INNER), flowH, undefined,
       (c) => ({ graphic: flowBreakGraphic(c, versions) }));

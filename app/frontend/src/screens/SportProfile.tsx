@@ -9,7 +9,7 @@ import { useLinkTo, useParam } from '../app/state';
 import { BgMap, buildMapOption, mapLegend, MapLegend, useMapGeo, type MapSpec } from '../charts/BgMap';
 import { breakGraphic, buildTrendOption, TrendChart, useIsPhone, type TrendSpec } from '../charts/TrendLine';
 import {
-  Card, CardError, Crumbs, DivergingList, Empty, ExportButtons, NativeSelect, RankList, Segmented, Skeleton, SkeletonCard, splitChanges, Tiles,
+  CollapseButton,  Card, CardError, Crumbs, DivergingList, Empty, ExportButtons, NativeSelect, RankList, Segmented, Skeleton, SkeletonCard, splitChanges, Tiles,
   type DivRow,
 } from '../components/ui';
 import { downloadCsv, downloadUrl } from '../lib/csv';
@@ -100,7 +100,7 @@ export function SportProfile() {
     versions.map((x, i) => [x.label, x.as_of, data.series[i]?.clubs ?? 0])); };
   const trendPng = async () => { if (trend) await exportPng({ title: 'Клубове във времето', subtitle: title + ' · данни към ' + vlab(v) + ' · спрямо ' + vlab(b), versionDisplay: vlab(v),
     filename: fileName(['klubove-vav-vremeto', slug], v, 'png'),
-    body: () => echartsBody(buildTrendOption({ ...trend, compact: false, leftAxis: 56 }, 1120), Math.round(1120 * 260 / 1152), undefined, (c) => ({ graphic: breakGraphic(c, versions, from) })) }); };
+    body: () => echartsBody(buildTrendOption({ ...trend, compact: false, leftAxis: 56 }, 1120, Math.round(1120 * 260 / 1152)), Math.round(1120 * 260 / 1152), undefined, (c) => ({ graphic: breakGraphic(c, versions, from) })) }); };
 
   return (
     <main className="main">
@@ -136,9 +136,7 @@ export function SportProfile() {
             split.up.length + split.down.length ? <DivergingList up={split.up} down={split.down} labelW={140} /> : <Empty>Броят клубове е същият навсякъде.</Empty>
           ) : rankRows.length ? <RankList rows={rankRows} labelW={140} /> : <Empty>Няма вписани клубове.</Empty>}
           {canMore && (
-            <button type="button" className="btn-ghost push" onClick={() => setAllSide(!allSide)}>
-              {allSide ? 'Покажи по-малко' : 'Покажи всички'}
-            </button>
+            <CollapseButton className="push" expanded={allSide} onToggle={() => setAllSide(!allSide)} more="Покажи всички" less="Покажи по-малко" />
           )}
         </Card>
       </div>
@@ -199,7 +197,7 @@ function SportClubs({ slug, v, district, setDistrict }: { slug: string; v: strin
             </table>
           </div>
           {data.total > 50 && (
-            <button type="button" className="btn-ghost" onClick={() => setAll(!all)}>{all ? 'Покажи по-малко' : 'Покажи всички'}</button>
+            <CollapseButton expanded={all} onToggle={() => setAll(!all)} more="Покажи всички" less="Покажи по-малко" />
           )}
         </>
       )}
