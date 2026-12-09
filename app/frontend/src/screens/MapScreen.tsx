@@ -1,7 +1,7 @@
 // Screen 1 · Карта (spec §12.1, design board „1 · Карта (начало)“).
 import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router';
-import { useMapData, useOverview, usePlace, type MapUnit } from '../api/hooks';
+import { useMapData, useOverview, usePlace, useSports, type MapUnit } from '../api/hooks';
 import { useV } from '../app/Layout';
 import { useLinkTo, useParam } from '../app/state';
 import { BgMap, buildMapOption, mapLegend, MapLegend, useMapGeo, type MapSpec } from '../charts/BgMap';
@@ -36,6 +36,14 @@ export function MapScreen() {
   const sort: Sort = sortP === 'change' ? 'change' : sortP === 'sports' && !hasSport ? 'sports' : 'clubs';
 
   const ov = useOverview(v, b);
+  // the „Спорт“ list: sports with at least one club in v, by clubs in v (FIX_SPEC_1 B2)
+  const sportsQ = useSports(v, b, 'sports');
+  const sportOptions = useMemo(() => {
+    const present = (sportsQ.data?.items ?? []).filter((x) => x.clubs > 0);
+    const opts = present.map((x) => ({ value: x.slug, label: capitalize(x.name) }));
+    if (sportInfo && !present.some((x) => x.slug === sportInfo.slug)) opts.push({ value: sportInfo.slug, label: capitalize(sportInfo.name) });
+    return [{ value: '', label: 'Всички спортове' }, ...opts];
+  }, [sportsQ.data, sportInfo]);
   const mapQ = useMapData(v, b, level, hasSport ? sport : '');
   const units = mapQ.data && mapQ.data.level === level ? mapQ.data.units : null;
   const muniDistrict = useMemo(() => Object.fromEntries(meta.municipalities.map((m) => [m.code, m.district])), [meta]);
@@ -141,7 +149,7 @@ export function MapScreen() {
       <div className="filters" role="toolbar" aria-label="Филтри">
         <Segmented label="Ниво" options={[{ id: 'm', label: 'Общини' }, { id: 'd', label: 'Области' }]} value={level} onChange={(l) => changeLevel(l as Level)} />
         <Combo label="Спорт" value={hasSport ? sport : ''} searchPlaceholder="Търси спорт"
-          options={[{ value: '', label: 'Всички спортове' }, ...meta.sports.map((s) => ({ value: s.slug, label: capitalize(s.name) }))]}
+          options={sportOptions}
           onChange={(s) => {
             // „Спортове“ is not available with one sport; it falls back to „Клубове“ (spec §12.1, A.5)
             const extra: Record<string, string | null> = {};

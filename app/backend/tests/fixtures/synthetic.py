@@ -252,10 +252,20 @@ def generate(seed: int = 7):
             reason = REASONS[j % 3].format(n=100 + j)
             rows.append([c.regno, f"{y}/{mo:02d}/{(j % 20) + 1:02d}", reason, c.name, f"гр. {munis[c.muni][1]}", sport,
                          FAKE_PERSON.format(n=c.n)])
+        if k == len(DELETION_LABELS) - 1:
+            # sport attribution by number (FIX_SPEC_1 B2): a known number listed under a wrong label (rule 1),
+            # a placeholder number of a known prefix (rule 2) and an unknown prefix (rule 3)
+            if rows:
+                rows[0][5] = "грешен етикет"
+            rows.append(["101-000", "2026/03/03", "Заповед № РД-01-999 на министъра", "СК „Стар футбол“", f"гр. {munis[0][1]}",
+                         "футбол (стар етикет)", FAKE_PERSON.format(n=9001)])
+            rows.append(["999-001", "2026/03/04", "Изключен от федерацията", "СК „Непознат“", f"гр. {munis[0][1]}",
+                         "непознат спорт", FAKE_PERSON.format(n=9002)])
         title = f"Заличени спортни клубове - към {label[8:10]}.{label[5:7]}.{label[:4]}"
         deletions.append(Resource(str(1001 + 2 * MAIN_LABELS.index(label)), title, _csv(HEADER_DEL, rows, False),
                                   updated_at=f"{label} 10:00:00"))
-    expect = {"latest_clubs": len(alive) , "gone": len(gone), "regsets": versions_rows}
+    expect = {"latest_clubs": len(alive), "gone": len(gone) + 2, "regsets": versions_rows,
+              "first_gone": gone[0][0].regno, "first_gone_sport": RENAMED.get(SPORTS[gone[0][0].sport][1], SPORTS[gone[0][0].sport][1])}
     return mains, deletions, expect
 
 

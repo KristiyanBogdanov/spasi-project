@@ -21,8 +21,8 @@ def _runtime(request: Request):
     return request.app.state.runtime
 
 
-def _respond(request: Request, conn, payload, max_age: int = 300) -> Response:
-    etag = '"' + q.build_id(conn) + '"'
+def _respond(request: Request, conn, payload, max_age: int = 300, tag: str | None = None) -> Response:
+    etag = '"' + (tag or q.build_id(conn)) + '"'
     headers = {"Cache-Control": f"public, max-age={max_age}", "ETag": etag}
     if request.headers.get("if-none-match") == etag:
         return Response(status_code=304, headers=headers)
@@ -45,7 +45,10 @@ def status(request: Request):
 @router.get("/meta")
 def meta(request: Request):
     with _with_db(request) as conn:
-        return _respond(request, conn, q.meta(conn))
+        payload = q.meta(conn)
+        # the footer's „Последна проверка“ changes without a new build: it is part of this ETag (FIX_SPEC_1 B3)
+        checked = payload["sources"].get("last_checked_at") or ""
+        return _respond(request, conn, payload, tag=q.build_id(conn) + "-" + checked.replace(":", "").replace("-", ""))
 
 
 def _limit(limit: int) -> int:

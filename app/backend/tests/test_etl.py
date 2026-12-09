@@ -220,3 +220,39 @@ def test_normalised_eik_rejects_invalid(value, expected):
     from sportatlas_app.etl.parse import normalised_eik
 
     assert normalised_eik(value) == expected
+
+
+def test_deletion_sport_by_registration_number(built_dir):
+    """FIX_SPEC_1 B2: number -> prefix -> raw label."""
+    path = built_dir / "sportatlas.sqlite"
+    _, _, expect = synthetic.generate()
+    sport_of = lambda regno: q(path, """SELECT s.name, d.sport_raw FROM deletion_records d JOIN sports s ON s.id = d.sport_id
+                                        WHERE d.registration_no = ?""", regno)
+    # rule 1: the club's own sport although the deletion list states another label
+    (name, raw), = sport_of(expect["first_gone"])
+    assert raw == "грешен етикет" and name == expect["first_gone_sport"]
+    # rule 2: placeholder number "101-000" -> the sport of prefix 101
+    assert sport_of("101-000") == [("футбол", "футбол (стар етикет)")]
+    # rule 3: unknown prefix -> the raw label becomes a sport (with no clubs)
+    assert sport_of("999-001") == [("непознат спорт", "непознат спорт")]
+    names = {r[0] for r in q(path, "SELECT name FROM sports")}
+    assert "грешен етикет" not in names and "футбол (стар етикет)" not in names
+
+
+def test_meta_etag_changes_after_a_check(fixture_dir, settings_for):
+    """FIX_SPEC_1 B3: a "nothing new" check changes last_checked_at and therefore the ETag of /api/meta."""
+    from fastapi.testclient import TestClient
+
+    from sportatlas_app.api.app import create_app
+
+    s = settings_for(fixture_dir)
+    client = TestClient(create_app(s, start_background=False))
+    before = client.get("/api/meta").headers["etag"]
+    build_before = client.get("/api/overview").headers["etag"]
+    mains, dels, _ = synthetic.generate()
+    run = orchestrate.daily_check(s, transport=synthetic.MockTransport(mains + dels))
+    assert run["published"] == 0
+    after = client.get("/api/meta")
+    assert after.headers["etag"] != before
+    assert client.get("/api/meta", headers={"If-None-Match": before}).status_code == 200
+    assert client.get("/api/overview").headers["etag"] == build_before  # the data did not change

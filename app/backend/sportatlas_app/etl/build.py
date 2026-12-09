@@ -188,14 +188,40 @@ def _deletion_records(deletions: list[DeletionList], active: pd.DataFrame, mains
             g = match_seat_only(ref.ekatte, r.seat)
             muni.append(g["municipality_code"])
             dist.append(g["district_code"])
+    sport_by_record = _deletion_sports(recs, act, mains)
     out = pd.DataFrame({
         "registration_no": recs["registration_no"], "club_name": recs["club_name"],
         "deletion_date": recs["deletion_date"].where(recs["deletion_date_quality"] == "ok"),
-        "reason_category": recs["reason_category"], "sport_raw": recs["sport"], "sport_canonical": recs["sport_canonical"],
+        "reason_category": recs["reason_category"], "sport_raw": recs["sport"], "sport_canonical": sport_by_record,
         "seat_raw": recs["seat"], "municipality_code": muni, "district_code": dist,
         "first_list_label": recs["first_seen"].str[2:], "last_list_label": recs["last_seen"].str[2:],
     })
     return out[cols]
+
+
+def _deletion_sports(recs: pd.DataFrame, act: pd.DataFrame, mains: list[MainVersion]) -> list[str]:
+    """Sport of each deletion record by registration number, not by label (FIX_SPEC_1 B2):
+
+    1. the exact registration number occurs in a main list -> the canonical sport of its latest main-list row;
+    2. otherwise its prefix (the part before "-", also for placeholders like "193-000") occurs in a main list ->
+       the prefix's canonical sport (the sport of the prefix's rows in the latest version where it occurs);
+    3. otherwise the raw label mapped through the main-list labels (``sport_canonical`` of the record).
+    """
+    seq = {f"A_{m.label}": k for k, m in enumerate(mains)}
+    rows = act.assign(seq=act["snapshot_id"].map(seq))
+    numbered = rows[rows["registration_no"] != ""].sort_values("seq", kind="stable")
+    by_number = numbered.groupby("registration_no")["sport_canonical"].last()
+    valid = rows[rows["regno_valid"] & (rows["sport_canonical"] != "")]
+    latest = valid[valid["seq"] == valid.groupby("prefix")["seq"].transform("max")]
+    by_prefix = latest.groupby("prefix")["sport_canonical"].agg(lambda x: x.value_counts().index[0])
+    out = []
+    for regno, label_sport in zip(recs["registration_no"], recs["sport_canonical"]):
+        sport = by_number.get(regno) if regno else None
+        if not sport:
+            prefix = regno.split("-")[0] if "-" in (regno or "") else ""
+            sport = by_prefix.get(prefix) if prefix else None
+        out.append(sport or label_sport)
+    return out
 
 
 # ---------- writing ----------
