@@ -1,0 +1,12 @@
+# Local smoke test on synthetic data (no network access to the portal):
+#   app/backend/.venv/bin/python app/backend/scripts/make_fixture_db.py data-fixture
+#   docker compose -f docker-compose.yml -f docker-compose.fixture.yml up --build
+# Served on http://localhost:18080 so it can run next to the real stack.
+services:
+  app:
+    ports: !override
+      - "18080:8080"
+    volumes: !override
+      - ./data-fixture:/data
+    environment:
+      SYNC_ENABLED: "false"

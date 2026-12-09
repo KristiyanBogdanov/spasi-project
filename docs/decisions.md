@@ -1,0 +1,12 @@
+# Implementation decisions
+
+Decisions taken during the implementation where the specification (`specs/v2/IMPLEMENTATION_SPEC.md`), the concept (v1.5) and the design (v1.0) left a choice open or disagreed. Each entry: what, why, milestone.
+
+| # | Decision | Why | M |
+|---|---|---|---|
+| I-01 | Added/removed flows count **valid** registration numbers only (distinct per version). The transition 04.2022 → 01.2025 therefore shows +780 / **−388**; the prototype and the acceptance table in spec §15.2 show −389. | Spec §4.2, §4.7 and §8.2 define flows over valid numbers and say that rows with an invalid number take no part in flows. The prototype counted the one malformed number of 04.2022 as "removed". Data/behaviour → the spec definition wins. | 1 |
+| I-02 | Legal entities = distinct normalised EIK (9-digit valid, or shorter and valid after zero-padding). 04.2022 → 3 822 (spec); the prototype shows 3 824 (it also used the registration-history rule of the analysis). | Spec §4.2 defines exactly these two rules. | 1 |
+| I-03 | The fixture compose override (`docker-compose.fixture.yml`) publishes on port **18080**. The main `docker-compose.yml` keeps `8080:8080` as specified. | Port 8080 is used by another process on the development machine; the fixture stack must be able to run next to the real one. | 1 |
+| I-04 | Schema additions: `sports.slug`, `federations.slug` (spec §9.1 asks for them); `sync_state.uri / remote_updated_at / remote_version / n_rows` (the daily check compares portal metadata, spec §7.2); a `deletion_rows` table with the allowlisted fields of every deletion list (reason stored only as its category), from which `deletion_records` is rebuilt on every build. | Deletion records are keyed by number + stated date + name + duplicate rank; storing only the deduplicated records with a nulled date (when its quality is not ok) would make an exact rebuild impossible when a list is republished. All stored fields are on the allowlist (§6.1). | 1 |
+| I-05 | Browser checks at 390 px and 1280 px are made in Chrome by loading the app in same-origin iframes of exactly that width (the Chrome window of this machine cannot be resized below 1512 px); Playwright additionally takes 1280/390 screenshots. | Spec §0.3 requires real-browser checks at both widths. | 1 |
+| I-06 | Build tooling is installed from the public package registries (PyPI, npm, Docker Hub). | Needed to build; the network rule of the spec concerns data sources. No project data is sent anywhere. | 1 |

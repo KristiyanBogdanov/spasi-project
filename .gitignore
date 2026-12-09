@@ -1,0 +1,31 @@
+# Runtime data: registry rows, NSI reference files, databases, logs. Never commit.
+/data/
+/data-fixture/
+*.sqlite
+*.sqlite.new
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Frontend
+app/frontend/node_modules/
+app/frontend/dist/
+app/frontend/test-results/
+app/frontend/playwright-report/
+app/frontend/blob-report/
+app/frontend/.vite/
+
+# Screenshots with real data stay local
+docs/screenshots/real/
+
+# OS / editors
+.DS_Store
+.env
+.env.*
