@@ -4,6 +4,7 @@ import type { DeletionsData } from '../api/hooks';
 import { fmt } from '../lib/format';
 import { FONT, type EChartsOption } from './echarts';
 import { EChart, TOOLTIP_BASE } from './EChart';
+import { SrTable } from '../components/ui';
 
 export const DEL_COLORS = ['#1d4ed8', '#c2417a', '#7c3aed', '#8a6d00'];
 export const DEL_OTHER = '#c9ced8';
@@ -57,9 +58,13 @@ export function buildDeletionsOption(data: DeletionsData): EChartsOption {
 
 export function DeletionsChart({ data }: { data: DeletionsData }) {
   const option = useMemo(() => buildDeletionsOption(data), [data]);
+  const label = data.by === 'reason' ? 'Заличени клубове по година и основание' : 'Заличени клубове по година и спорт';
   return (
-    <EChart option={option} label={data.by === 'reason' ? 'Заличени клубове по година и основание' : 'Заличени клубове по година и спорт'}
-      style={{ width: '100%', height: 230 }} />
+    <>
+      <EChart option={option} label={label} style={{ width: '100%', height: 230 }} />
+      <SrTable caption={label} header={['Година', ...data.keys.map((k) => (k.key === 'other' ? 'други' : k.label)), 'Общо']}
+        rows={data.years.map((y) => [y.year, ...y.values, y.total])} />
+    </>
   );
 }
 

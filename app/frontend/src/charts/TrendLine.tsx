@@ -5,6 +5,7 @@ import { clubsWord, fmt, sgn, vlab } from '../lib/format';
 import { asOfMs, axisBreaks, fillEndIndex } from '../lib/versions';
 import { echarts, FONT, type EChartsOption } from './echarts';
 import { TOOLTIP_BASE } from './EChart';
+import { SrTable } from '../components/ui';
 
 export interface TrendSeries { name: string; color: string; values: number[] } // one value per version (all versions)
 
@@ -342,6 +343,8 @@ export function TrendChart({ spec, aspect, group, onHover }: { spec: TrendSpec; 
             showAt(kb.current);
           } else if (e.key === 'Escape') chart.current?.dispatchAction({ type: 'hideTip' });
         }} />
+      <SrTable caption={spec.ariaLabel} header={['Версия', ...spec.series.map((x) => x.name)]}
+        rows={spec.versions.slice(spec.from).map((x, k) => [vlab(x.label), ...spec.series.map((sr) => sr.values[spec.from + k])])} />
       {breakTip && (
         <div className="dtip" role="status" style={{ position: 'absolute', left: breakTip.x + 14, top: breakTip.y, transform: 'translateY(-50%)', pointerEvents: 'none', zIndex: 3 }}>
           {breakTip.text}

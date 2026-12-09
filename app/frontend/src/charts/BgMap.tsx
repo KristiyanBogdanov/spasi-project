@@ -5,6 +5,7 @@ import { fmt, sgn } from '../lib/format';
 import { classOf, darken, HATCH, legendOf, SCALES, type ScaleName } from '../lib/scales';
 import { echarts, type EChartsOption } from './echarts';
 import { EChart, TOOLTIP_BASE } from './EChart';
+import { SrTable } from '../components/ui';
 
 const registered = new Set<string>();
 let hatchCanvas: HTMLCanvasElement | null = null;
@@ -159,6 +160,8 @@ export function BgMap({ spec, onSelect }: { spec: MapSpec; onSelect?: (code: str
     <div className="mapbox">
       <EChart option={option} label={'Карта на България: ' + spec.legendTitle} style={{ position: 'absolute', inset: 0 }}
         onEvents={{ click: (p) => p.seriesIndex === 0 && onSelect?.(p.name) }} />
+      <SrTable caption={'Карта на България: ' + spec.legendTitle} header={[spec.level === 'm' ? 'Община' : 'Област', spec.legendTitle]}
+        rows={Object.keys(spec.names).map((c) => [spec.names[c], spec.zero?.[c] ? 'без клубове' : SCALES[spec.scale].signed ? sgn(spec.values[c] ?? 0) : fmt(spec.values[c] ?? 0)])} />
     </div>
   );
 }

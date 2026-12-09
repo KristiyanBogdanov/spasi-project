@@ -11,7 +11,8 @@ test('trends: line, flows, window sum, deletions toggle and exports', async ({ p
   await page.getByRole('button', { name: 'По основание' }).click();
   await expect(page).toHaveURL(/del=reason/);
   await expect(page.getByRole('img', { name: 'Заличени клубове по година и основание' })).toBeVisible();
-  await expect(page.getByText('Прекратено членство във федерацията')).toBeVisible();
+  await expect(page.locator('span', { hasText: 'Прекратено членство във федерацията' }).first()).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'Прекратено членство във федерацията' })).toBeAttached(); // hidden data table for screen readers
   const card = page.locator('section', { has: page.getByRole('heading', { name: 'Клубове във всяка версия на регистъра' }) });
   const [png] = await Promise.all([page.waitForEvent('download'), card.getByRole('button', { name: 'PNG' }).click()]);
   expect(png.suggestedFilename()).toBe('sportatlas_dinamika_2026-09-25.png');

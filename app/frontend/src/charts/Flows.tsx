@@ -5,6 +5,7 @@ import { fmt, vlab } from '../lib/format';
 import { asOfMs, axisBreaks, fillEndIndex } from '../lib/versions';
 import { echarts, FONT, type EChartsOption } from './echarts';
 import { TOOLTIP_BASE } from './EChart';
+import { SrTable } from '../components/ui';
 import { breakGraphic } from './TrendLine';
 
 const CAP = 200;
@@ -151,7 +152,13 @@ export function FlowsChart({ spec, aspect }: { spec: FlowSpec; aspect: [number, 
       c.setOption({ graphic: flowBreakGraphic(c, spec.versions) });
     }
   }, [option]); // eslint-disable-line react-hooks/exhaustive-deps
-  return <div ref={ref} role="img" aria-label="Вписани и отпаднали клубове между версиите" style={{ width: '100%', aspectRatio: `${aspect[0]} / ${aspect[1]}` }} />;
+  return (
+    <>
+      <div ref={ref} role="img" aria-label="Вписани и отпаднали клубове между версиите" style={{ width: '100%', aspectRatio: `${aspect[0]} / ${aspect[1]}` }} />
+      <SrTable caption="Вписани и отпаднали клубове между версиите" header={['Версия', 'Вписани', 'Отпаднали']}
+        rows={spec.versions.slice(1).map((x, k) => [vlab(x.label), spec.added[k + 1] ?? 0, spec.removed[k + 1] ?? 0])} />
+    </>
+  );
 }
 
 /** White gap over the break (as in the prototype), no marks. */
