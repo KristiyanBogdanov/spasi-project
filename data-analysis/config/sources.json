@@ -9,7 +9,7 @@
     "records_per_page": 50
   },
   "http": {
-    "user_agent": "SportAtlasBG-research/0.1 (academic data analysis)",
+    "user_agent": "SportAtlasBG/1.0 (academic open-data project)",
     "connect_timeout_s": 10,
     "read_timeout_s": 120,
     "max_retries": 3,

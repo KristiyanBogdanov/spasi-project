@@ -29,3 +29,4 @@ docs/screenshots/real/
 .DS_Store
 .env
 .env.*
+/data-dev/

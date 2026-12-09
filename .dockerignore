@@ -18,3 +18,4 @@ app/backend/tests
 app/frontend/tests
 app/frontend/test-results
 app/frontend/playwright-report
+data-dev

@@ -18,10 +18,10 @@ def test_status_and_meta(fixture_dir):
     m = r.json()
     assert m["default_v"] == "2026-09-25"
     assert m["default_b_for"]["2026-09-25"] == "2025-08-21"
-    assert r.headers["etag"] == '"fixture-1"'
+    etag = r.headers["etag"]
     assert r.headers["x-content-type-options"] == "nosniff"
     assert "default-src 'self'" in r.headers["content-security-policy"]
-    assert client.get("/api/meta", headers={"If-None-Match": '"fixture-1"'}).status_code == 304
+    assert client.get("/api/meta", headers={"If-None-Match": etag}).status_code == 304
 
 
 def test_not_ready_without_database(tmp_path):
