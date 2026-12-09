@@ -266,7 +266,8 @@ function SportsCards({ place, comparing, title, v, b }: { place: Place; comparin
   const present = place.by_sport.filter((x) => x.clubs > 0);
   const rows = present.map((x) => ({ key: x.slug, name: bySlug[x.slug]?.short ?? x.slug, value: x.clubs, tip: (bySlug[x.slug]?.name ?? x.slug) + ': ' + x.clubs }));
   const shown = all ? rows : rows.slice(0, 10);
-  const changes: DivRow[] = place.by_sport.map((x) => ({ key: x.slug, name: bySlug[x.slug]?.short ?? x.slug, d: x.clubs - x.clubs_b,
+  const nat = Object.fromEntries(meta.sports.map((s, k) => [s.slug, meta.sports.length - k])); // meta.sports is ordered by national size
+  const changes: DivRow[] = place.by_sport.map((x) => ({ key: x.slug, name: bySlug[x.slug]?.short ?? x.slug, d: x.clubs - x.clubs_b, w: nat[x.slug] ?? 0,
     tip: (bySlug[x.slug]?.name ?? x.slug) + ': ' + x.clubs_b + ' → ' + x.clubs }));
   const { up, down } = splitChanges(changes);
   const sub = comparing ? title : undefined;

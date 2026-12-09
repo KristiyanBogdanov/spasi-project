@@ -307,7 +307,7 @@ export function RankList({ rows, labelW, max }: { rows: RankRow[]; labelW: numbe
   );
 }
 
-export interface DivRow { key: string; name: string; d: number; tip: string; extra?: string }
+export interface DivRow { key: string; name: string; d: number; tip: string; extra?: string; w?: number } // w: size, breaks ties (bigger first)
 
 export function divScale(rows: DivRow[]) {
   const maxPos = Math.max(0, ...rows.map((r) => r.d));
@@ -350,8 +350,9 @@ export function DivergingList({ up, down, labelW, extra = false }: { up: DivRow[
 
 /** Split changes into increases (desc) and decreases (largest decline first), dropping zeros. */
 export function splitChanges(rows: DivRow[], nUp = Infinity, nDown = Infinity): { up: DivRow[]; down: DivRow[] } {
-  const up = rows.filter((r) => r.d > 0).sort((a, b) => b.d - a.d || a.name.localeCompare(b.name, 'bg')).slice(0, nUp);
-  const down = rows.filter((r) => r.d < 0).sort((a, b) => a.d - b.d || a.name.localeCompare(b.name, 'bg')).slice(0, nDown);
+  const tie = (a: DivRow, b: DivRow) => (b.w ?? 0) - (a.w ?? 0) || a.name.localeCompare(b.name, 'bg');
+  const up = rows.filter((r) => r.d > 0).sort((a, b) => b.d - a.d || tie(a, b)).slice(0, nUp);
+  const down = rows.filter((r) => r.d < 0).sort((a, b) => a.d - b.d || tie(a, b)).slice(0, nDown);
   return { up, down };
 }
 

@@ -231,3 +231,17 @@ table.tbl.clubs td { padding: 9px 10px; }
 table.tbl.ind td { padding: 11px 10px; }
 table.tbl.ind td.lab { color: var(--muted); font-size: 14px; }
 @media (max-width: 640px) { .addpop { position: fixed; left: 16px; right: 16px; top: 120px; width: auto; } }
+
+/* ---------- heatmap ---------- */
+table.heat { border-collapse: separate; border-spacing: 2px; font-size: 12.5px; width: 100%; min-width: 1040px; table-layout: fixed; }
+table.heat thead th { font-weight: 500; color: var(--muted); padding: 4px 8px; }
+table.heat thead th.sp { color: var(--ink); padding: 4px 2px; vertical-align: bottom; line-height: 1.25; font-weight: 500; }
+table.heat th.nmcell { text-align: left; font-weight: 500; padding: 0 8px; white-space: nowrap; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+table.heat th.nmcell .nm.lk { color: var(--ink); }
+table.heat th.nmcell .nm.lk:hover { color: var(--primary); }
+table.heat td.tot { text-align: right; padding: 0 8px; color: var(--muted); }
+table.heat td.cell { height: 26px; text-align: center; border-radius: 3px; }
+.stick { position: sticky; left: 0; background: #ffffff; z-index: 1; }
+.sidecard { display: flex; flex-direction: column; }
+.sidecard .push { margin-top: auto; }
+.split > .mapcard2 { align-self: start; }
