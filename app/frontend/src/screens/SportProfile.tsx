@@ -67,8 +67,8 @@ export function SportProfile() {
   // side list
   const rows = data ? (level === 'm' ? data.by_municipality : data.by_district) : [];
   const ranked = rows.filter((r) => r.clubs > 0).sort((x, y) => y.clubs - x.clubs || (unitNames[x.code] ?? '').localeCompare(unitNames[y.code] ?? '', 'bg'));
-  const rankRows = (allSide ? ranked : ranked.slice(0, 12)).map((r) => ({ key: r.code, name: unitNames[r.code] ?? r.code, value: r.clubs, tip: (unitNames[r.code] ?? r.code) + ': ' + r.clubs }));
-  const changes: DivRow[] = rows.map((r) => ({ key: r.code, name: unitNames[r.code] ?? r.code, d: r.clubs - r.clubs_b, w: r.clubs, tip: `${unitNames[r.code] ?? r.code}: ${r.clubs_b} → ${r.clubs}` }));
+  const rankRows = (allSide ? ranked : ranked.slice(0, 12)).map((r) => ({ key: r.code, name: unitNames[r.code] ?? r.code, value: r.clubs, tip: (unitNames[r.code] ?? r.code) + ': ' + fmt(r.clubs) }));
+  const changes: DivRow[] = rows.map((r) => ({ key: r.code, name: unitNames[r.code] ?? r.code, d: r.clubs - r.clubs_b, w: r.clubs, tip: `${unitNames[r.code] ?? r.code}: ${fmt(r.clubs_b)} → ${fmt(r.clubs)}` }));
   const split = splitChanges(changes, allSide ? Infinity : 6, allSide ? Infinity : 6);
   const fullSplit = splitChanges(changes);
   const canMore = chg ? fullSplit.up.length > 6 || fullSplit.down.length > 6 : ranked.length > 12;

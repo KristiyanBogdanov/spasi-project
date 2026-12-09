@@ -82,3 +82,13 @@ export function capitalize(s: string): string {
 export function lowerBg(s: string): string {
   return s.toLocaleLowerCase('bg');
 }
+
+/** Added count with a plus sign; zero is "0", never "+0" (spec A.1, FIX_SPEC_1 C2). */
+export function plusCount(n: number): string {
+  return n ? '+' + fmt(n) : '0';
+}
+
+/** Removed count with U+2212; zero is "0", never "−0". */
+export function minusCount(n: number): string {
+  return n ? MINUS + fmt(n) : '0';
+}

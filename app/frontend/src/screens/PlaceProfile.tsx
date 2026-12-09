@@ -265,11 +265,11 @@ function SportsCards({ place, comparing, title, v, b }: { place: Place; comparin
   const [allChg, setAllChg] = useState(false);
   const bySlug = Object.fromEntries(meta.sports.map((s) => [s.slug, s]));
   const present = place.by_sport.filter((x) => x.clubs > 0);
-  const rows = present.map((x) => ({ key: x.slug, name: bySlug[x.slug]?.short ?? x.slug, value: x.clubs, tip: (bySlug[x.slug]?.name ?? x.slug) + ': ' + x.clubs }));
+  const rows = present.map((x) => ({ key: x.slug, name: bySlug[x.slug]?.short ?? x.slug, value: x.clubs, tip: (bySlug[x.slug]?.name ?? x.slug) + ': ' + fmt(x.clubs) }));
   const shown = all ? rows : rows.slice(0, 10);
   const nat = Object.fromEntries(meta.sports.map((s, k) => [s.slug, meta.sports.length - k])); // meta.sports is ordered by national size
   const changes: DivRow[] = place.by_sport.map((x) => ({ key: x.slug, name: bySlug[x.slug]?.short ?? x.slug, d: x.clubs - x.clubs_b, w: nat[x.slug] ?? 0,
-    tip: (bySlug[x.slug]?.name ?? x.slug) + ': ' + x.clubs_b + ' → ' + x.clubs }));
+    tip: (bySlug[x.slug]?.name ?? x.slug) + ': ' + fmt(x.clubs_b) + ' → ' + fmt(x.clubs) }));
   const { up, down } = splitChanges(changes); // all changed sports: CSV and PNG
   const capped = splitChanges(changes, 8, 8); // FIX_SPEC_1 A4: 8 increases + 8 decreases on screen
   const moreChg = up.length > 8 || down.length > 8;

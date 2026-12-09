@@ -54,7 +54,7 @@ export function HeatTable({ data, linkTo }: { data: HeatmapData; linkTo: (p: str
               {r.values.map((n, k) => {
                 const c = cellOf(n, r.clubs);
                 return (
-                  <td key={k} className="cell num" style={{ background: c.bg, color: c.fg }} title={`${r.name}, ${data.sport_names[k].name}: ${n} от ${r.clubs} клуба`}>
+                  <td key={k} className="cell num" style={{ background: c.bg, color: c.fg }} title={`${r.name}, ${data.sport_names[k].name}: ${fmt(n)} от ${fmt(r.clubs)} клуба`}>
                     {c.text}
                   </td>
                 );

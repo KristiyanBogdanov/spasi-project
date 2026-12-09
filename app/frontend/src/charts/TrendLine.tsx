@@ -1,7 +1,7 @@
 // Line of clubs per registry version on a time axis with breaks (spec §11.6.3, prototype lineChart()).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { VersionInfo } from '../api/client';
-import { clubsWord, fmt, sgn, vlab } from '../lib/format';
+import { clubsWord, fmt, minusCount, plusCount, sgn, vlab } from '../lib/format';
 import { asOfMs, axisBreaks, fillEndIndex } from '../lib/versions';
 import { echarts, FONT, type EChartsOption } from './echarts';
 import { TOOLTIP_BASE } from './EChart';
@@ -240,7 +240,7 @@ export function buildTrendOption(spec: TrendSpec, width: number, height: number)
         if (spec.flowsFoot) {
           const a = spec.flowsFoot.added[i] ?? 0;
           const rm = spec.flowsFoot.removed[i] ?? 0;
-          foot = (a ? '+' + fmt(a) : '0') + ' вписани · ' + (rm ? '−' + fmt(rm) : '0') + ' отпаднали';
+          foot = plusCount(a) + ' вписани · ' + minusCount(rm) + ' отпаднали';
         } else foot = i > 0 ? 'изменение спрямо ' + vlab(versions[i - 1].label) : 'първа публикувана версия';
         return `<div style="font-weight:600">${vlab(versions[i].label)}</div>${rows.join('')}<div style="color:#d5d9e1">${foot}</div>`;
       },
@@ -370,7 +370,7 @@ export function TrendChart({ spec, aspect, group, onHover }: { spec: TrendSpec; 
           } else if (e.key === 'Escape') chart.current?.dispatchAction({ type: 'hideTip' });
         }} />
       <SrTable caption={spec.ariaLabel} header={['Версия', ...spec.series.map((x) => x.name)]}
-        rows={spec.versions.slice(spec.from).map((x, k) => [vlab(x.label), ...spec.series.map((sr) => sr.values[spec.from + k])])} />
+        rows={spec.versions.slice(spec.from).map((x, k) => [vlab(x.label), ...spec.series.map((sr) => fmt(sr.values[spec.from + k]))])} />
       {breakTip && (
         <div className="dtip" role="status" style={{ position: 'absolute', left: breakTip.x + 14, top: breakTip.y, transform: 'translateY(-50%)', pointerEvents: 'none', zIndex: 3 }}>
           {breakTip.text}

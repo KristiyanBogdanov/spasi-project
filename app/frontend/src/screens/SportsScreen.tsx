@@ -6,7 +6,7 @@ import { HeatLegend, heatmapBody, HeatTable } from '../charts/Heatmap';
 import {
   CollapseButton, Card, CardError, DivergingList, Empty, ExportButtons, RankList, SearchInput, Segmented, SkeletonCard, splitChanges, type DivRow } from '../components/ui';
 import { downloadCsv } from '../lib/csv';
-import { lowerBg, vlab } from '../lib/format';
+import { fmt, lowerBg, vlab } from '../lib/format';
 import { exportPng } from '../lib/png';
 import { divergingListBody, rankListBody } from '../lib/pngLists';
 import { fileName } from '../lib/translit';
@@ -33,11 +33,11 @@ export function SportsScreen() {
   const shown = all === '1' || term ? hits : hits.slice(0, 15);
   const rankRows = shown.map((x) => ({
     key: x.slug, name: x.short, value: x.clubs,
-    tip: fed ? `${x.name}: ${x.clubs}` : `${x.name}: ${x.clubs} клуба в ${x.municipalities_with_club} общини`,
+    tip: fed ? `${x.name}: ${fmt(x.clubs)}` : `${x.name}: ${fmt(x.clubs)} клуба в ${fmt(x.municipalities_with_club ?? 0)} общини`,
     to: fed ? undefined : linkTo('/sport/' + x.slug),
   }));
   const val = (x: SportRow, cur: boolean) => (chg === 'munis' ? (cur ? x.municipalities_with_club : x.municipalities_with_club_b) ?? 0 : cur ? x.clubs : x.clubs_b);
-  const changes: DivRow[] = (items ?? []).map((x) => ({ key: x.slug, name: x.short, d: val(x, true) - val(x, false), w: x.clubs, tip: `${x.name}: ${val(x, false)} → ${val(x, true)}` }));
+  const changes: DivRow[] = (items ?? []).map((x) => ({ key: x.slug, name: x.short, d: val(x, true) - val(x, false), w: x.clubs, tip: `${x.name}: ${fmt(val(x, false))} → ${fmt(val(x, true))}` }));
   const { up, down } = splitChanges(changes, 8, 8);
 
   const rankTitle = fed ? 'Клубове по федерация' : 'Клубове по спорт';

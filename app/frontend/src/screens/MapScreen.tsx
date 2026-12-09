@@ -209,7 +209,7 @@ function PlacePanel({ unit, units, level, sportName, v, b, districtName, muniCou
   const sportsByslug = Object.fromEntries(vsCtx.meta.sports.map((s) => [s.slug, s]));
   const top = place.data && place.data.code === unit.code
     ? place.data.by_sport.filter((x) => x.clubs > 0).slice(0, 5).map((x) => ({
-        key: x.slug, name: sportsByslug[x.slug]?.short ?? x.slug, value: x.clubs, tip: (sportsByslug[x.slug]?.name ?? x.slug) + ': ' + x.clubs,
+        key: x.slug, name: sportsByslug[x.slug]?.short ?? x.slug, value: x.clubs, tip: (sportsByslug[x.slug]?.name ?? x.slug) + ': ' + fmt(x.clubs),
       }))
     : null;
   const stats = [

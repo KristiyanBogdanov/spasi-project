@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chipLabel, fmt, monthYear, pct, sgn, share1, sofiaDate, vlab } from '../../src/lib/format';
+import { chipLabel, fmt, minusCount, monthYear, pct, plusCount, sgn, share1, sofiaDate, vlab } from '../../src/lib/format';
 
 describe('format', () => {
   it('uses a non-breaking thousands separator', () => {
@@ -30,5 +30,14 @@ describe('format', () => {
   });
   it('shows the check date in Europe/Sofia', () => {
     expect(sofiaDate('2026-12-08T23:30:00Z')).toBe('09.12.2026');
+  });
+});
+
+describe('signed counts (FIX_SPEC_1 C2)', () => {
+  it('prints zero without a sign', () => {
+    expect(plusCount(0)).toBe('0');
+    expect(minusCount(0)).toBe('0');
+    expect(plusCount(1070)).toBe('+1 070');
+    expect(minusCount(58)).toBe('−58');
   });
 });

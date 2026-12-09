@@ -1,7 +1,7 @@
 // Added / removed clubs between consecutive versions, under the Trends line on the same broken axis (spec §11.6.4).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { VersionInfo } from '../api/client';
-import { fmt, vlab } from '../lib/format';
+import { fmt, minusCount, plusCount, vlab } from '../lib/format';
 import { asOfMs, axisBreaks, fillEndIndex } from '../lib/versions';
 import { echarts, FONT, type EChartsOption } from './echarts';
 import { TOOLTIP_BASE } from './EChart';
@@ -75,7 +75,7 @@ export function buildFlowOption(spec: FlowSpec, width: number): EChartsOption {
       formatter: (p: { data: number[] }) => {
         const i = p.data[1];
         const after = breaks.find(([, b]) => b === i);
-        return `${vlab(versions[i].label)}: +${fmt(spec.added[i] ?? 0)} вписани, −${fmt(spec.removed[i] ?? 0)} отпаднали` +
+        return `${vlab(versions[i].label)}: ${plusCount(spec.added[i] ?? 0)} вписани, ${minusCount(spec.removed[i] ?? 0)} отпаднали` +
           (after ? ` (за целия период ${vlab(versions[after[0]].label)} – ${vlab(versions[after[1]].label)})` : '');
       },
     },
@@ -156,7 +156,7 @@ export function FlowsChart({ spec, aspect }: { spec: FlowSpec; aspect: [number, 
     <>
       <div ref={ref} role="img" aria-label="Вписани и отпаднали клубове между версиите" style={{ width: '100%', aspectRatio: `${aspect[0]} / ${aspect[1]}` }} />
       <SrTable caption="Вписани и отпаднали клубове между версиите" header={['Версия', 'Вписани', 'Отпаднали']}
-        rows={spec.versions.slice(1).map((x, k) => [vlab(x.label), spec.added[k + 1] ?? 0, spec.removed[k + 1] ?? 0])} />
+        rows={spec.versions.slice(1).map((x, k) => [vlab(x.label), fmt(spec.added[k + 1] ?? 0), fmt(spec.removed[k + 1] ?? 0)])} />
     </>
   );
 }
@@ -181,7 +181,7 @@ export function FlowLegend({ sumLabel, added, removed }: { sumLabel: string; add
       </div>
       <span>
         {sumLabel}
-        <span style={{ fontWeight: 600, color: '#0f766e' }}>+{fmt(added)}</span> / <span style={{ fontWeight: 600, color: '#c2410c' }}>−{fmt(removed)}</span>
+        <span style={{ fontWeight: 600, color: added ? '#0f766e' : '#5b6270' }}>{plusCount(added)}</span> / <span style={{ fontWeight: 600, color: removed ? '#c2410c' : '#5b6270' }}>{minusCount(removed)}</span>
       </span>
     </div>
   );

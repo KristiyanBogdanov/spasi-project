@@ -9,7 +9,7 @@ import { buildFlowOption, flowBreakGraphic, FlowLegend, FlowsChart, type FlowSpe
 import { breakGraphic, buildTrendOption, TrendChart, useIsPhone, type TrendSpec } from '../charts/TrendLine';
 import { Card, CardError, ExportButtons, H1, Segmented, Skeleton } from '../components/ui';
 import { downloadCsv } from '../lib/csv';
-import { fmt, vlab } from '../lib/format';
+import { minusCount, plusCount, vlab } from '../lib/format';
 import { echartsBody, exportPng, PNG_INNER, S } from '../lib/png';
 import { fileName } from '../lib/translit';
 
@@ -70,7 +70,7 @@ export function TrendsScreen() {
         }
         g.fillStyle = '#6b7280';
         g.fillText('спрямо предходната версия', x, y);
-        const parts: [string, string, number][] = [[sumLabel, '#4b5260', 400], ['+' + fmt(t.window.added), '#0f766e', 600], [' / ', '#4b5260', 400], ['−' + fmt(t.window.removed), '#c2410c', 600]];
+        const parts: [string, string, number][] = [[sumLabel, '#4b5260', 400], [plusCount(t.window.added), t.window.added ? '#0f766e' : '#5b6270', 600], [' / ', '#4b5260', 400], [minusCount(t.window.removed), t.window.removed ? '#c2410c' : '#5b6270', 600]];
         let w = 0;
         for (const [txt, , wt] of parts) { g.font = `${wt} 12.5px ${FONT}`; w += g.measureText(txt).width; }
         let rx = PNG_INNER - w;

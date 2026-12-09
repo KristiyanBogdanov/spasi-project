@@ -63,7 +63,7 @@ export function DeletionsChart({ data }: { data: DeletionsData }) {
     <>
       <EChart option={option} label={label} style={{ width: '100%', height: 280 }} />
       <SrTable caption={label} header={['Година', ...data.keys.map((k) => (k.key === 'other' ? 'други' : k.label)), 'Общо']}
-        rows={data.years.map((y) => [y.year, ...y.values, y.total])} />
+        rows={data.years.map((y) => [y.year, ...y.values.map(fmt), fmt(y.total)])} />
     </>
   );
 }
