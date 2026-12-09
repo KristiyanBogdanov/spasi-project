@@ -47,7 +47,9 @@ class CountingTransport:
         resources, total = self.inner.list_resources()
         self.listed = len(resources)
         state = self.store.load_state() if self.store else {"resources": {}}
-        self.total = sum(1 for r in resources if not state["resources"].get(str(r["id"]), {}).get("versions"))
+        known = state["resources"]
+        self.total = sum(1 for r in resources if not known.get(str(r["id"]), {}).get("versions")
+                         and not known.get(str(r["id"]), {}).get("reviewed_exclusion"))
         if self.runtime is not None:
             self.runtime.set_progress("download", 0, self.total)
         log.info("[sync] listing ok: %d resources (%d to download)", len(resources), self.total)
