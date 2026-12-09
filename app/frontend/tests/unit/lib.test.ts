@@ -44,3 +44,48 @@ describe('file names', () => {
     expect(fileName(['klubove', 'gabrovo'], '2026-09-25', 'csv')).toBe('sportatlas_klubove_gabrovo_2026-09-25.csv');
   });
 });
+
+import { axisFraction, niceMax, niceStep, yRange } from '../../src/charts/TrendLine';
+import { classOf, legendOf } from '../../src/lib/scales';
+
+describe('trend line helpers', () => {
+  it('nice numbers and fitted ranges', () => {
+    expect(niceMax(4487)).toBe(5000);
+    expect(niceMax(130)).toBe(150);
+    expect(niceStep(2.25)).toBe(2.5);
+    expect(yRange([45, 53], true)).toEqual({ y0: 44, y1: 54, step: 2 });
+    expect(yRange([4487, 86], false)).toEqual({ y0: 0, y1: 5000, step: 1250 });
+  });
+  it('maps time to the broken axis', () => {
+    const f = axisFraction(versions, 0);
+    expect(f(Date.parse('2019-07-31T00:00:00Z'))).toBeCloseTo(0);
+    expect(f(Date.parse('2026-09-25T00:00:00Z'))).toBeCloseTo(1);
+  });
+});
+
+describe('map scales', () => {
+  it('classes for every scale', () => {
+    expect(classOf('count', 0)).toBe(0);
+    expect(classOf('count', 2)).toBe(1);
+    expect(classOf('count', 100)).toBe(5);
+    expect(classOf('sports', 1)).toBe(1);
+    expect(classOf('sport', 0)).toBe(0);
+    expect(classOf('sport', 10)).toBe(4);
+    expect(classOf('dcount', 49)).toBe(0);
+    expect(classOf('dcount', 500)).toBe(4);
+    expect(classOf('dsport', 25)).toBe(4);
+    expect(classOf('change', -3)).toBe(0);
+    expect(classOf('change', 0)).toBe(2);
+    expect(classOf('change', 10)).toBe(5);
+    expect(classOf('sportchange', -1)).toBe(1);
+    expect(classOf('sportchange', 2)).toBe(4);
+    expect(classOf('dchange', 50)).toBe(5);
+    expect(classOf('dsportchange', 3)).toBe(4);
+    expect(classOf('change', 5, true)).toBe(-1);
+  });
+  it('legend counts and the hatched "без клубове" item last', () => {
+    const l = legendOf('change', [0, 1, -5, 0], [true, false, false, false]);
+    expect(l[l.length - 1].label).toBe('без клубове (1)');
+    expect(l.find((e) => e.label.startsWith('0 '))!.label).toBe('0 (1)');
+  });
+});

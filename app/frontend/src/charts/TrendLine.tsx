@@ -78,6 +78,26 @@ export function yearTicks(versions: VersionInfo[], from: number, compact: boolea
   return out;
 }
 
+/** Position of a time on the axis as a fraction of the plot width; each break takes 3.5 % (ECharts gap). */
+export function axisFraction(versions: VersionInfo[], from: number): (t: number) => number {
+  const ts = versions.map(asOfMs);
+  const brs = axisBreaks(versions).filter(([a]) => a >= from);
+  const t0 = ts[from];
+  const gapTime = brs.reduce((acc, [a, b]) => acc + (ts[b] - ts[a]), 0);
+  const scale = (1 - 0.035 * brs.length) / Math.max(1, ts[ts.length - 1] - t0 - gapTime);
+  return (t: number) => {
+    let f = 0;
+    let prev = t0;
+    for (const [a, b] of brs) {
+      if (t <= ts[a]) break;
+      if (t < ts[b]) return f + (ts[a] - prev) * scale + 0.035 * ((t - ts[a]) / (ts[b] - ts[a]));
+      f += (ts[a] - prev) * scale + 0.035;
+      prev = ts[b];
+    }
+    return f + (t - prev) * scale;
+  };
+}
+
 function plotData(spec: TrendSpec, s: TrendSeries): (number | string)[][] {
   const ts = spec.versions.map(asOfMs);
   const breaks = axisBreaks(spec.versions);
@@ -105,15 +125,17 @@ export function buildTrendOption(spec: TrendSpec, width: number): EChartsOption 
     return !spec.compact || ticks.length <= 4 || k % 2 === 0;
   };
   const years = yearTicks(versions, from, spec.compact);
-  const minGapPx = spec.compact ? 40 : 34;
-  const span = ts[ts.length - 1] - ts[from];
-  const keptYears = years.filter((t, k) => k === years.length - 1 || ((years[k + 1] - t) / span) * width >= minGapPx);
+  const xf = axisFraction(versions, from);
+  // drop a year label that would collide with its neighbour (prototype: 6 % of the width, 12 % on phones)
+  const minGap = (spec.compact ? 0.12 : 0.06) * width;
+  const plotW = Math.max(1, width - spec.leftAxis - 18);
+  const keptYears = years.filter((t, k) => k === years.length - 1 || (xf(years[k + 1]) - xf(t)) * plotW >= minGap);
   const winFrom = Math.max(ib, from);
   const fe = fillEndIndex(versions);
   const markAreas: object[] = [];
   if (spec.fillBand && from <= fe && fe > 0) {
     markAreas.push([
-      { xAxis: ts[from], itemStyle: { color: '#f4f5f7' }, label: { show: true, position: spec.compact ? 'insideBottomLeft' : 'insideTopLeft', formatter: spec.compact ? 'Попълване' : 'Начално попълване', color: '#5b6270', fontSize: 12, fontFamily: FONT, offset: spec.compact ? [4, -40] : [2, 0] } },
+      { xAxis: ts[from], itemStyle: { color: '#f4f5f7' }, label: { show: true, position: spec.compact ? 'insideBottomRight' : 'insideTopLeft', formatter: spec.compact ? 'Попълване' : 'Начално попълване', color: '#5b6270', fontSize: 12, fontFamily: FONT, offset: spec.compact ? [-2, -6] : [2, 0] } },
       { xAxis: ts[fe] },
     ]);
   }
@@ -134,7 +156,7 @@ export function buildTrendOption(spec: TrendSpec, width: number): EChartsOption 
     const idx = [ib, iv].filter((i, k, a) => a.indexOf(i) === k && i >= from);
     for (const i of idx) {
       const isV = i === iv;
-      const rightSide = (ts[i] - ts[from]) / span > 0.7;
+      const rightSide = xf(ts[i]) > 0.7;
       markData.push({
         coord: [ts[i], single.values[i]],
         symbol: 'circle', symbolSize: 12, itemStyle: { color: '#ffffff', borderColor: INK, borderWidth: 2 },
@@ -219,13 +241,15 @@ export function breakGraphic(chart: Chart, versions: VersionInfo[], from: number
 }
 
 /** Live chart; ``group`` connects small multiples for a shared hover. */
-export function TrendChart({ spec, aspect, group }: { spec: TrendSpec; aspect: [number, number]; group?: string }) {
+export function TrendChart({ spec, aspect, group, onHover }: { spec: TrendSpec; aspect: [number, number]; group?: string; onHover?: (i: number | null) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const chart = useRef<Chart | null>(null);
   const [width, setWidth] = useState(0);
   const [breakTip, setBreakTip] = useState<{ x: number; y: number; text: string } | null>(null);
   const option = useMemo(() => (width ? buildTrendOption(spec, width) : null), [spec, width]);
   const kb = useRef(-1);
+  const hoverCb = useRef(onHover);
+  hoverCb.current = onHover;
   useEffect(() => {
     if (!ref.current) return;
     const c = echarts.init(ref.current, null, { renderer: 'canvas' });
@@ -272,10 +296,28 @@ export function TrendChart({ spec, aspect, group }: { spec: TrendSpec; aspect: [
       }
       setBreakTip(null);
     };
-    const onOut = () => setBreakTip(null);
+    const onOut = () => {
+      setBreakTip(null);
+      hoverCb.current?.(null);
+    };
+    const onPointer = (e: { axesInfo?: { value: number }[] }) => {
+      const val = e.axesInfo?.[0]?.value;
+      if (val === undefined || !hoverCb.current) return;
+      let best = -1;
+      let dist = Infinity;
+      ts.forEach((t, i) => {
+        if (i >= spec.from && Math.abs(t - val) < dist) {
+          dist = Math.abs(t - val);
+          best = i;
+        }
+      });
+      hoverCb.current(best >= 0 ? best : null);
+    };
+    c.on('updateAxisPointer', onPointer as never);
     zr.on('mousemove', onMove);
     zr.on('globalout', onOut);
     return () => {
+      c.off('updateAxisPointer', onPointer as never);
       zr.off('mousemove', onMove);
       zr.off('globalout', onOut);
     };

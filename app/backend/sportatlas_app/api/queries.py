@@ -359,7 +359,13 @@ def deletions(conn, v, by: str) -> dict:
     for r in recs:
         totals[r["k"]] = totals.get(r["k"], 0) + 1
         labels[r["k"]] = REASON_BG.get(r["label"], r["label"]) if by == "reason" else r["label"]
-    keys = [k for k, _ in sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))[:4]]
+    # ties: the sport with more clubs in the latest version first (stable keys and colours for every v)
+    size = {}
+    if by == "sport":
+        latest = conn.execute("SELECT MAX(id) FROM versions").fetchone()[0]
+        size = {r[0]: r[1] for r in conn.execute(
+            """SELECT s.name, a.clubs FROM agg_national_sport a JOIN sports s ON s.id = a.sport_id WHERE a.version_id = ?""", (latest,))}
+    keys = [k for k, _ in sorted(totals.items(), key=lambda kv: (-kv[1], -size.get(kv[0], 0), kv[0]))[:4]]
     years: dict[int, list[int]] = {}
     limit = ver.as_of.isoformat()
     for r in recs:
