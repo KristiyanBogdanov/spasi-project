@@ -6,6 +6,7 @@ import { asOfMs, axisBreaks, fillEndIndex } from '../lib/versions';
 import { echarts, FONT, type EChartsOption } from './echarts';
 import { TOOLTIP_BASE } from './EChart';
 import { SrTable } from '../components/ui';
+import { flowTable, tableStrings } from './timeTables';
 import { breakGraphic } from './TrendLine';
 
 const CAP = 200;
@@ -155,8 +156,10 @@ export function FlowsChart({ spec, aspect }: { spec: FlowSpec; aspect: [number, 
   return (
     <>
       <div ref={ref} role="img" aria-label="Вписани и отпаднали клубове между версиите" style={{ width: '100%', aspectRatio: `${aspect[0]} / ${aspect[1]}` }} />
-      <SrTable caption="Вписани и отпаднали клубове между версиите" header={['Версия', 'Вписани', 'Отпаднали']}
-        rows={spec.versions.slice(1).map((x, k) => [vlab(x.label), fmt(spec.added[k + 1] ?? 0), fmt(spec.removed[k + 1] ?? 0)])} />
+      {(() => {
+        const t = flowTable(spec.versions, spec.added, spec.removed);
+        return <SrTable caption="Вписани и отпаднали клубове между версиите" header={t.header} rows={tableStrings(t)} />;
+      })()}
     </>
   );
 }

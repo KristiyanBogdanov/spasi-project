@@ -18,6 +18,8 @@ import { divergingListBody, rankListBody } from '../lib/pngLists';
 import { fileName, filePart } from '../lib/translit';
 import { from2021Index } from '../lib/versions';
 import { NotFound } from './NotFound';
+import { TimeTable, useChartTableView, ViewSwitch } from '../components/TimeTable';
+import { trendTable } from '../charts/timeTables';
 
 export const CMP_COLORS = ['#1d4ed8', '#c2417a', '#7c3aed'];
 
@@ -237,12 +239,18 @@ function TimeCard({ places, versions, iv, ib, v, b }: { places: Place[]; version
     }
   };
   const group = useMemo(() => 'sm-' + places.map((p) => p.code).join('-'), [places]);
+  const tv = useChartTableView();
   return (
-    <Card title="Клубове във времето" right={<ExportButtons onPng={onPng} onCsv={onCsv} />}>
-      {places.length === 1 ? (
-        <TrendChart spec={single} aspect={phone ? [600, 340] : [1152, 260]} />
+    <Card title="Клубове във времето" right={<><ViewSwitch view={tv.view} onChange={tv.setView} /><ExportButtons onPng={onPng} onCsv={onCsv} /></>}>
+      {tv.view === 'table' ? (
+        <TimeTable caption="Клубове във времето" maxHeight={tv.height} iv={iv} ib={ib}
+          data={trendTable(versions, series, from, 'Клубове')} />
+      ) : places.length === 1 ? (
+        <div ref={tv.chartRef}>
+          <TrendChart spec={single} aspect={phone ? [600, 340] : [1152, 260]} />
+        </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '20px 24px' }}>
+        <div ref={tv.chartRef} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '20px 24px' }}>
           {multiples.map((m, k) => (
             <div key={places[k].code} style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>

@@ -19,6 +19,8 @@ import { HATCH, type ScaleName } from '../lib/scales';
 import { fileName } from '../lib/translit';
 import { from2021Index } from '../lib/versions';
 import { NotFound } from './NotFound';
+import { TimeTable, useChartTableView, ViewSwitch } from '../components/TimeTable';
+import { trendTable } from '../charts/timeTables';
 
 export function SportProfile() {
   const { slug = '' } = useParams();
@@ -35,6 +37,7 @@ export function SportProfile() {
   const sq = useSport(slug, v, b);
   const geo = useMapGeo();
   const [allSide, setAllSide] = useState(false);
+  const tv = useChartTableView();
   useEffect(() => setAllSide(false), [level, chg, v, b]);
   const from = from2021Index(versions);
   const data = sq.data && sq.data.slug === slug ? sq.data : null;
@@ -140,8 +143,13 @@ export function SportProfile() {
           )}
         </Card>
       </div>
-      <Card title="Клубове във времето" right={<ExportButtons onPng={trend ? trendPng : undefined} onCsv={data ? trendCsv : undefined} />}>
-        {trend ? <TrendChart spec={trend} aspect={phone ? [600, 340] : [1152, 260]} /> : <Skeleton h={250} />}
+      <Card title="Клубове във времето"
+        right={<><ViewSwitch view={tv.view} onChange={tv.setView} /><ExportButtons onPng={trend ? trendPng : undefined} onCsv={data ? trendCsv : undefined} /></>}>
+        {!trend ? <Skeleton h={250} /> : tv.view === 'chart' ? (
+          <div ref={tv.chartRef}><TrendChart spec={trend} aspect={phone ? [600, 340] : [1152, 260]} /></div>
+        ) : (
+          <TimeTable caption="Клубове във времето" maxHeight={tv.height} iv={iv} ib={ib} data={trendTable(versions, trend.series, from, 'Клубове')} />
+        )}
       </Card>
       {data ? <SportClubs slug={slug} v={v} district={district} setDistrict={setDistrict} /> : <SkeletonCard h={300} />}
     </main>

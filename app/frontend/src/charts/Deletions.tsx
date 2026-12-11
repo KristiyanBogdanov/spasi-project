@@ -5,6 +5,7 @@ import { fmt } from '../lib/format';
 import { FONT, type EChartsOption } from './echarts';
 import { EChart, TOOLTIP_BASE } from './EChart';
 import { SrTable } from '../components/ui';
+import { deletionsTable, tableStrings } from './timeTables';
 
 export const DEL_COLORS = ['#1d4ed8', '#c2417a', '#7c3aed', '#8a6d00'];
 export const DEL_OTHER = '#c9ced8';
@@ -62,8 +63,10 @@ export function DeletionsChart({ data }: { data: DeletionsData }) {
   return (
     <>
       <EChart option={option} label={label} style={{ width: '100%', height: 280 }} />
-      <SrTable caption={label} header={['Година', ...data.keys.map((k) => (k.key === 'other' ? 'други' : k.label)), 'Общо']}
-        rows={data.years.map((y) => [y.year, ...y.values.map(fmt), fmt(y.total)])} />
+      {(() => {
+        const t = deletionsTable(data);
+        return <SrTable caption={label} header={t.header} rows={tableStrings(t)} />;
+      })()}
     </>
   );
 }

@@ -12,6 +12,8 @@ import { downloadCsv } from '../lib/csv';
 import { minusCount, plusCount, vlab } from '../lib/format';
 import { echartsBody, exportPng, PNG_INNER, S } from '../lib/png';
 import { fileName } from '../lib/translit';
+import { TimeTable, useChartTableView, ViewSwitch } from '../components/TimeTable';
+import { deletionsTable, trendsCardTable } from '../charts/timeTables';
 
 export function TrendsScreen() {
   const { v, b, versions, iv, ib } = useV();
@@ -21,6 +23,8 @@ export function TrendsScreen() {
   const tq = useTrends(v, b);
   const dq = useDeletions(v, by);
   const [hi, setHi] = useState<number | null>(null);
+  const tv = useChartTableView();
+  const dv = useChartTableView();
   const t = tq.data && tq.data.v === v && tq.data.b === b ? tq.data : null;
   const line: TrendSpec | null = useMemo(() => (t ? {
     versions, series: [{ name: 'България', color: '#1d4ed8', values: t.series.map((s) => s.clubs) }], iv, ib, from: 0, zoom: false, marks: true,
@@ -97,24 +101,35 @@ export function TrendsScreen() {
   return (
     <main className="main">
       <H1 title="Динамика" sub="Как се променя регистърът във времето (за цяла България)." />
-      <Card title="Клубове във всяка версия на регистъра" right={<ExportButtons onPng={t ? trendPng : undefined} onCsv={t ? trendCsv : undefined} />}>
+      <Card title="Клубове във всяка версия на регистъра"
+        right={<><ViewSwitch view={tv.view} onChange={tv.setView} /><ExportButtons onPng={t ? trendPng : undefined} onCsv={t ? trendCsv : undefined} /></>}>
         {tq.isError ? <CardError onRetry={() => tq.refetch()} /> : line && flows && t ? (
-          <div>
-            <TrendChart spec={line} aspect={phone ? [600, 380] : [1152, 300]} onHover={setHi} />
-            <div style={{ marginTop: 4 }}>
-              <FlowsChart spec={flows} aspect={phone ? [600, 200] : [1152, 150]} />
+          tv.view === 'chart' ? (
+            <div ref={tv.chartRef}>
+              <TrendChart spec={line} aspect={phone ? [600, 380] : [1152, 300]} onHover={setHi} />
+              <div style={{ marginTop: 4 }}>
+                <FlowsChart spec={flows} aspect={phone ? [600, 200] : [1152, 150]} />
+              </div>
+              <FlowLegend sumLabel={sumLabel} added={t.window.added} removed={t.window.removed} />
             </div>
-            <FlowLegend sumLabel={sumLabel} added={t.window.added} removed={t.window.removed} />
-          </div>
+          ) : (
+            <TimeTable caption="Клубове във всяка версия на регистъра" maxHeight={tv.height} iv={iv} ib={ib}
+              data={trendsCardTable(versions, t.series.map((s) => s.clubs), t.series.map((s) => s.added), t.series.map((s) => s.removed))} />
+          )
         ) : <Skeleton h={420} />}
       </Card>
-      <Card title="Заличени клубове по година" right={<ExportButtons onPng={d ? delPng : undefined} onCsv={d ? delCsv : undefined} />}>
+      <Card title="Заличени клубове по година"
+        right={<><ViewSwitch view={dv.view} onChange={dv.setView} /><ExportButtons onPng={d ? delPng : undefined} onCsv={d ? delCsv : undefined} /></>}>
         <Segmented small label="Групиране" value={by} onChange={(x) => setDel(x)} options={[{ id: 'sport', label: 'По спорт' }, { id: 'reason', label: 'По основание' }]} />
         {dq.isError ? <CardError onRetry={() => dq.refetch()} /> : d ? (
-          <>
-            <DeletionsChart data={d} />
-            <DeletionLegend data={d} />
-          </>
+          dv.view === 'chart' ? (
+            <div ref={dv.chartRef} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <DeletionsChart data={d} />
+              <DeletionLegend data={d} />
+            </div>
+          ) : (
+            <TimeTable caption="Заличени клубове по година" maxHeight={dv.height} data={deletionsTable(d)} />
+          )
         ) : <Skeleton h={260} />}
       </Card>
     </main>

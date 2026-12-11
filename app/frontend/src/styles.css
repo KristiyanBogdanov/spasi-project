@@ -245,3 +245,16 @@ table.heat td.cell { height: 26px; text-align: center; border-radius: 3px; }
 .sidecard { display: flex; flex-direction: column; }
 .sidecard .push { margin-top: auto; }
 .split > .mapcard2 { align-self: start; }
+
+/* ---------- table view of the time charts (FEATURE_TABLE_VIEW) ---------- */
+.viewswitch { display: inline-flex; flex: 0 0 auto; }
+.viewswitch .seg button { white-space: nowrap; }
+.ttbox { overflow: auto; border: 1px solid var(--divider); border-radius: 10px; }
+table.ttable { border-collapse: separate; border-spacing: 0; width: 100%; }
+table.ttable thead th { position: sticky; top: 0; z-index: 2; background: #ffffff; box-shadow: inset 0 -1px 0 var(--divider); white-space: nowrap; }
+table.ttable th.first { position: sticky; left: 0; z-index: 1; background: #ffffff; text-align: left; font-weight: 500; font-size: 14.5px; color: var(--ink); white-space: nowrap; }
+table.ttable thead th.first { z-index: 3; font-size: 13px; color: var(--muted); }
+table.ttable tbody th, table.ttable tbody td { padding: 7px 10px; border-top: 1px solid var(--divider); }
+table.ttable tbody tr:first-child th, table.ttable tbody tr:first-child td { border-top: 0; }
+table.ttable tr.win td, table.ttable tr.win th.first { background: #eff3fc; } /* the comparison band: #1d4ed8 at 7 % on white */
+table.ttable tr.sel th, table.ttable tr.sel td { font-weight: 600; }

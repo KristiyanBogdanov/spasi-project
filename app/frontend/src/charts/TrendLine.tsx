@@ -7,6 +7,7 @@ import { echarts, FONT, type EChartsOption } from './echarts';
 import { TOOLTIP_BASE } from './EChart';
 import { MARK_GAP, MARK_OVERHANG, markLabelWidth, placeLabel, type Box } from './markPlacement';
 import { SrTable } from '../components/ui';
+import { tableStrings, trendTable } from './timeTables';
 
 export interface TrendSeries { name: string; color: string; values: number[] } // one value per version (all versions)
 
@@ -369,8 +370,10 @@ export function TrendChart({ spec, aspect, group, onHover }: { spec: TrendSpec; 
             showAt(kb.current);
           } else if (e.key === 'Escape') chart.current?.dispatchAction({ type: 'hideTip' });
         }} />
-      <SrTable caption={spec.ariaLabel} header={['Версия', ...spec.series.map((x) => x.name)]}
-        rows={spec.versions.slice(spec.from).map((x, k) => [vlab(x.label), ...spec.series.map((sr) => fmt(sr.values[spec.from + k]))])} />
+      {(() => {
+        const t = trendTable(spec.versions, spec.series, spec.from);
+        return <SrTable caption={spec.ariaLabel} header={t.header} rows={tableStrings(t)} />;
+      })()}
       {breakTip && (
         <div className="dtip" role="status" style={{ position: 'absolute', left: breakTip.x + 14, top: breakTip.y, transform: 'translateY(-50%)', pointerEvents: 'none', zIndex: 3 }}>
           {breakTip.text}
