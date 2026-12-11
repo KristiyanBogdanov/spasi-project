@@ -258,3 +258,11 @@ table.ttable tbody th, table.ttable tbody td { padding: 7px 10px; border-top: 1p
 table.ttable tbody tr:first-child th, table.ttable tbody tr:first-child td { border-top: 0; }
 table.ttable tr.win td, table.ttable tr.win th.first { background: #eff3fc; } /* the comparison band: #1d4ed8 at 7 % on white */
 table.ttable tr.sel th, table.ttable tr.sel td { font-weight: 600; }
+/* long column names (deletion reasons) wrap instead of widening the table */
+table.ttable thead th.r { white-space: normal; vertical-align: bottom; line-height: 1.3; min-width: 64px; max-width: 150px; hyphens: auto; }
+/* tables with one or two number columns: keep the numbers close to their labels */
+.ttbox.narrow { max-width: 560px; }
+@media (max-width: 640px) {
+  table.ttable thead th, table.ttable tbody th, table.ttable tbody td { padding-left: 6px; padding-right: 6px; }
+  table.ttable thead th.r { min-width: 96px; max-width: 120px; }
+}
