@@ -27,7 +27,6 @@ RUN pip install "/app/data-analysis[geo]" /app/backend \
     && mkdir -p /data && chown app:app /data
 COPY --from=web /web/dist /app/static
 USER app
-VOLUME ["/data"]
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD python -c "import urllib.request,os; urllib.request.urlopen('http://127.0.0.1:%s/api/status' % os.environ.get('PORT','8080'), timeout=4)" || exit 1
