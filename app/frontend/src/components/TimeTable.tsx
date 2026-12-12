@@ -46,7 +46,7 @@ export function TimeTable({ data, caption, maxHeight, iv, ib }: { data: TimeTabl
     if (box.current) box.current.scrollTop = box.current.scrollHeight;
   }, []);
   return (
-    <div ref={box} className={'ttbox' + (data.header.length <= 3 ? ' narrow' : '')} style={{ maxHeight: maxHeight ? Math.max(200, Math.round(maxHeight)) : 420 }}>
+    <div ref={box} className="ttbox" style={{ maxHeight: maxHeight ? Math.max(200, Math.round(maxHeight)) : 420 }}>
       <table className="tbl ttable">
         <caption className="sr-only">{caption}</caption>
         <thead>
